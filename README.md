@@ -79,7 +79,7 @@ Did you try it in a project of your own? [Tell us how it went](https://github.co
 Functional tests show that your app works when everything around it works. A fire drill shows what it does when something doesn't. Once your functional tests pass, ask: *"Run a fire drill."*
 
 1. The agent picks the situations that fit your app, at most five, and proposes what the app should do in each. **You decide; before that, it is told to disturb nothing.** Your answers are kept in `.agents/localhost/drill.yaml`.
-2. For each situation, it runs a case undisturbed, disturbs one system, runs the case again, undoes the disturbance, and runs it once more.
+2. For each situation, it runs a case undisturbed, disturbs one system, runs the case again, undoes the disturbance, and runs it once more. It is told to disturb only the simulations and your app, never a real system.
 3. The report says for each: survived, not survived, not tested or can't tell, with the log lines and counts that show it.
 
 | System | Situation |
@@ -90,7 +90,7 @@ Functional tests show that your app works when everything around it works. A fir
 
 Your app has survived if nothing is lost, nothing is done twice, the caller is told the truth in time, and the app recovers by itself.
 
-We tried it with two small Java apps and three versions of them with hidden faults that no functional test finds, each with Claude Code on Linux and a small model. All 18 verdicts were right, 10 of them "not survived". A drill took between 12 and 47 minutes, setup and downloads included. Not tried: other agents, Windows, macOS, apps in Python or Node.js, and large apps. It says nothing about speed: simulations on your computer can't show how fast the real environment is.
+We tried it with two small Java apps with faults of their own and with three versions in which we had planted faults, none of them found by the functional tests; with Claude Code on Linux and a small model, the last three times with today's wording. In all 18 situations, the agent judged rightly whether the app had survived (10 times it had not); one remark beside a verdict was wrong. We never saw "a message comes twice" fail. A drill took between 12 and 47 minutes, functional tests and downloads included; the setup was done and the drill's questions were already answered. Not tried: other agents, Windows, macOS, apps in Python or Node.js, and large apps. It says nothing about speed: simulations on your computer can't show how fast the real environment is.
 
 ## What it covers
 
