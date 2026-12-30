@@ -1,11 +1,13 @@
-<p><img src="docs/assets/cover.svg" width="100%" alt="agent-localhost cover: the question 'Do your tests really need a QA system?', the languages Java, Python, Node.js and React, and one test of a practice app: you decided that the customs service clears parcel QA-P-100, and the test shows that the app releases it. WireMock simulated customs."></p>
+<p><img src="docs/assets/cover.svg" width="100%" alt="agent-localhost cover: the question 'Do your tests need the real systems?', the languages Java, Python, Node.js and React, and one test of a practice app: you decided that the customs service clears parcel QA-P-100, and the test shows that the app releases it. WireMock simulated customs."></p>
 
-# Run your functional tests on your own computer
+# Test your app on your own computer
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-Functional and BDD tests are often written for a shared QA system. agent-localhost is one page of instructions that lets your coding agent run them without one: it starts simulations of the systems that your app uses, points the app and the tests at them, runs the tests, and reports. It is for development only, not for CI.
+An app that depends on other systems, such as web services, a login server, a database or Kafka, is often tested in a shared QA system. agent-localhost is one page of instructions that lets your coding agent do it without one: it starts simulations of the systems that your app uses, points the app and the tests at them, runs the tests, and reports. It is for development only, not for CI.
 
-<p><picture><source media="(max-width: 600px)" srcset="docs/assets/map-narrow.svg"><img src="docs/assets/map.svg" width="100%" alt="What runs where, in an example with Java. On your computer: your real tests call your real app, and no file of either is changed. Your coding agent starts a simulation for each system that the app and the tests use: WireMock for web services, mock-oauth2-server for the login server, H2 for an Oracle database, one Kafka broker, and GreenMail for mail. A real QA is not used: the agent is told to stay away from it."></picture></p>
+**Today:** your functional and BDD tests. **Planned:** fire drills, which show how your app copes when a system is slow, goes down or sends a message twice.
+
+<p><picture><source media="(max-width: 600px)" srcset="docs/assets/map-narrow.svg"><img src="docs/assets/map.svg" width="100%" alt="What runs where, in an example with Java. On your computer: your real tests call your real app, and no file of either is changed. Your coding agent starts a simulation for each system that the app and the tests use: WireMock for web services, mock-oauth2-server for the login server, H2 for an Oracle database, one Kafka broker, and GreenMail for mail. The real systems are not used: the agent is told to stay away from them."></picture></p>
 
 - **You decide the test data.** Before anything runs, the agent is told to list the values and tools it needs, to stop until you have answered, and only then to download the tools from your package repository.
 - **No containers.** The simulations are ordinary programs, such as WireMock or a real Kafka broker.

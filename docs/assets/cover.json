@@ -6,16 +6,16 @@
  "eyebrow": "A plugin for coding agents",
  "headline": [
   {
-   "t": "Do your tests really"
+   "t": "Do your tests need"
   },
   {
-   "t": "need a QA system?",
+   "t": "the real systems?",
    "accent": true
   }
  ],
  "description": [
-  "Your coding agent runs your functional tests on your own",
-  "computer, against simulations of the other systems."
+  "Your coding agent tests your app on your own computer,",
+  "against simulations of the systems it depends on."
  ],
  "chips": [
   "Java",

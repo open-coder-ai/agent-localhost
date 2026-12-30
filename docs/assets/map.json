@@ -26,7 +26,7 @@
   {
    "x": 866,
    "y": 56,
-   "t": "REAL QA",
+   "t": "REAL SYSTEMS",
    "off": true
   }
  ],
@@ -128,7 +128,7 @@
    "lines": [
     "The agent is told",
     "to stay away",
-    "from it"
+    "from them"
    ]
   }
  ],
@@ -172,7 +172,7 @@
   "db",
   "kafka",
   "mail",
-  "REAL QA",
+  "REAL SYSTEMS",
   "qa"
  ]
 }
