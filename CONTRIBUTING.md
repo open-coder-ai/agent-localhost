@@ -25,6 +25,6 @@ Thanks for helping. Did you try it? [Tell us how it went](https://github.com/ope
 - Try a new wording of the page in fresh agent sessions, and say in the pull request which agent, which system and how many runs. Many of the page's rules are there because an agent did it wrong without them.
 - Say only what was seen working. The README marks what comes from a maker's documentation.
 - No names of people, companies or machines from your work, and no logins.
-- Raise the version in every manifest and add it to `CHANGELOG.md`.
+- Each feature has a branch of its own, such as `feature/fire-drill`, and stays there until it is tested. `main` holds only released versions: when a feature is ready, raise the version in every manifest, add it to `CHANGELOG.md`, and merge. Then the version gets its tag.
 - One plugin folder serves every agent, because it is only text. `plugin.json` follows the open Agent Plugins format, for Copilot, VS Code, goose and Antigravity; keep its `$schema` at 1.0.0, which VS Code expects. The other agents have a manifest of their own. After a change there, install the plugin in each agent's program with an empty profile.
 - The pictures in the README are drawn by a script: edit `cover.json`, `map.json` or `flow.json` in `docs/assets`, then run `node docs/assets/render.mjs cover` (or `map`, `flow`). Change the description in the README too.
