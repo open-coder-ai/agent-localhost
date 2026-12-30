@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-localhost",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Instructions that let any coding agent run a project's functional or BDD tests against simulated systems on the developer's own computer, instead of a real QA system. No containers, no program of its own: one page of text and two data files in the project.",
   "author": {
     "name": "open-coder-ai"

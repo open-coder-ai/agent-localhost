@@ -4,7 +4,7 @@ Thanks for helping. Did you try it? [Tell us how it went](https://github.com/ope
 
 ## Where things are
 
-`plugins/agent-localhost/skills/localhost-setup` holds everything: `SKILL.md` sets a project up. The folder `references` holds the page that ends up in the project: `instructions.md` for every project, and one file per language. The setup joins them. The folder stays flat; what is true for one language only goes into its file. The other files only tell each coding agent where to find the skill.
+`plugins/agent-localhost/skills/localhost-setup` holds everything: `SKILL.md` sets a project up. The folder `references` holds the page that ends up in the project: `instructions.md` for every project, and one file per language. The setup joins them. `drill.md` stays a file of its own, so that a normal test run doesn't have to read it. The folder stays flat; what is true for one language only goes into its file. The other files only tell each coding agent where to find the skill.
 
 ## What stays as it is
 
@@ -17,7 +17,7 @@ Thanks for helping. Did you try it? [Tell us how it went](https://github.com/ope
 - What the team already has comes first, and developers can change every tool.
 - Each language gets tools of its own: Java apps need Java 17 or newer; Node.js, React and Python apps need no Java. A Java tool for them only where their language has none, or as the other choice.
 - Nothing runs before a developer has decided on every value and tool. They can confirm, accept or skip.
-- Functional tests first. Tests of what happens when systems fail come later.
+- Functional tests first: a fire drill starts only when they pass. Its situations come from this page, what the app should do then from the developer.
 
 ## Pull requests
 
