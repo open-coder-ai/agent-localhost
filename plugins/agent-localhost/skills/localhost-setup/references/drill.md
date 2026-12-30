@@ -1,6 +1,6 @@
 # Fire drill
 
-Follow this page when the developer asks for a fire drill or a chaos test. It shows how the app copes when a system that it uses is slow, goes down or sends something twice. All rules of `instructions.md` apply here too; this page only adds to them. Disturb simulations and the app under test, never anything else.
+Follow this page when the developer asks for a fire drill or a chaos test. It shows how the app copes when a web service or Kafka misbehaves. All rules of `instructions.md` apply here too; this page only adds to them. Disturb simulations and the app under test, never anything else.
 
 ## 1. Before the drill
 
@@ -23,14 +23,14 @@ drill:
 
 ## 2. One situation at a time
 
-1. Start fresh: the same data as before every test run, and the app started again.
-2. **Count first, undisturbed:** run the case and note what it leaves behind: answers to the caller, records, messages, calls that change something. This is what you compare with.
+1. Start fresh: the same data as before every test run, and the app started again. A simulation can keep running if its data is still right.
+2. **Count first, undisturbed** (once for each case is enough): run the case and note what it leaves behind: answers to the caller, records, messages, calls that change something. This is what you compare with.
 3. Disturb only the call or message that the case itself triggers, not its logins or preparation. A test that runs as one command can't be stopped halfway: if the disturbance would hit its preparation too, prepare and send the request or message yourself.
 4. Run the case with new ids. **Check that the disturbance hit:** the simulation's log, the app's log or the topic shows a call or message that was refused, delayed, cut or repeated. If nothing shows it, the result is `not tested`.
-5. Undo the disturbance. Then wait longer than the app's longest pause between two attempts (from its settings or code), but no more than two minutes.
+5. Undo the disturbance. Then wait longer than the app's longest pause between two attempts (from its settings or code), but no more than two minutes. If code and settings show that it never tries again, ten seconds are enough.
 6. Count again, and answer the questions of part 3.
 7. Run the case once more with new ids, undisturbed and without restarting the app.
-8. Copy the logs of this situation to a folder of its own in `last-run/`.
+8. Save the logs of this situation and what you counted (answers, rows, the topic's messages) to a folder of its own in `last-run/`: a count that nobody can look up proves nothing.
 
 Spend no more than about five minutes on a situation. After that, write `can't tell` and why, and go on. In a drill, the disturbed simulation may answer by the order of the calls ("the first one fails, the next one works"); all others answer as always.
 
@@ -57,7 +57,7 @@ Undo every disturbance before you end your turn, also if you stop early. At the 
 | Web service | is down for a while | stop the simulation before the case and start it again ten seconds after the app's first attempt | gives up, or doesn't connect again |
 | Kafka, the app reads | a message comes twice | send the same message again: same key, same id, same partition | doesn't check whether it has handled the id |
 | Kafka, the app reads | a message can't be read | send half of a good message, then a good one to the same partition | stops there for ever, or drops it without a trace |
-| Kafka, the app reads | the app dies after the work | once the result is there and the offset is committed, end the app hard. Wait until its consumer group is inactive (up to a minute), move the group back by one message on that partition (`kafka-consumer-groups --reset-offsets --shift-by -1`), and start the app again | remembers handled ids only in memory |
+| Kafka, the app reads | the app dies after the work | once the result is there and the offset is committed, end the app hard: by the number of the process that listens on its port, never one found by name. Wait until its consumer group is inactive (up to a minute), move the group back by one message on that partition (Kafka's consumer-groups tool, class `org.apache.kafka.tools.consumer.group.ConsumerGroupCommand` in `kafka-tools`: `--group <group> --topic <topic>:<partition> --reset-offsets --shift-by -1 --execute`), and start the app again | remembers handled ids only in memory |
 | Kafka, the app sends | the topic refuses | set `max.message.bytes=1` for the topic, run the case, take it back after five seconds. Not for an app that sends in transactions: `not tested` | doesn't look at the result of sending |
 
 ## 5. Report
