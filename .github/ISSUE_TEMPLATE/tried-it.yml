@@ -10,7 +10,7 @@ body:
     id: agent
     attributes:
       label: Coding agent, its model, and the version of agent-localhost
-      placeholder: "Copilot in VS Code, its automatic model choice, 0.37.2"
+      placeholder: "Copilot in VS Code, its automatic model choice, 0.1.0"
     validations:
       required: true
   - type: dropdown
