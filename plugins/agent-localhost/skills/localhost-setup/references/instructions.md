@@ -1,5 +1,7 @@
 # Simulated environment for the tests
 
+**Asked for a fire drill or a chaos test? Read `drill.md` beside this page too, and follow both.**
+
 Tests that need other systems (databases, queues, web services, mail): run them here against simulations that you start yourself (part 3). Run all other tests as usual.
 
 - No containers. Don't change tests or app.

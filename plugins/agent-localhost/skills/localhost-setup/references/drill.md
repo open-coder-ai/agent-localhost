@@ -6,7 +6,7 @@ Follow this page when the developer asks for a fire drill or a chaos test. It sh
 
 1. Run the functional tests as `instructions.md` says. If one fails, stop and report that: a drill on an app that fails anyway shows nothing.
 2. Find out from the code how the app uses each web service and Kafka topic in `environment.yaml`: it calls it, reads from it or sends to it. List the situations of part 4 that fit, and propose at most five: one for each system first, then second ones. Name the others.
-3. For each, propose what the app should do then, and how soon the caller must have an answer. Only tests and the project's instructions for agents say what it should do; what you see only in the code is what it does, so it is a proposal.
+3. For each, propose in one sentence that can be checked what the app should do then, and how soon the caller must have an answer. Not "asks again if it can": either it must ask again, or an error to the caller is enough. Only tests and the project's instructions for agents say what it should do; what you see only in the code is what it does, so it is a proposal.
 4. A case needs new ids each time that it runs, or the app rightly refuses it as done already. Make them up, and give the simulations what they must answer for them.
 5. Write all this to `.agents/localhost/drill.yaml`, show it as a table, ask, and end your turn. **Disturb nothing while an entry there says `confirmed: no`.** The answers mean the same as in `instructions.md`: confirmed, accepted, skip. Decided entries keep their mark in later drills.
 
@@ -34,6 +34,8 @@ drill:
 
 Spend no more than about five minutes on a situation. After that, write `can't tell` and why, and go on. In a drill, the disturbed simulation may answer by the order of the calls ("the first one fails, the next one works"); all others answer as always.
 
+**Send the output of every program that you start to a file, also in a script of your own.** A program that holds on to your command's output keeps the command waiting until its time limit; that has cost ten minutes.
+
 Undo every disturbance before you end your turn, also if you stop early. At the end of the drill, run the functional tests once more.
 
 ## 3. Has the app survived?
@@ -43,7 +45,7 @@ Undo every disturbance before you end your turn, also if you stop early. At the 
 - **Was the caller told the truth, in time?** No success for something that failed, and an answer within the expected time. "Failed" or "unknown" for something that was done is right only if a second attempt can't do it twice. No time limit at all is a no, even if the answer came in the end.
 - **Did the app recover by itself?** The undisturbed case of step 7 passes.
 
-`survived`: yes to all that apply. `not survived`: a no that you can show with counts or log lines. Repeat this situation alone from a fresh start before you write it; if it doesn't happen again, write `can't tell`, with both counts. If all are yes but the app did something else than expected, write `survived, but not as expected`, and what it did. A failed test alone proves nothing: while a system is down, an error to the caller can be exactly right.
+`survived`: yes to all that apply. `not survived`: a no that you can show with counts or log lines. Repeat this situation alone from a fresh start before you write it; if it doesn't happen again, write `can't tell`, with both counts. If all are yes but `expected` says something else than what the app did, write `survived, but not as expected`, and what it did. A failed test alone proves nothing: while a system is down, an error to the caller can be exactly right.
 
 ## 4. Situations
 
