@@ -1,0 +1,30 @@
+# Contributing
+
+Thanks for helping. Did you try it? [Tell us how it went](https://github.com/open-coder-ai/agent-localhost/issues/new?template=tried-it.yml): that helps most, and it needs no code.
+
+## Where things are
+
+`plugins/agent-localhost/skills/localhost-setup` holds everything: `SKILL.md` sets a project up. The folder `references` holds the page that ends up in the project: `instructions.md` for every project, and one file per language. The setup joins them. The folder stays flat; what is true for one language only goes into its file. The other files only tell each coding agent where to find the skill.
+
+## What stays as it is
+
+- Keep it simple. Plain prose first; code only if prose can't do it. Don't add what an agent can do by itself.
+- The developers write and approve the tests. The agent only simulates the other systems and runs the tests.
+- A project holds instructions and data, never scripts.
+- Only simulations. The page never sends an agent to a real system.
+- No containers. Development only, never in CI. The app and its tests are not changed.
+- Libraries come only through the ways that a company has set up.
+- What the team already has comes first, and developers can change every tool.
+- Each language gets tools of its own: Java apps need Java 17 or newer; Node.js, React and Python apps need no Java. A Java tool for them only where their language has none, or as the other choice.
+- Nothing runs before a developer has decided on every value and tool. They can confirm, accept or skip.
+- Functional tests first. Tests of what happens when systems fail come later.
+
+## Pull requests
+
+- Sign off your commits (`git commit -s`), as in every repository of [open-coder-ai](https://github.com/open-coder-ai/.github/blob/main/CONTRIBUTING.md). No links to private sessions.
+- Try a new wording of the page in fresh agent sessions, and say in the pull request which agent, which system and how many runs. Many of the page's rules are there because an agent did it wrong without them.
+- Say only what was seen working. The README marks what comes from a maker's documentation.
+- No names of people, companies or machines from your work, and no logins.
+- Raise the version in every manifest and add it to `CHANGELOG.md`.
+- One plugin folder serves every agent, because it is only text. `plugin.json` follows the open Agent Plugins format, for Copilot, VS Code, goose and Antigravity; keep its `$schema` at 1.0.0, which VS Code expects. The other agents have a manifest of their own. After a change there, install the plugin in each agent's program with an empty profile.
+- The pictures in the README are drawn by a script: edit `cover.json`, `map.json` or `flow.json` in `docs/assets`, then run `node docs/assets/render.mjs cover` (or `map`, `flow`). Change the description in the README too.

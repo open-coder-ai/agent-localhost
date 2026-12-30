@@ -1,1 +1,173 @@
-# agent-localhost
+<p><img src="docs/assets/cover.svg" width="100%" alt="agent-localhost cover: the question 'Do your tests really need a QA system?', the languages Java, Python, Node.js and React, and one test of a practice app: you decided that the customs service clears parcel QA-P-100, and the test shows that the app releases it. WireMock simulated customs."></p>
+
+# Run your functional tests on your own computer
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+
+Functional and BDD tests are often written for a shared QA system. agent-localhost is one page of instructions that lets your coding agent run them without one: it starts simulations of the systems that your app uses, points the app and the tests at them, runs the tests, and reports. It is for development only, not for CI.
+
+<p><picture><source media="(max-width: 600px)" srcset="docs/assets/map-narrow.svg"><img src="docs/assets/map.svg" width="100%" alt="What runs where, in an example with Java. On your computer: your real tests call your real app, and no file of either is changed. Your coding agent starts a simulation for each system that the app and the tests use: WireMock for web services, mock-oauth2-server for the login server, H2 for an Oracle database, one Kafka broker, and GreenMail for mail. A real QA is not used: the agent is told to stay away from it."></picture></p>
+
+- **You decide the test data.** Before anything runs, the agent is told to list the values and tools it needs, to stop until you have answered, and only then to download the tools from your package repository.
+- **No containers.** The simulations are ordinary programs, such as WireMock or a real Kafka broker.
+- **No file of your app or your tests changes.** They get other addresses and made-up logins through settings. A library that a stand-in needs, such as H2's driver, is added at start.
+- **Your tools come first.** The page names a free tool for most kinds of systems. You can replace every one.
+- **No program of ours in your project.** The plugin is text. What the agent finds out is kept in two data files in your project.
+
+## How it works
+
+<p><picture><source media="(max-width: 600px)" srcset="docs/assets/flow-narrow.svg"><img src="docs/assets/flow.svg" width="100%" alt="Flow chart. Set up, once: 1 the agent looks which systems your app and tests use and which values they need; 2 you decide: it is told to ask about each open value and tool, and to run nothing before you answer; 3 instructions.md, environment.yaml and test-data.yaml are saved in your project. Run, each time: 4 it starts one simulation for each system, open only to this computer; 5 it runs your real app and tests with local addresses and made-up logins; 6 you get report.html with results, test data and logs, and it stops what it started. The agent is asked to work like this; it is not a lock."></picture></p>
+
+## Set it up
+
+1. Install the plugin in your coding agent.
+
+   | Agent | How to install it |
+   |---|---|
+   | Claude Code | `/plugin marketplace add open-coder-ai/agent-localhost`<br>`/plugin install agent-localhost@agent-localhost` |
+   | GitHub Copilot CLI | `copilot plugin marketplace add open-coder-ai/agent-localhost`<br>`copilot plugin install agent-localhost@agent-localhost` |
+   | Codex | `codex plugin marketplace add open-coder-ai/agent-localhost`<br>`codex plugin add agent-localhost@agent-localhost` |
+   | Factory Droid | `droid plugin marketplace add open-coder-ai/agent-localhost`<br>`droid plugin install agent-localhost@agent-localhost` |
+   | Grok | `grok plugin install open-coder-ai/agent-localhost#plugins/agent-localhost`<br>`grok plugin enable agent-localhost` |
+   | Gemini CLI | `gemini skills install https://github.com/open-coder-ai/agent-localhost.git --path plugins/agent-localhost/skills/localhost-setup` |
+   | Devin CLI * | `devin plugins install open-coder-ai/agent-localhost#plugins/agent-localhost` |
+   | Kimi Code * | `/plugins install https://github.com/open-coder-ai/agent-localhost/tree/main/plugins/agent-localhost` |
+   | VS Code with Copilot * | Agent Customizations → Plugins → Browse → Configure Marketplaces → Add Marketplace: `open-coder-ai/agent-localhost`. Then install it under Browse |
+   | Cursor *, goose *, Antigravity * | download this repository and copy its folder `plugins/agent-localhost` to `~/.cursor/plugins/local/` (Cursor), `~/.agents/plugins/` (goose) or `~/.gemini/config/plugins/` (Antigravity) |
+   | any other agent, such as OpenCode, OpenHands or Cline | download this repository and copy its folder `plugins/agent-localhost/skills/localhost-setup` into your project's `.agents/skills` |
+
+   Commands that start with `/` go into the agent's chat, the others into a terminal. Then start a new session. Use only one way: with a plugin and a copied folder, the agent has the skill twice.
+
+   \* From the maker's documentation; we haven't tried it. For the others, we tried the installation on Linux: the agent lists the skill. In the last row, we tried only OpenCode. That says nothing about the setup or the tests; Droid, Grok, Gemini CLI and OpenCode have run neither yet.
+2. Ask in your project: *"Set up agent-localhost in this project."*
+3. Look at the changes it shows you and say yes.
+4. It writes the two data files and asks you about every value and tool in them. Answer, and commit everything.
+
+This is what your project gets:
+
+| File | What it is |
+|---|---|
+| `.agents/localhost/instructions.md` | the page of instructions: a common part, and a part for each language of your project |
+| `.agents/localhost/environment.yaml` | which systems the tests need, and which tools stand in for them |
+| `.agents/localhost/test-data.yaml` | every value that the simulations hold or answer |
+| one line in `AGENTS.md`, `CLAUDE.md` or your agent's own start file | tells the agent to read the page before it runs such tests. If there is no start file, `AGENTS.md` is created |
+
+Only the person who sets it up needs the plugin. After that, everybody's agent reads the files in the project and builds the simulations at each run, which takes time and tokens.
+
+## Use it
+
+This is how you answer the agent's questions, during the setup and later:
+
+| You say | It means |
+|---|---|
+| a value, or "this one is right" | confirmed |
+| "take your proposal for the rest" | accepted: used, but named in every report, because nobody has confirmed it |
+| "skip it" | the tests that need this value don't run |
+
+Then ask: *"Run the functional tests."* From then on, the agent only asks about what is new. After a run, read `.agents/localhost/last-run/report.html`.
+
+If you interrupt the agent, its programs keep running: stop them with the last stop command in the chat.
+
+To update, update the plugin in your agent or copy the folder again, start a new session, and ask again: *"Set up agent-localhost in this project."* Your decisions stay.
+
+Did you try it in a project of your own? [Tell us how it went](https://github.com/open-coder-ai/agent-localhost/issues/new?template=tried-it.yml), also if everything worked.
+
+## What it covers
+
+The stand-ins are ordinary programs; none of them needs a container. Those for Java apps need Java 17 or newer on the computer. Those for Node.js, React and Python apps need no Java, except those marked *; most come in the app's own language.
+
+The last two columns say where a coding agent built the simulation from the page by itself and the functional tests of a practice app passed against it. "Linux" is Claude Code in the cloud, "Windows" mostly Copilot, "Devin" its cloud machine, a VM. "With help" means that a person had to step in. "Inside a container" means that the app, the tests and all stand-ins ran together in one Docker container, started by Claude Code. These were small apps, some with earlier versions of the page. Not tried: macOS and large apps. Of the versions since 0.34, two have been tried on Windows, both with Copilot and the same small Java app. With 0.36.2, 5 of 6 tests passed; the sixth failed on a fault in the agent's login simulation, not in the app. With 0.37.1, all 6 passed.
+
+### Java
+
+Spring Boot apps, built with Gradle or Maven, and a WAR without Spring.
+
+| Your app uses | Stand-in, without a container | Ran directly on | Ran inside a container |
+|---|---|---|---|
+| Web services (REST) | WireMock | Linux, Windows, Devin | `eclipse-temurin:17-jdk` |
+| Web services (SOAP) | WireMock | Linux | `eclipse-temurin:17-jdk` |
+| Web services (gRPC) | GrpcMock | Linux | `eclipse-temurin:17-jdk` |
+| Login service that gets a name and password | WireMock | Linux | `eclipse-temurin:17-jdk` |
+| OAuth 2, OpenID Connect between services | mock-oauth2-server | Linux, Windows, Devin | `eclipse-temurin:17-jdk` |
+| Kafka | Kafka itself, one broker | Linux, Windows with help | `eclipse-temurin:17-jdk` |
+| JMS | ActiveMQ Artemis | Linux, Windows with help | `eclipse-temurin:17-jdk` |
+| IBM MQ through IBM's Spring starter | ActiveMQ Artemis | Linux | `eclipse-temurin:17-jdk` |
+| Redis | jedis-mock | Linux, Windows with help | `eclipse-temurin:17-jdk` |
+| MongoDB | mongo-java-server | Linux, Windows with help | `eclipse-temurin:17-jdk` |
+| Oracle | H2 in Oracle mode | Linux, Windows with help | `eclipse-temurin:17-jdk` |
+| PostgreSQL | H2 in PostgreSQL mode | Linux, Windows with help | `eclipse-temurin:17-jdk` |
+| | embedded PostgreSQL | not tried | not tried |
+| YugabyteDB | embedded PostgreSQL 15 | Linux | `eclipse-temurin:17-jdk` |
+| SQL Server | H2 in SQL Server mode | Linux | `eclipse-temurin:17-jdk` |
+| MariaDB, MySQL | MariaDB4j | not tried | not tried |
+| S3 | S3Proxy | Linux, Windows with help | `eclipse-temurin:17-jdk` |
+| SFTP | Apache MINA SSHD | Linux | `eclipse-temurin:17-jdk` |
+| Mail (SMTP, IMAP) | GreenMail | Linux, Windows with help | `eclipse-temurin:17-jdk` |
+| A Tomcat that runs the app as a WAR | Tomcat itself | Linux | `eclipse-temurin:17-jdk` |
+| A JBoss that runs the app as a WAR | WildFly | Linux | `eclipse-temurin:17-jdk` |
+
+### Python
+
+| Your app uses | Stand-in, without a container | Ran directly on | Ran inside a container |
+|---|---|---|---|
+| Web services (REST) | a small server that the agent writes | Linux | `python:3.13` |
+| Redis | fakeredis | Linux, Windows | `python:3.13` |
+| PostgreSQL | postgresql-binaries, PostgreSQL itself (first released in July 2026, one maintainer; needs Python 3.12) | Linux | `python:3.13` |
+| Login between services (OAuth 2) | a small server that the agent writes, with joserfc | Linux | `python:3.13` |
+| Amazon S3 | moto | Linux | `python:3.13` |
+| Mail (SMTP, IMAP) | aiosmtpd, with pymap if the tests read the mail | Linux | `python:3.13` |
+| Kafka | Kafka itself*, one broker | Linux | not tried |
+| Mail (SMTP, IMAP) | Mailpit | Linux | not tried |
+| | GreenMail*, for simple cases | tried, too simple for our test app | not tried |
+
+Kafka, Mailpit and GreenMail were tried with earlier versions of the page.
+
+### Node.js and React
+
+| Your app uses | Stand-in, without a container | Ran directly on | Ran inside a container |
+|---|---|---|---|
+| Web services (REST), from a server or from the browser | a small server that the agent writes | Linux | `node:22`, `mcr.microsoft.com/playwright` |
+| Login in the browser (OpenID Connect) | oidc-provider, with a small login page | Linux | `mcr.microsoft.com/playwright` |
+| | mock-oauth2-server*, only if your project names it: its login page has no password | Linux | not tried |
+| A Java backend and a web app in one project | both run for real, with one oidc-provider for the login of both | Linux | not tried |
+| PostgreSQL | embedded-postgres | Linux | `node:22` |
+| Redis | valkey-wasm (first released in July 2026, one maintainer) | Linux | `node:22` |
+| Kafka | kafka-platform (first released in December 2026, one maintainer) | Linux | `node:22` |
+
+The web app was tested with Playwright in Chromium, the server with Vitest. The Java tools (WireMock, Kafka itself) also ran with these apps.
+
+### Anything else
+
+The agent looks for a tool, proposes it, and asks you before it downloads anything. IBM MQ without the Spring starter, and Oracle in apps that aren't written in Java, have no stand-in in the page yet. A login with SAML and RabbitMQ aren't in it either.
+
+## Good to know
+
+- **It is a request to the agent, not a lock.** What really keeps an agent away from a real system is set by you or your company, not by the agent:
+  - **No logins for other systems in the project or within the agent's reach.** In our trials no agent used one that lay around, but small models opened the file, and what an agent reads goes to its model.
+  - **The agent's own sandbox, with the network closed** while the tests run. Codex, Copilot, Cursor and Claude Code have one; what it can do differs by agent and operating system, so check it before you rely on it.
+  - **No open VPN and no tunnel** to a real system.
+  - **Network rules of the company** that don't let this computer through.
+- **Take a strong model for the first run.** In our trials, small models overlooked values that they should have asked about, and with an earlier version of the page, one marked its own guesses as confirmed.
+- **Look for missing questions, too.** If you know a value that the agent didn't ask about, tell it.
+- **Some agents ask before they edit `.agents/localhost`.** Allow it. If your agent answers its own questions (such as Copilot's Autopilot), switch that off for the first run.
+- **A simulation is not the real system.** H2 is not Oracle, and ActiveMQ Artemis is not IBM MQ.
+
+## Related tools
+
+Also from [open-coder-ai](https://github.com/open-coder-ai), for working with coding agents:
+
+- [chock](https://github.com/open-coder-ai/chock) blocks an agent's known wrong moves, such as committing a secret, before they land.
+- [Code manifest](https://github.com/open-coder-ai/code-manifest) explains in plain English what a change does.
+- [session-verdict](https://github.com/open-coder-ai/session-verdict) checks whether the agent really did what it said.
+- [context-report](https://github.com/open-coder-ai/context-report) finds what is broken in an agent plugin and tells you the fix.
+
+## Contributing
+
+The most useful contribution needs no code: [tell us how it went](https://github.com/open-coder-ai/agent-localhost/issues/new?template=tried-it.yml) in your project. For changes, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for what the page can't enforce and how to report a vulnerability.
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE). The tools that the page names have their own licences.

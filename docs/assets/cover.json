@@ -1,0 +1,43 @@
+{
+ "_": "Every word of the README cover (cover.svg). The example is the first test of the practice app java-parcels. Drawn by render.mjs: node docs/assets/render.mjs cover",
+ "width": 1280,
+ "height": 440,
+ "name": "agent-localhost",
+ "eyebrow": "A plugin for coding agents",
+ "headline": [
+  {
+   "t": "Do your tests really"
+  },
+  {
+   "t": "need a QA system?",
+   "accent": true
+  }
+ ],
+ "description": [
+  "Your coding agent runs your functional tests on your own",
+  "computer, against simulations of the other systems."
+ ],
+ "chips": [
+  "Java",
+  "Python",
+  "Node.js",
+  "React"
+ ],
+ "example": {
+  "result": "Passed",
+  "title": "One test of a practice app",
+  "decided": [
+   "YOU DECIDED",
+   "The customs service clears parcel QA-P-100."
+  ],
+  "shown": [
+   "THE TEST SHOWS",
+   "The app releases the parcel."
+  ],
+  "footer": [
+   "Customs was simulated by",
+   "WireMock"
+  ],
+  "footer_x": 978
+ }
+}

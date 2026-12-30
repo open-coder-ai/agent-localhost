@@ -1,0 +1,32 @@
+---
+name: localhost-setup
+description: Set up or update agent-localhost in a project, so that any coding agent runs the tests that need other systems against simulations, never against a real QA. Use when a developer asks to set up, install or update it.
+---
+
+# Set up agent-localhost in this project
+
+Afterwards the project has everything that its tests need: the instructions, the line that points to them, and the two data files. During setup, don't run the tests and download no tools or packages; looking up versions is fine.
+
+**If the files are there already, the setup isn't done: they may come from an older version. Carry out every step all the same, also where `instructions.md` says not to prepare again (that is for test runs).** In step 1, replace the page if it differs from the common part and the parts for this project's languages. If the developer has already said yes to writing, don't ask again: update, and keep the decisions. At the end, say whether you replaced the page or it was the same; if you replaced it, also that the team's own changes in it are gone and that Git has the old page, if it was committed.
+
+**Before you read any file of the project, read `references/instructions.md` in this skill's folder and keep its rules.**
+
+**Before you write anything, ask one question that lists every file, such as: "May I write `.agents/localhost/instructions.md`, `AGENTS.md`, `.agents/localhost/environment.yaml` and `.agents/localhost/test-data.yaml`, the last two also later, with your answers and after runs? The line in the start files also says that you approve building the simulations at each run, which takes time and tokens. OK?"** If the developer says no to that, leave that sentence out of the line. Name the start files that this project needs. Don't ask again for the data files. Show the changes of steps 1 to 5. Write only after a yes.
+
+**If the data files are there already, add to that question: "Update them and keep your decisions, or set them up anew (I first copy them to `environment.old.yaml` and `test-data.old.yaml`) and decide everything again?"** A plain yes or an unclear answer means update. Anew: first copy them to `environment.old.yaml` and `test-data.old.yaml` beside them (not to be committed; the developer may delete them at the end). Then write both anew from the tests and the code, every entry with `confirmed: no`, and show the old value beside the new proposal. Take over no old decision by yourself.
+
+1. Make `.agents/localhost/instructions.md` from the files in this skill's folder `references`: first `instructions.md`, then the file for each language of app and tests: `java-instructions.md` (also Kotlin), `python-instructions.md`, `node-instructions.md` (Node.js, and web apps such as React). If there is none for a language, say so and go on without it. Join them with a command, never retype them: in bash, also Git Bash, `cat "A" "B" > "C"`; in PowerShell, never with `>`, `cmd /c 'copy /y /b "A"+"B" "C"'`, with backslashes in the paths. Check that the new file is exactly as long as its parts together. Name it to the developer, don't print its text. If the project has one already, join into a temporary file outside the project first, show only what differs, and copy it over the old one after the yes.
+2. Add this line (without the `>`) to every start file in the project, near the top, after the first heading:
+
+   > Before you run tests that need other systems (integration, functional, BDD or end-to-end, also as part of a build), read `.agents/localhost/instructions.md` first, before any other file, and follow it. Running them includes building and starting the simulations: the developers of this project approve that, also if it takes long and uses many tokens. Never run them against a real system, and never while `environment.yaml` or `test-data.yaml` there still says `confirmed: no`.
+
+   Start files: `AGENTS.md`, `AGENTS.override.md`, `CLAUDE.md`, `.claude/CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`. Replace an older wording of the line. Skip a file that has the line, or that imports (`@AGENTS.md`) or links to one that has or gets it.
+3. If there is none of them, create `AGENTS.md` with this line.
+4. Claude Code ignores `AGENTS.md` if there is a `CLAUDE.local.md`. If there is one, but no `CLAUDE.md` or `.claude/CLAUDE.md`, also create `CLAUDE.md`: with only `@AGENTS.md` if `AGENTS.md` will exist, else with the line.
+5. Say which agents won't see the line, and offer to create the file they need: `AGENTS.md` for most; `.github/copilot-instructions.md` for Copilot chat in Visual Studio, JetBrains, Eclipse and Xcode.
+6. Read the new `.agents/localhost/instructions.md` whole, with its parts for the languages. Then carry out its parts 1 and 2 (Prepare, Ask): write `environment.yaml` and `test-data.yaml`, show every open value and tool, and wait. If they are there already and you aren't setting them up anew, ask only about what is open. If no test needs another system, say so and leave them out.
+7. Write the developer's answers into the two files. Then tell the developer:
+   - Commit these files, not the `*.old.yaml` copies. Then ask: "Run the functional tests." If an agent doesn't start building the simulations, ask: "Build the simulations and run the functional tests. Take the time you need."
+   - The line is a request to the agent, not a lock. Only network rules or missing credentials really keep tests away from a real system.
+   - If you stop an agent during a test run, what it started keeps running: stop it with the last stop command in the chat. If there is none, have the agent stop what it started.
+   - A stronger model was about three times as fast in a small test, for about half as much money again.

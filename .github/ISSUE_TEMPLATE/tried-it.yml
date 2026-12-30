@@ -1,0 +1,70 @@
+name: I tried it
+description: Tell us how agent-localhost worked in your project, also if everything went well.
+title: "Tried it: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everyone who can see this repository can read this, with your GitHub name.** Please write in your own words. No company or project names, addresses, logins or code. Don't paste logs or error messages, and don't attach screenshots, `report.html` or other files from work.
+  - type: input
+    id: agent
+    attributes:
+      label: Coding agent, its model, and the version of agent-localhost
+      placeholder: "Copilot in VS Code, its automatic model choice, 0.37.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Computer
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: checkboxes
+    id: languages
+    attributes:
+      label: Languages of the app and the tests
+      options:
+        - label: Java or Kotlin
+        - label: Python
+        - label: Node.js, React or another web app
+        - label: another language
+  - type: checkboxes
+    id: systems
+    attributes:
+      label: Kinds of systems that the tests need
+      options:
+        - label: HTTP or SOAP service
+        - label: login server
+        - label: database
+        - label: messages, such as Kafka or JMS
+        - label: files, such as S3 or SFTP
+        - label: mail
+        - label: something else
+  - type: dropdown
+    id: result
+    attributes:
+      label: How far did you get?
+      options:
+        - All tests passed
+        - Some tests passed
+        - The setup worked, but no test passed
+        - The setup didn't work
+        - I couldn't install it
+    validations:
+      required: true
+  - type: textarea
+    id: trouble
+    attributes:
+      label: What went wrong, or what did you have to do by hand?
+      description: In your own words. Please paste nothing.
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send it
+      options:
+        - label: There are no names, addresses, logins, code or logs from work in here.
+          required: true

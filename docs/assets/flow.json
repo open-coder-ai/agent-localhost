@@ -1,0 +1,142 @@
+{
+ "_": "Every word of the README flow chart (flow.svg). The steps are those of SKILL.md and of the parts of instructions.md. Drawn by render.mjs: node docs/assets/render.mjs flow",
+ "width": 1100,
+ "height": 600,
+ "titles": [
+  {
+   "x": 24,
+   "y": 56,
+   "t": "SET UP, ONCE"
+  },
+  {
+   "x": 24,
+   "y": 298,
+   "t": "RUN, EACH TIME"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "look",
+   "kind": "check",
+   "x": 24,
+   "y": 80,
+   "w": 320,
+   "h": 148,
+   "name": "1  The agent looks",
+   "lines": [
+    "Which systems do your app",
+    "and tests use, and which",
+    "values do they need?"
+   ]
+  },
+  {
+   "id": "ask",
+   "kind": "gap",
+   "x": 390,
+   "y": 80,
+   "w": 320,
+   "h": 148,
+   "name": "2  You decide",
+   "lines": [
+    "It is told to ask about each",
+    "open value and tool, and to",
+    "run nothing before you answer."
+   ]
+  },
+  {
+   "id": "save",
+   "kind": "output",
+   "x": 756,
+   "y": 80,
+   "w": 320,
+   "h": 148,
+   "name": "3  Saved in your project",
+   "lines": [
+    "instructions.md",
+    "environment.yaml",
+    "test-data.yaml"
+   ]
+  },
+  {
+   "id": "sim",
+   "kind": "check",
+   "x": 24,
+   "y": 322,
+   "w": 320,
+   "h": 148,
+   "name": "4  It simulates",
+   "lines": [
+    "One simulation for each",
+    "system, open only to",
+    "this computer"
+   ]
+  },
+  {
+   "id": "run",
+   "kind": "check",
+   "x": 390,
+   "y": 322,
+   "w": 320,
+   "h": 148,
+   "name": "5  It runs your tests",
+   "lines": [
+    "Your real app and tests,",
+    "with local addresses",
+    "and made-up logins"
+   ]
+  },
+  {
+   "id": "report",
+   "kind": "output",
+   "x": 756,
+   "y": 322,
+   "w": 320,
+   "h": 148,
+   "name": "6  You get a report",
+   "lines": [
+    "report.html",
+    "Results, test data, logs.",
+    "Then it stops what it started."
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "look",
+   "to": "ask"
+  },
+  {
+   "from": "ask",
+   "to": "save"
+  },
+  {
+   "from": "save",
+   "to": "sim",
+   "side": "down",
+   "at": 290,
+   "ym": 252
+  },
+  {
+   "from": "sim",
+   "to": "run"
+  },
+  {
+   "from": "run",
+   "to": "report"
+  }
+ ],
+ "footer": [
+  "The agent is asked to work like this. It is not a lock."
+ ],
+ "footer_y": 512,
+ "narrow": [
+  "SET UP, ONCE",
+  "look",
+  "ask",
+  "save",
+  "RUN, EACH TIME",
+  "sim",
+  "run",
+  "report"
+ ]
+}

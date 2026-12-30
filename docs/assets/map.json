@@ -1,0 +1,178 @@
+{
+ "_": "Every word of the README picture map.svg: what runs where. The tools are those of the Java table in the README. Drawn by render.mjs: node docs/assets/render.mjs map",
+ "width": 1100,
+ "height": 640,
+ "frames": [
+  {
+   "x": 24,
+   "y": 80,
+   "w": 806,
+   "h": 420
+  },
+  {
+   "x": 866,
+   "y": 80,
+   "w": 210,
+   "h": 420,
+   "off": true
+  }
+ ],
+ "titles": [
+  {
+   "x": 24,
+   "y": 56,
+   "t": "YOUR COMPUTER"
+  },
+  {
+   "x": 866,
+   "y": 56,
+   "t": "REAL QA",
+   "off": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "tests",
+   "kind": "input",
+   "x": 48,
+   "y": 230,
+   "w": 196,
+   "h": 120,
+   "name": "Your tests",
+   "lines": [
+    "Real. No file",
+    "is changed"
+   ]
+  },
+  {
+   "id": "app",
+   "kind": "input",
+   "x": 290,
+   "y": 230,
+   "w": 196,
+   "h": 120,
+   "name": "Your app",
+   "lines": [
+    "Real. No file",
+    "is changed"
+   ]
+  },
+  {
+   "id": "rest",
+   "kind": "output",
+   "x": 540,
+   "y": 104,
+   "w": 266,
+   "h": 68,
+   "name": "Web services",
+   "lines": [
+    "WireMock"
+   ]
+  },
+  {
+   "id": "login",
+   "kind": "output",
+   "x": 540,
+   "y": 181,
+   "w": 266,
+   "h": 68,
+   "name": "Login server",
+   "lines": [
+    "mock-oauth2-server"
+   ]
+  },
+  {
+   "id": "db",
+   "kind": "output",
+   "x": 540,
+   "y": 258,
+   "w": 266,
+   "h": 68,
+   "name": "Oracle database",
+   "lines": [
+    "H2 in Oracle mode"
+   ]
+  },
+  {
+   "id": "kafka",
+   "kind": "output",
+   "x": 540,
+   "y": 335,
+   "w": 266,
+   "h": 68,
+   "name": "Kafka",
+   "lines": [
+    "Kafka itself, one broker"
+   ]
+  },
+  {
+   "id": "mail",
+   "kind": "output",
+   "x": 540,
+   "y": 412,
+   "w": 266,
+   "h": 68,
+   "name": "Mail",
+   "lines": [
+    "GreenMail"
+   ]
+  },
+  {
+   "id": "qa",
+   "kind": "off",
+   "x": 886,
+   "y": 217,
+   "w": 170,
+   "h": 146,
+   "name": "Not used",
+   "lines": [
+    "The agent is told",
+    "to stay away",
+    "from it"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "tests",
+   "to": "app"
+  },
+  {
+   "from": "app",
+   "to": "rest"
+  },
+  {
+   "from": "app",
+   "to": "login"
+  },
+  {
+   "from": "app",
+   "to": "db"
+  },
+  {
+   "from": "app",
+   "to": "kafka"
+  },
+  {
+   "from": "app",
+   "to": "mail"
+  }
+ ],
+ "footer": [
+  "An example with Java. Your coding agent starts a simulation",
+  "for each system that your app and tests use."
+ ],
+ "footer_y": 528,
+ "narrow": [
+  "YOUR COMPUTER",
+  "tests",
+  "app",
+  "rest",
+  "login",
+  "db",
+  "kafka",
+  "mail",
+  "REAL QA",
+  "qa"
+ ]
+}
