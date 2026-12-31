@@ -20,7 +20,7 @@ Has the developer just answered your question? Then first write the answer down:
 
 1. Look at `.agents/localhost/resilience.yaml` and take the first line that fits. Decided means `confirmed: yes` or `accepted`; `skip` doesn't run.
    - It is missing, or has no `resilience`: read `references/propose.md`, carry it out, ask, and end your turn.
-   - A limit is missing, for a system that the app waits for in a situation or for its caller: step 3 of `references/propose.md`, then ask only about what is open and end your turn, even if every situation is decided. If nothing is open, go on with step 2.
+   - **It has no `limits`,** or no entry there for a system that the app waits for in a situation, or none for the answer to the caller: carry out step 3 of `references/propose.md`, write the entries, ask only about what is open and end your turn, **even if every situation is decided and names a time in `expected`.** If nothing is open, go on with step 2.
    - Something says `confirmed: no`: ask only about that and end your turn.
    - Otherwise this is a repeat. Ask nothing and propose nothing new, unless the developer names another situation or asks what else fits: then `references/propose.md`.
 2. Read `references/run.md`, and for the systems that the situations disturb also `references/web-services.md`, `references/database.md` or `references/kafka.md`. Then run one situation at a time.

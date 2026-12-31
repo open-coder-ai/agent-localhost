@@ -25,7 +25,7 @@ After about five minutes on a situation, write `can't tell` and why, and go on.
 
 ## For every kind of app
 
-A situation with `how` in its entry: disturb, check and undo as `how` says.
+A name with `*` or `mine`: disturb, check and undo as `how` in its entry says. Every other: as the tables say, whatever stands in its entry.
 
 | Situation | How to do it |
 |---|---|
