@@ -75,9 +75,9 @@ Did you try it in a project of your own? [Tell us how it went](https://github.co
 
 ## Run the resilience tests
 
-Functional tests show that your app works when everything around it works. Resilience tests show what it does when something doesn't. They are a skill of their own in the plugin. Once your functional tests pass, ask: *"Run the resilience tests."*
+Functional tests show that your app works when everything around it works. Resilience tests show what it does when something doesn't. They are a skill of their own in the plugin. The two stand alone: ask *"Run the functional tests."*, *"Run the resilience tests."* or *"Run both."* Your project needs no functional tests for the resilience tests.
 
-1. The agent proposes the three situations that would do the most harm to your app, and what the app should do then. **You decide; before that, it is told to disturb nothing.** Your answers are kept in `.agents/localhost/resilience.yaml`, and every later run uses them again.
+1. The agent reads your code and proposes the three situations that would do the most harm to your app, and what the app should do then. It also lists everything else that can go wrong for what your app does, and says what we have never tried. **You choose by number; before that, it is told to disturb nothing.** Your answers are kept in `.agents/localhost/resilience.yaml`, and every later run uses them again.
 
    The time limits are in there too: how long your app waits for each system, and how long its caller waits. The agent takes what is fixed in your app. For a value that is set only when the app is deployed, it proposes one (30 seconds if it finds nothing) and asks you. Then it starts the app with your value for these tests. To try a stricter one, change the number:
 
@@ -94,8 +94,8 @@ Functional tests show that your app works when everything around it works. Resil
 | Two systems in one case | the second fails after the first said yes |
 | SQL database (PostgreSQL, or H2 in place of Oracle and SQL Server) | the connection breaks while saving; somebody else has the row; it is away |
 | Whoever calls your app | the same request comes twice |
-| Kafka, your app reads | a message comes twice; a message can't be read; the app dies after the work |
-| Kafka, your app sends | the topic refuses the message |
+| Kafka, your app reads | a message comes twice; a message can't be read; the app dies after the work; the work for a message fails for a while |
+| Kafka, your app sends | the topic refuses the message; Kafka is away |
 
 Your app has survived if nothing is lost, done twice or let through without a check, the caller is told the truth in time, and the app recovers by itself.
 

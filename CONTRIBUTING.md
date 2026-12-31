@@ -4,7 +4,7 @@ Thanks for helping. Did you try it? [Tell us how it went](https://github.com/ope
 
 ## Where things are
 
-In `plugins/agent-localhost/skills/localhost-setup`, `SKILL.md` sets a project up. The folder `references` holds the page that ends up in the project: `instructions.md` for every project, and one file per language. The setup joins them. `plugins/agent-localhost/skills/resilience-tests` is a skill of its own, so that a normal test run doesn't have to read it. The folder stays flat; what is true for one language only goes into its file. The other files only tell each coding agent where to find the skill.
+In `plugins/agent-localhost/skills/localhost-setup`, `SKILL.md` sets a project up. The folder `references` holds the page that ends up in the project: `instructions.md` for every project, and one file per language. The setup joins them. `plugins/agent-localhost/skills/resilience-tests` is a skill of its own, so that a normal test run doesn't have to read it. Its `SKILL.md` is slim: the hard rules, when to ask, when to run, and which file of `references` to read when. The folder stays flat; what is true for one language only goes into its file. The other files only tell each coding agent where to find the skill.
 
 ## What stays as it is
 
@@ -17,7 +17,7 @@ In `plugins/agent-localhost/skills/localhost-setup`, `SKILL.md` sets a project u
 - What the team already has comes first, and developers can change every tool.
 - Each language gets tools of its own: Java apps need Java 17 or newer; Node.js, React and Python apps need no Java. A Java tool for them only where their language has none, or as the other choice.
 - Nothing runs before a developer has decided on every value and tool. They can confirm, accept or skip.
-- Functional tests first: resilience tests start only when they pass. Their situations come from the skill, what the app should do then from the developer.
+- Functional tests and resilience tests stand alone: neither starts the other, unless the developer asks for both. The situations come from the skill, what the app should do then from the developer.
 
 ## Pull requests
 

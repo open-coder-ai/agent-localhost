@@ -2,13 +2,14 @@
 
 ## Before the first situation
 
+- Start the simulations and the app as part 3 of `instructions.md` says, up to the step that runs the tests.
 - Read the limits in the app again and update what came from it. If one has changed there, or differs from a decided value, say so in the report.
 - Make up new ids for every run of a case, and give the simulations their answers.
 
 ## One situation at a time
 
-1. Start fresh: the same data as before every test run, and the app started again with each decided value in its `setting` (never for the functional tests; Spring: as a start argument, `--warehouse.timeout=30s`, since variables miss some names). Check in a log or by time that it arrived, else write `not applied`.
-2. **Count first, undisturbed** (once for each case): run the case and note the answers to the caller, records, messages and calls that change something, also those that no case asked for.
+1. Start fresh: the data that `instructions.md` asks for before every test run, and the app started again with each decided value in its `setting` (Spring: as a start argument, `--warehouse.timeout=30s`, since variables miss some names). Check in a log or by time that it arrived, else write `not applied`.
+2. **Count first, undisturbed** (once for each case): run the case and note the answers to the caller, records, messages and calls that change something, also those that no case asked for. **The case works only if** the answer and every record, message and call that it should cause are there, and no simulation's log shows a request that it refused or didn't know (unless that is harmless). If it doesn't work, disturb nothing: repair the simulation if that is wrong; else the result is `not tested`, because the app already fails undisturbed.
 3. Disturb only the call or message that the case itself triggers. If that would also hit a test's logins or preparation, prepare and send the request or message yourself. The disturbed simulation may answer by the order of the calls; all others answer as always.
 4. Run the case with new ids. **Check that the disturbance hit:** a log or the topic shows the call or message refused, delayed, cut or repeated. Otherwise the result is `not tested`.
 5. Undo the disturbance. Then wait longer than the app's longest pause between two attempts (an open circuit breaker is one too), but no more than two minutes; ten seconds if it never tries again.
@@ -22,9 +23,9 @@ After about five minutes on a situation, write `can't tell` and why, and go on.
 
 **Send the output of every program that you start to a file, also in your own scripts,** or your command hangs.
 
-At the very end, run the functional tests once more, but keep the folders of the situations in `last-run/`.
-
 ## For every kind of app
+
+A situation with `how` in its entry: disturb, check and undo as `how` says.
 
 | Situation | How to do it |
 |---|---|

@@ -1,5 +1,7 @@
 # Propose and ask
 
+Start nothing for this: reading the project is enough.
+
 1. Find in the code what the app does: which headings of the list below fit, for the systems in `environment.yaml`, and which of its cases change something, save in two tables or need two systems. Then choose:
    - **the three situations that would do the most harm:** something lost, done twice or let through without a check, then a false success, then a long wait;
    - **every other name under these headings that fits this app,** also those that were never tried, and what else you see in the code, marked `mine`.
@@ -13,11 +15,16 @@
 
    > **I propose these three:** 1. … 2. … 3. … (each with why, and what the app should do then)
    > **These fit too:** 4. … · 5. … (never tried) · 6. … (mine) …
-   > **Doesn't apply:** … (each heading in a few words)
+   > **Doesn't apply:** … (each heading that doesn't fit, and why, in a few words)
    > **Limits:** … (value and source; which ones are open)
    > Which ones shall I run, and are the limits right? For example: "1, 2 and 6, limits as proposed".
 
-   The answers mean the same as in `instructions.md`. If the developer chooses others, write their entries in the same way and ask once more, only about these.
+6. **When the answer comes,** write it down; the words mean the same as in `instructions.md`:
+   - A chosen situation gets `confirmed: accepted`, or `yes` if the developer said what the app should do.
+   - A proposed one that wasn't chosen: remove its entry and add its name to `also fits`.
+   - One chosen from the others: take its name out of `also fits`, write an entry for it as in steps 2 to 4, and ask once more, only about these.
+
+   Nothing open any more? Go on with step 2 of `SKILL.md`.
 
 ```yaml
 limits:
@@ -64,4 +71,4 @@ also fits:   # not chosen, for the report
 - the topic refuses · Kafka is away
 - never tried: the confirmation is lost · too few copies · the topic doesn't exist · the right to send is gone
 
-If the developer chooses one that was never tried, say first how you will disturb it, how you will see that it hit and how you will undo it, write that as `how` in its entry, and ask. If you can't say all three: `not tested`.
+If the developer chooses one that was never tried or is marked `mine`, say first how you will disturb it, how you will see that it hit and how you will undo it, write that as `how` in its entry, and ask. If you can't say all three: `not tested`.

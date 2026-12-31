@@ -1,5 +1,12 @@
 # Changes
 
+## 0.6.0
+- Functional tests and resilience tests stand alone. "Run the resilience tests" no longer runs the functional tests; each case is run undisturbed first. Ask "Run both" if you want both. A project without functional tests can use the resilience tests too.
+- The agent shows the full list of what can go wrong for what your app does, about 60 names, and recommends three. You choose by number. What we never tried is marked, and what you don't choose is in the report.
+- Two new situations for Kafka: the work for a message fails for a while (with the default of Spring Kafka, the message can be lost), and Kafka is away while your app sends (with older clients, a message can go out although the caller was told that it failed).
+- The skill is slim: its instructions are in `references`, and an agent reads only what your app needs.
+- To update, update the plugin. Your decisions in `resilience.yaml` stay.
+
 ## 0.5.0
 - Time limits: `resilience.yaml` holds how long your app waits for each system and how long its caller waits. The agent takes what is fixed in your app, and asks about what is set only when the app is deployed. Without any value, it proposes 30 seconds.
 - For these tests, the app is started with your values. An app that waits longer than its limit has not survived, and the report shows each limit and whether the test set it.
