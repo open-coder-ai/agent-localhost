@@ -1,6 +1,6 @@
 # Simulated environment for the tests
 
-**Asked for resilience tests, chaos tests or a fire drill? Read `resilience.md` beside this page too, and follow both.**
+**Asked for resilience tests, chaos tests or a fire drill? Use the skill `resilience-tests`. If you don't have it, disturb nothing, and say that it comes with the plugin agent-localhost.**
 
 Tests that need other systems (databases, queues, web services, mail): run them here against simulations that you start yourself (part 3). Run all other tests as usual.
 

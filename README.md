@@ -5,7 +5,7 @@
 
 An app that depends on other systems, such as web services, a login server, a database or Kafka, is often tested in a shared QA system. agent-localhost is one page of instructions that lets your coding agent do it without one: it starts simulations of the systems that your app uses, points the app and the tests at them, runs the tests, and reports. It is for development only, not for CI.
 
-**Today:** your functional and BDD tests, and [resilience tests](#run-the-resilience-tests), also known as chaos testing: how does your app cope when a web service or Kafka misbehaves? **Planned:** resilience tests for databases, and many requests at once.
+**Today:** your functional and BDD tests, and [resilience tests](#run-the-resilience-tests), also known as chaos testing: how does your app cope when a web service or Kafka misbehaves? **Planned:** resilience tests for databases.
 
 <p><picture><source media="(max-width: 600px)" srcset="docs/assets/map-narrow.svg"><img src="docs/assets/map.svg" width="100%" alt="What runs where, in an example with Java. On your computer: your real tests call your real app, and no file of either is changed. Your coding agent starts a simulation for each system that the app and the tests use: WireMock for web services, mock-oauth2-server for the login server, H2 for an Oracle database, one Kafka broker, and GreenMail for mail. The real systems are not used: the agent is told to stay away from them."></picture></p>
 
@@ -30,16 +30,16 @@ An app that depends on other systems, such as web services, a login server, a da
    | Codex | `codex plugin marketplace add open-coder-ai/agent-localhost`<br>`codex plugin add agent-localhost@agent-localhost` |
    | Factory Droid | `droid plugin marketplace add open-coder-ai/agent-localhost`<br>`droid plugin install agent-localhost@agent-localhost` |
    | Grok | `grok plugin install open-coder-ai/agent-localhost#plugins/agent-localhost`<br>`grok plugin enable agent-localhost` |
-   | Gemini CLI | `gemini skills install https://github.com/open-coder-ai/agent-localhost.git --path plugins/agent-localhost/skills/localhost-setup` |
+   | Gemini CLI | `gemini skills install https://github.com/open-coder-ai/agent-localhost.git --path plugins/agent-localhost/skills/localhost-setup`<br>for resilience tests, the same with `…/skills/resilience-tests` |
    | Devin CLI * | `devin plugins install open-coder-ai/agent-localhost#plugins/agent-localhost` |
    | Kimi Code * | `/plugins install https://github.com/open-coder-ai/agent-localhost/tree/main/plugins/agent-localhost` |
    | VS Code with Copilot * | Agent Customizations → Plugins → Browse → Configure Marketplaces → Add Marketplace: `open-coder-ai/agent-localhost`. Then install it under Browse |
    | Cursor *, goose *, Antigravity * | download this repository and copy its folder `plugins/agent-localhost` to `~/.cursor/plugins/local/` (Cursor), `~/.agents/plugins/` (goose) or `~/.gemini/config/plugins/` (Antigravity) |
-   | any other agent, such as OpenCode, OpenHands or Cline | download this repository and copy its folder `plugins/agent-localhost/skills/localhost-setup` into your project's `.agents/skills` |
+   | any other agent, such as OpenCode, OpenHands or Cline | download this repository and copy the folders in `plugins/agent-localhost/skills` into your project's `.agents/skills` |
 
    Commands that start with `/` go into the agent's chat, the others into a terminal. Then start a new session. Use only one way: with a plugin and a copied folder, the agent has the skill twice.
 
-   \* From the maker's documentation; we haven't tried it. For the others, we tried the installation on Linux: the agent lists the skill. In the last row, we tried only OpenCode. That says nothing about the setup or the tests; Droid, Grok, Gemini CLI and OpenCode have run neither yet.
+   \* From the maker's documentation; we haven't tried it. For the others, we tried the installation on Linux: the agent lists the skill. The second skill, `resilience-tests`, we have seen only in Claude Code, Codex and Copilot CLI. In the last row, we tried only OpenCode. That says nothing about the setup or the tests; Droid, Grok, Gemini CLI and OpenCode have run neither yet.
 2. Ask in your project: *"Set up agent-localhost in this project."*
 3. Look at the changes it shows you and say yes.
 4. It writes the two data files and asks you about every value and tool in them. Answer, and commit everything.
@@ -51,10 +51,9 @@ This is what your project gets:
 | `.agents/localhost/instructions.md` | the page of instructions: a common part, and a part for each language of your project |
 | `.agents/localhost/environment.yaml` | which systems the tests need, and which tools stand in for them |
 | `.agents/localhost/test-data.yaml` | every value that the simulations hold or answer |
-| `.agents/localhost/resilience.md` | the instructions for resilience tests, read only when somebody asks for them |
 | one line in `AGENTS.md`, `CLAUDE.md` or your agent's own start file | tells the agent to read the page before it runs such tests. If there is no start file, `AGENTS.md` is created |
 
-Only the person who sets it up needs the plugin. After that, everybody's agent reads the files in the project and builds the simulations at each run, which takes time and tokens.
+Only the person who sets it up needs the plugin. After that, everybody's agent reads the files in the project and builds the simulations at each run, which takes time and tokens. Only [resilience tests](#run-the-resilience-tests) need the plugin for everybody who runs them.
 
 ## Use it
 
@@ -76,21 +75,25 @@ Did you try it in a project of your own? [Tell us how it went](https://github.co
 
 ## Run the resilience tests
 
-Functional tests show that your app works when everything around it works. Resilience tests show what it does when something doesn't. Once your functional tests pass, ask: *"Run the resilience tests."*
+Functional tests show that your app works when everything around it works. Resilience tests show what it does when something doesn't. They are a skill of their own in the plugin. Once your functional tests pass, ask: *"Run the resilience tests."*
 
-1. The agent picks the situations that fit your app, at most five, and proposes what the app should do in each. **You decide; before that, it is told to disturb nothing.** Your answers are kept in `.agents/localhost/resilience.yaml`.
-2. For each situation, it runs a case undisturbed, disturbs one system, runs the case again, undoes the disturbance, and runs it once more. It is told to disturb only the simulations and your app, never a real system.
+1. The agent proposes the three situations that would do the most harm to your app, and what the app should do then. **You decide; before that, it is told to disturb nothing.** Your answers are kept in `.agents/localhost/resilience.yaml`.
+2. It disturbs one simulation at a time, never a real system, and counts before and after: such as payments, messages and records.
 3. The report says for each: survived, not survived, not tested or can't tell, with the log lines and counts that show it.
 
-| System | Situation |
+| Where | What goes wrong |
 |---|---|
-| Web service that your app calls | fails once; is slow; does the work, but the answer is lost; is down for a while |
+| Web service that your app calls | fails once; says "come back later"; answers something else; refuses the app's token; is slow; does the work, but the answer is lost; is down |
+| Two systems in one case | the second fails after the first said yes |
+| Whoever calls your app | the same request comes twice |
 | Kafka, your app reads | a message comes twice; a message can't be read; the app dies after the work |
 | Kafka, your app sends | the topic refuses the message |
 
-Your app has survived if nothing is lost, nothing is done twice, the caller is told the truth in time, and the app recovers by itself.
+Your app has survived if nothing is lost, done twice or let through without a check, the caller is told the truth in time, and the app recovers by itself.
 
-We tried it with two small Java apps with faults of their own and with three versions in which we had planted faults, none of them found by the functional tests; with Claude Code on Linux and a small model, the last four times with today's rules. In all 21 situations, the agent judged rightly whether the app had survived (13 times it had not); one remark beside a verdict was wrong. We never saw "a message comes twice" fail. A run took between 10 and 47 minutes, functional tests and downloads included; the setup was done and the questions about the situations were already answered. Not tried: other agents, Windows, macOS, apps in Python or Node.js, and large apps. It says nothing about speed: simulations on your computer can't show how fast the real environment is.
+While writing it, we tried this with three small Java apps and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. In all 30 situations of 9 runs, the agent judged rightly whether the app had survived. Two were real faults in an app of ours, not planted ones. A run took 10 to 48 minutes. Not tried: other agents, Windows, macOS, apps in Python or Node.js, and large apps.
+
+Not covered yet: databases, queues other than Kafka, many requests at once, and misuse on purpose. It is no security test, and it says nothing about speed.
 
 ## What it covers
 
