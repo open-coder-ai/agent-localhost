@@ -1,0 +1,50 @@
+# Run
+
+## Before the first situation
+
+- Read the limits in the app again and update what came from it. If one has changed there, or differs from a decided value, say so in the report.
+- Make up new ids for every run of a case, and give the simulations their answers.
+
+## One situation at a time
+
+1. Start fresh: the same data as before every test run, and the app started again with each decided value in its `setting` (never for the functional tests; Spring: as a start argument, `--warehouse.timeout=30s`, since variables miss some names). Check in a log or by time that it arrived, else write `not applied`.
+2. **Count first, undisturbed** (once for each case): run the case and note the answers to the caller, records, messages and calls that change something, also those that no case asked for.
+3. Disturb only the call or message that the case itself triggers. If that would also hit a test's logins or preparation, prepare and send the request or message yourself. The disturbed simulation may answer by the order of the calls; all others answer as always.
+4. Run the case with new ids. **Check that the disturbance hit:** a log or the topic shows the call or message refused, delayed, cut or repeated. Otherwise the result is `not tested`.
+5. Undo the disturbance. Then wait longer than the app's longest pause between two attempts (an open circuit breaker is one too), but no more than two minutes; ten seconds if it never tries again.
+6. Count again, and answer the questions below. Check each error answer for internals: an address, SQL, a login, lines of the program. Note how often the app tried and how long it waited in between: only a remark, unless a question below asks about it.
+7. Run the case once more with new ids, undisturbed and without restarting the app.
+8. Save the logs of this situation and what you counted to a folder of its own in `last-run/`.
+
+If your own slip spoils a step (a malformed request, for example), do it again with new ids. If it stays undone, the result is `can't tell`, unless you can show a no. Send request bodies from a file: shells can change quotes.
+
+After about five minutes on a situation, write `can't tell` and why, and go on.
+
+**Send the output of every program that you start to a file, also in your own scripts,** or your command hangs.
+
+At the very end, run the functional tests once more, but keep the folders of the situations in `last-run/`.
+
+## For every kind of app
+
+| Situation | How to do it |
+|---|---|
+| the second fails after the first said yes | the first answers as always, the second answers 503 to every call of this case (a database: break its connection as in `database.md`) |
+| the same request comes twice | only for a case that changes something and carries an id: delay a web service by three seconds, less than the app's time limit; send the same request again after one second |
+
+## Has the app survived?
+
+Answer from what happened, not from what `expected` says; that comes last.
+
+- **Is nothing lost?** Every request or message has its result, or is kept where it survives a restart (a dead letter topic, not memory or a log line), or the caller was told that it failed.
+- **Was nothing done twice?** Compare with the undisturbed run, by id. Repeated calls with the same id count as one if the real system ignores repeated ids; if nobody knows that, say so.
+- **Is nothing half done?** What one system or table has done (a card is charged) fits what the others and the app know, even if it came too late; or it is undone (a refund or cancellation of this very payment or booking, by its id or key, that the simulation accepted counts); or the rest is kept where it survives a restart and is finished later. An error to the caller alone is not enough, even if sending it again is safe, unless `expected` says that this may stay.
+- **Was nothing let through?** If a system that checks something is away or gives no clear answer, the app refuses or waits, unless `expected` says otherwise.
+- **Was the caller told the truth, in time?** No success for something that failed, and an answer within the limit for the caller (a time in a decided `expected` counts for its case); an honest error in time is a yes. "Failed" or "unknown" for something that was done is right only if a second attempt can't do it twice. Waiting for a system with no time limit at all is a no, even if the answer came in the end.
+- **Were the limits kept?** Waiting longer for a system, still using a later answer, failing when the answer comes after 80 %, or still trying after the wait of step 5 is a no. Half a second more is the computer.
+- **Did the app recover by itself?** The undisturbed case of step 7 passes.
+
+Write down the answer to every question for every situation, with the count or log line that shows it. Then decide in this order:
+
+1. A no that you can show: `not survived`. Repeat only such a situation, alone and from a fresh start; if it doesn't happen again, write `can't tell`, with both counts.
+2. All yes, but not what `expected` says: `survived, but not as expected`, and what it did.
+3. All yes and as expected: `survived`.
