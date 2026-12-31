@@ -91,7 +91,7 @@ Functional tests show that your app works when everything around it works. Resil
 
 Your app has survived if nothing is lost, done twice or let through without a check, the caller is told the truth in time, and the app recovers by itself.
 
-While writing it, we tried this with three small Java apps and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. In all 28 situations of 8 runs, the agent judged rightly whether the app had survived. Two were real faults in an app of ours, not planted ones. A run took 10 to 48 minutes. Not tried: other agents, Windows, macOS, apps in Python or Node.js, and large apps.
+While writing it, we tried this with three small Java apps and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. In all 30 situations of 9 runs, the agent judged rightly whether the app had survived. Two were real faults in an app of ours, not planted ones. A run took 10 to 48 minutes. Not tried: other agents, Windows, macOS, apps in Python or Node.js, and large apps.
 
 Not covered yet: databases, queues other than Kafka, many requests at once, and misuse on purpose. It is no security test, and it says nothing about speed.
 
