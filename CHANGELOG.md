@@ -2,7 +2,7 @@
 
 ## 0.6.0
 - Functional tests and resilience tests stand alone. "Run the resilience tests" no longer runs the functional tests; each case is run undisturbed first. Ask "Run both" if you want both. A project without functional tests can use the resilience tests too.
-- The agent shows the full list of what can go wrong for what your app does, about 60 names, and recommends three. You choose by number. What we never tried is marked, and what you don't choose is in the report.
+- The agent shows the full list of what can go wrong for what your app does, and recommends three. The list has 58 names, each with a number of its own, such as R4; you choose by number. The 40 that we never tried are marked, and what you don't choose is in the report.
 - Two new situations for Kafka: the work for a message fails for a while (with the default of Spring Kafka, the message can be lost), and Kafka is away while your app sends (with older clients, a message can go out although the caller was told that it failed).
 - The skill is slim: its instructions are in `references`, and an agent reads only what your app needs.
 - To update, update the plugin. Your decisions in `resilience.yaml` stay.
