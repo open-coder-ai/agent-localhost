@@ -1,5 +1,9 @@
 # Changes
 
+## 0.4.1
+- The report of the resilience tests always has the same layout: the result, what to repair (the worst first), what was not tested, and the details folded. A developer sees about half of the words at once.
+- To update, update the plugin. The files in your project stay as they are.
+
 ## 0.4.0
 - The resilience tests cover SQL databases: the connection breaks while saving, somebody else has the row, and the database is away. They work with PostgreSQL, and with H2 in place of Oracle and SQL Server.
 - To update, update the plugin. The files in your project stay as they are.
