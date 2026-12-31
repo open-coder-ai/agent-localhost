@@ -1,5 +1,11 @@
 # Changes
 
+## 0.3.0
+- The resilience tests are a skill of their own, `resilience-tests`. Nobody has to read them who doesn't use them. Whoever runs them needs the plugin, or a copy of the skill's folder.
+- Five more situations: an answer has changed, the app's token no longer works, a service says "come back later", the second of two systems fails after the first said yes, and the same request comes twice.
+- The report also says how often the app tried again, whether it went on without a check of rights or fraud, and whether an error message shows internals.
+- Coming from 0.2.0: run the setup again. It asks to delete the old `resilience.md`; your decisions stay.
+
 ## 0.2.0
 - New: resilience tests, also known as chaos testing. Ask "Run the resilience tests", and the agent shows how your app copes when a web service fails, is slow, loses its answer or is down, and when a Kafka message comes twice, can't be read or is refused, or the app dies after the work. You decide first what the app should do then.
 - The setup copies the page for it, `resilience.md`, into your project. Run the setup again to get it; your decisions stay. The line in your start files now names them too.
