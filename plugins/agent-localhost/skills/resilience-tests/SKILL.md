@@ -1,6 +1,6 @@
 ---
 name: resilience-tests
-description: Test how an app copes when a web service or Kafka fails, is slow or answers something else, or when the same request comes twice, against the simulations of agent-localhost. Use when a developer asks for resilience tests, chaos tests or a fire drill.
+description: Test how an app copes when a web service, an SQL database or Kafka fails, is slow or answers something else, or when the same request comes twice, against the simulations of agent-localhost. Use when a developer asks for resilience tests, chaos tests or a fire drill.
 ---
 
 # Resilience tests
@@ -10,7 +10,7 @@ Read the project's `.agents/localhost/instructions.md` first; all its rules appl
 ## 1. Before you start
 
 1. Run the functional tests as `instructions.md` says. If one fails, stop and report that.
-2. Find in the code how the app uses each web service and Kafka topic in `environment.yaml` (calls it, reads from it, sends to it), and the cases that change something or need two systems. Propose the three situations of part 4 that would do the most harm: something lost, done twice or let through without a check, then a false success, then a long wait. Name the others that fit; the developer may choose more.
+2. Find in the code how the app uses each web service, SQL database and Kafka topic in `environment.yaml` (calls it, reads from it, sends to it), and the cases that change something, save in two tables or need two systems. Propose the three situations of part 4 that would do the most harm: something lost, done twice or let through without a check, then a false success, then a long wait. Name the others that fit; the developer may choose more.
 3. For each, propose in one sentence that can be checked what the app should do then, and how soon the caller must have an answer. Not "asks again if it can": either it must ask again, or an error is enough. Only tests and the project's instructions for agents say what it should do; what only the code shows is a proposal. Say too what you will count for each id, such as payments and shipments.
 4. Make up new ids for every run of a case, or the app rightly refuses it as done, and give the simulations their answers. Only "the same request comes twice" sends one id twice.
 5. Write all this to `.agents/localhost/resilience.yaml`, show it as a table, ask, and end your turn. **Disturb nothing while an entry there says `confirmed: no`.** The answers mean the same as in `instructions.md`; decided entries keep their mark.
@@ -48,7 +48,7 @@ Undo every disturbance before you end your turn, also if you stop early. At the 
 
 - **Is nothing lost?** Every request or message has its result, or is kept where it survives a restart (a dead letter topic, not memory or a log line), or the caller was told that it failed.
 - **Was nothing done twice?** Compare with the undisturbed run, by id. Repeated calls with the same id count as one if the real system ignores repeated ids; if nobody knows that, say so.
-- **Do two systems still fit together?** If only the first has done its part, it is undone, or the rest is kept where it survives a restart and is finished later. An error to the caller alone is not enough, unless `expected` says so.
+- **Do two systems, or two tables, still fit together?** If only the first has done its part, it is undone, or the rest is kept where it survives a restart and is finished later. An error to the caller alone is not enough, unless `expected` says so.
 - **Was nothing let through?** If a system that checks something is away or gives no clear answer, the app refuses or waits, unless `expected` says otherwise.
 - **Was the caller told the truth, in time?** No success for something that failed, and an answer within the expected time. "Failed" or "unknown" for something that was done is right only if a second attempt can't do it twice. No time limit at all is a no, even if the answer came in the end.
 - **Did the app recover by itself?** The undisturbed case of step 7 passes.
@@ -66,13 +66,23 @@ Undo every disturbance before you end your turn, also if you stop early. At the 
 | Web service | is slow | the answer takes longer than the app's time limit; if you find none, 30 seconds | has no time limit; repeats the call and does it twice |
 | Web service | does the work, but the answer is lost | the connection closes without an answer (WireMock: fault `EMPTY_RESPONSE`; the request is in its log) | repeats without the same id, or reports a failure |
 | Web service | is down for a while | stop the simulation before the case; start it again ten seconds after the app's first attempt | gives up, or doesn't connect again; goes on without it, although it checks rights, fraud or credit |
-| Two systems in one case | the second fails after the first said yes | the first answers as always, the second answers 503 to every call of this case | the first stays done, and nobody undoes or finishes it |
+| Two systems in one case | the second fails after the first said yes | the first answers as always, the second answers 503 to every call of this case (a database: break its connection as below) | the first stays done, and nobody undoes or finishes it |
+| SQL database | the connection breaks while saving | for a case that writes two rows or more: lock the one that it writes last; when the app waits for it, end the app's session, then unlock | half of it is saved |
+| SQL database | somebody else has the row | lock it for longer than the app's time limit; if you find none, 30 seconds | waits as long as the lock lasts |
+| SQL database | is away | let nobody in until the caller has an answer, at most 40 seconds; without a caller, 40 seconds | says that it is saved; never connects again |
 | The app's caller | the same request comes twice | only for a case that changes something and carries an id: delay a web service by three seconds, less than the app's time limit; send the same request again after one second | does the work twice |
 | Kafka, the app reads | a message comes twice | send the same message again: same key, same id, same partition | doesn't check whether it has handled the id |
 | Kafka, the app reads | a message can't be read | send half of a good message, then a good one to the same partition | stops there for ever, or drops it without a trace |
 | Kafka, the app reads | the app dies after the work | once the result is there and the offset is committed, end the app hard: by the number of the process that listens on its port, never one found by name. Wait until its consumer group is inactive (up to a minute), move the group back by one message on that partition (Kafka's consumer-groups tool, class `org.apache.kafka.tools.consumer.group.ConsumerGroupCommand` in `kafka-tools`: `--group <group> --topic <topic>:<partition> --reset-offsets --shift-by -1 --execute`), and start the app again | remembers handled ids only in memory |
 | Kafka, the app sends | the topic refuses | set `max.message.bytes=1` for the topic, run the case, take it back after five seconds. Not for an app that sends in transactions: `not tested` | doesn't look at the result of sending |
 
+**Disturb a database,** only the simulated one, with a small program of your own, logged in as its administrator (H2: as the app). It undoes everything after two minutes at most. Don't stop the database: H2 would lose its data.
+
+- **Lock:** `UPDATE <table> SET x = x WHERE …`, rolled back at the end. For a new row, insert one with the same unique value, or `LOCK TABLE <table> IN EXCLUSIVE MODE` (PostgreSQL). Not `SELECT … FOR UPDATE`: it can stop the app too early.
+- **PostgreSQL:** waiting session: `pg_stat_activity`, `wait_event_type = 'Lock'`; end it: `pg_terminate_backend(pid)`. Let nobody in: from the database `template1`, `ALTER DATABASE <name> ALLOW_CONNECTIONS false`, then end its sessions; `true` undoes it.
+- **H2:** add `;LOCK_TIMEOUT=60000` to the app's address, or H2 gives up after two seconds and a faulty app passes. Waiting session: `INFORMATION_SCHEMA.SESSIONS` (`SESSION_ID`, `EXECUTING_STATEMENT`); end it: `CALL ABORT_SESSION(<id>)`. Let nobody in: `SET EXCLUSIVE 2`, later `SET EXCLUSIVE 0`, same connection.
+- Other databases: `not tested`.
+
 ## 5. Report
 
-As in `instructions.md`, plus one table: situation, system, how you disturbed it, the log line that shows that it hit, the counts undisturbed and disturbed, what was expected, what happened, whether an error answer showed internals, and the result. For each `not survived`: what went wrong, the log lines and the place in the code. For each system, list the situations tested, those that fit but weren't tested, and those that can't be caused here. Say that databases and many requests at once are not part of these tests yet. Propose repairs in words; change nothing in the app.
+As in `instructions.md`, plus one table: situation, system, how you disturbed it, the log line that shows that it hit, the counts undisturbed and disturbed, what was expected, what happened, whether an error answer showed internals, and the result. For each `not survived`: what went wrong, the log lines and the place in the code. For each system, list the situations tested, those that fit but weren't tested, and those that can't be caused here. Say that many requests at once are not part of these tests, and that the real database can lock and fail differently. Propose repairs in words; change nothing in the app.

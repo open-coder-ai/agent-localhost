@@ -5,7 +5,7 @@
 
 An app that depends on other systems, such as web services, a login server, a database or Kafka, is often tested in a shared QA system. agent-localhost is one page of instructions that lets your coding agent do it without one: it starts simulations of the systems that your app uses, points the app and the tests at them, runs the tests, and reports. It is for development only, not for CI.
 
-**Today:** your functional and BDD tests, and [resilience tests](#run-the-resilience-tests), also known as chaos testing: how does your app cope when a web service or Kafka misbehaves? **Planned:** resilience tests for databases.
+**Today:** your functional and BDD tests, and [resilience tests](#run-the-resilience-tests), also known as chaos testing: how does your app cope when a web service, a database or Kafka misbehaves?
 
 <p><picture><source media="(max-width: 600px)" srcset="docs/assets/map-narrow.svg"><img src="docs/assets/map.svg" width="100%" alt="What runs where, in an example with Java. On your computer: your real tests call your real app, and no file of either is changed. Your coding agent starts a simulation for each system that the app and the tests use: WireMock for web services, mock-oauth2-server for the login server, H2 for an Oracle database, one Kafka broker, and GreenMail for mail. The real systems are not used: the agent is told to stay away from them."></picture></p>
 
@@ -85,15 +85,16 @@ Functional tests show that your app works when everything around it works. Resil
 |---|---|
 | Web service that your app calls | fails once; says "come back later"; answers something else; refuses the app's token; is slow; does the work, but the answer is lost; is down |
 | Two systems in one case | the second fails after the first said yes |
+| SQL database (PostgreSQL, or H2 in place of Oracle and SQL Server) | the connection breaks while saving; somebody else has the row; it is away |
 | Whoever calls your app | the same request comes twice |
 | Kafka, your app reads | a message comes twice; a message can't be read; the app dies after the work |
 | Kafka, your app sends | the topic refuses the message |
 
 Your app has survived if nothing is lost, done twice or let through without a check, the caller is told the truth in time, and the app recovers by itself.
 
-While writing it, we tried this with three small Java apps and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. In all 30 situations of 9 runs, the agent judged rightly whether the app had survived. Two were real faults in an app of ours, not planted ones. A run took 10 to 48 minutes. Not tried: other agents, Windows, macOS, apps in Python or Node.js, and large apps.
+While writing it, we tried this with six small apps, five in Java and one in Python, and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. In all 49 situations of 16 runs, the agent judged rightly whether the app had survived. Five were real faults in apps of ours, not planted ones: three of them wait without a limit when somebody else has the row. A run took 10 to 48 minutes. Not tried: other agents, Windows, macOS, apps in Node.js, and large apps.
 
-Not covered yet: databases, queues other than Kafka, many requests at once, and misuse on purpose. It is no security test, and it says nothing about speed.
+Not covered yet: other databases such as MariaDB or MongoDB, queues other than Kafka, many requests at once, and misuse on purpose. It is no security test, and it says nothing about speed.
 
 ## What it covers
 

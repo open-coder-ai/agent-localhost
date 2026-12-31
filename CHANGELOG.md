@@ -1,5 +1,9 @@
 # Changes
 
+## 0.4.0
+- The resilience tests cover SQL databases: the connection breaks while saving, somebody else has the row, and the database is away. They work with PostgreSQL, and with H2 in place of Oracle and SQL Server.
+- To update, update the plugin. The files in your project stay as they are.
+
 ## 0.3.0
 - The resilience tests are a skill of their own, `resilience-tests`. Nobody has to read them who doesn't use them. Whoever runs them needs the plugin, or a copy of the skill's folder.
 - Five more situations: an answer has changed, the app's token no longer works, a service says "come back later", the second of two systems fails after the first said yes, and the same request comes twice.
