@@ -42,7 +42,7 @@ After about five minutes on a situation, write `can't tell` and why, and go on. 
 
 **Send the output of every program that you start to a file, also in your own scripts,** or your command hangs until its time limit.
 
-Undo every disturbance before you end your turn, also if you stop early. At the very end, run the functional tests once more.
+Undo every disturbance before you end your turn, also if you stop early. At the very end, run the functional tests once more, but keep the folders of the situations in `last-run/`.
 
 ## 3. Has the app survived?
 
@@ -85,4 +85,12 @@ Undo every disturbance before you end your turn, also if you stop early. At the 
 
 ## 5. Report
 
-As in `instructions.md`, plus one table: situation, system, how you disturbed it, the log line that shows that it hit, the counts undisturbed and disturbed, what was expected, what happened, whether an error answer showed internals, and the result. For each `not survived`: what went wrong, the log lines and the place in the code. For each system, list the situations tested, those that fit but weren't tested, and those that can't be caused here. Say that many requests at once are not part of these tests, and that the real database can lock and fail differently. Propose repairs in words; change nothing in the app.
+`report.html` holds all that part 4 of `instructions.md` asks for, in this order, in short sentences that a developer understands without this page. No table has more than four columns. Name only systems that the app uses, and their stand-ins.
+
+1. **Heading:** "The app survived 1 of 3 situations", then app, date, stand-ins, functional tests before and after. If none ran, say why.
+2. **Result,** one row for each chosen situation, its repeats included: what you disturbed; what the app did (and what was expected, if different, or why it is unclear); `survived` in green, `not survived` in red, any other result in amber.
+3. **What to repair, the worst first,** a box for each cause: every `not survived`, every error answer that showed internals and every other suspected fault. What happened (ids, counts, seconds), where in the code (or `not found`), the repair in words, links to the logs that prove it. If there is nothing, say so.
+4. **Not tested:** situations that fit but weren't chosen or can't be caused here; the real systems (they can lock and fail differently), their addresses, logins, certificates and network; many requests at once.
+5. **Details,** everything else, in closed `<details>`: for each situation how you disturbed it, the log line that shows that it hit, the counts undisturbed and disturbed; all test runs; stand-ins and test data; how you checked that nothing left this computer; warnings and errors in the logs; your own slips; all files.
+
+What the developer must act on is never only in `<details>`. Change nothing in the app.
