@@ -1,6 +1,6 @@
 <p><img src="docs/assets/cover.svg" width="100%" alt="agent-localhost cover: the question 'Do your tests need the real systems?', the languages Java, Python, Node.js and React, and one test of a practice app: you decided that the customs service clears parcel QA-P-100, and the test shows that the app releases it. WireMock simulated customs."></p>
 
-# Test your app on your own computer
+# Test your app locally, in your agent's session
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 An app that depends on other systems, such as web services, a login server, a database or Kafka, is often tested in a shared QA system. agent-localhost is one page of instructions that lets your coding agent do it without one: it starts simulations of the systems that your app uses, points the app and the tests at them, runs the tests, and reports. It is for development only, not for CI.

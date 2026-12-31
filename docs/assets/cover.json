@@ -14,7 +14,7 @@
   }
  ],
  "description": [
-  "Your coding agent runs your app's tests on your own computer,",
+  "Your coding agent runs your app's tests in its own session,",
   "against simulations of the systems it depends on."
  ],
  "chips": [
