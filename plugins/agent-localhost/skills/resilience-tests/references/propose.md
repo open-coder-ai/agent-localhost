@@ -1,17 +1,23 @@
 # Propose and ask
 
-1. Find in the code what the app does: which headings of the list below fit, for the systems in `environment.yaml`, and which of its cases change something, save in two tables or need two systems. Then show in the chat, numbered:
-   - the three situations that would do the most harm, with why: something lost, done twice or let through without a check, then a false success, then a long wait;
-   - every other name that fits this app, and what else you see in the code, marked `mine`; say which were never tried;
-   - in one line for each heading, what doesn't apply, and why.
-
-   The three are your proposal; the developer chooses.
-2. For each, propose in one sentence that can be checked what the app should do then: it must ask again, or an error is enough, never "if it can". Only tests and the project's instructions for agents say what it should do; the code only suggests it. Say too what you will count for each id, such as payments and shipments.
+1. Find in the code what the app does: which headings of the list below fit, for the systems in `environment.yaml`, and which of its cases change something, save in two tables or need two systems. Then choose:
+   - **the three situations that would do the most harm:** something lost, done twice or let through without a check, then a false success, then a long wait;
+   - **every other name under these headings that fits this app,** also those that were never tried, and what else you see in the code, marked `mine`.
+2. For each of the three, propose in one sentence that can be checked what the app should do then: it must ask again, or an error is enough, never "if it can". Only tests and the project's instructions for agents say what it should do; the code only suggests it. Say too what you will count for each id, such as payments and shipments.
 3. Under `limits`, write how long the app waits for each system that these situations disturb (one try), its tries and pauses, and how long its caller may wait (all tries).
    - Fixed in the code, or in the settings that the app reads here (not a test's or another profile's): take it, don't ask, and write no `confirmed`: only the developer's answer sets that.
    - Set only at deployment (`${…}`, even with a default; environment, config server, deployment file), or missing: propose and ask. The proposal is the default that stands there or in the library; if there is none, always 30 s, also for the caller: how long its tries happen to take is no limit. Don't look outside this project.
    - The developer may tighten a fixed value: `setting` and `confirmed: yes`. A decided value counts, whatever the app does.
-4. Make up ids for every run of a case. Only "the same request comes twice" sends one id twice. Write all this to `.agents/localhost/resilience.yaml`, show it as a table, ask, and end your turn. The answers mean the same as in `instructions.md`.
+4. Write the three, the limits and the names of all others that fit to `.agents/localhost/resilience.yaml`, as below. Make up ids for every run of a case; only "the same request comes twice" sends one id twice.
+5. **End your turn with this message,** with every name that fits:
+
+   > **I propose these three:** 1. … 2. … 3. … (each with why, and what the app should do then)
+   > **These fit too:** 4. … · 5. … (never tried) · 6. … (mine) …
+   > **Doesn't apply:** … (each heading in a few words)
+   > **Limits:** … (value and source; which ones are open)
+   > Which ones shall I run, and are the limits right? For example: "1, 2 and 6, limits as proposed".
+
+   The answers mean the same as in `instructions.md`. If the developer chooses others, write their entries in the same way and ask once more, only about these.
 
 ```yaml
 limits:
@@ -27,6 +33,9 @@ resilience:
     source: proposal   # or the test or file that says so
     ids: QA-P-901 to QA-P-904, cleared like QA-P-100
     confirmed: no
+also fits:   # not chosen, for the report
+  - web service is slow
+  - "web service: a final no (never tried)"
 ```
 
 ## What can go wrong
