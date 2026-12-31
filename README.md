@@ -75,9 +75,9 @@ Did you try it in a project of your own? [Tell us how it went](https://github.co
 
 ## Run the resilience tests
 
-Functional tests show that your app works when everything around it works. Resilience tests show what it does when something doesn't. They are a skill of their own in the plugin. Once your functional tests pass, ask: *"Run the resilience tests."*
+Functional tests show that your app works when everything around it works. Resilience tests show what it does when something doesn't. They are a skill of their own in the plugin. The two stand alone: ask *"Run the functional tests."*, *"Run the resilience tests."* or *"Run both."* Your project needs no functional tests for the resilience tests.
 
-1. The agent proposes the three situations that would do the most harm to your app, and what the app should do then. **You decide; before that, it is told to disturb nothing.** Your answers are kept in `.agents/localhost/resilience.yaml`, and every later run uses them again.
+1. The agent reads your code and proposes the three situations that would do the most harm to your app, and what the app should do then. It also lists everything else that can go wrong for what your app does, and says what we have never tried. **You choose by number; before that, it is told to disturb nothing.** Your answers are kept in `.agents/localhost/resilience.yaml`, and every later run uses them again.
 
    The time limits are in there too: how long your app waits for each system, and how long its caller waits. The agent takes what is fixed in your app. For a value that is set only when the app is deployed, it proposes one (30 seconds if it finds nothing) and asks you. Then it starts the app with your value for these tests. To try a stricter one, change the number:
 
@@ -94,12 +94,12 @@ Functional tests show that your app works when everything around it works. Resil
 | Two systems in one case | the second fails after the first said yes |
 | SQL database (PostgreSQL, or H2 in place of Oracle and SQL Server) | the connection breaks while saving; somebody else has the row; it is away |
 | Whoever calls your app | the same request comes twice |
-| Kafka, your app reads | a message comes twice; a message can't be read; the app dies after the work |
-| Kafka, your app sends | the topic refuses the message |
+| Kafka, your app reads | a message comes twice; a message can't be read; the app dies after the work; the work for a message fails for a while |
+| Kafka, your app sends | the topic refuses the message; Kafka is away |
 
 Your app has survived if nothing is lost, done twice or let through without a check, the caller is told the truth in time, and the app recovers by itself.
 
-While writing it, we tried this with six small apps, five in Java and one in Python, and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. Up to 0.4.1, the agent judged rightly in all 61 situations of 20 runs whether the app had survived. While we wrote the time limits of 0.5.0, drafts led it to wrong verdicts in three runs; with the final text, all 8 situations of 5 runs were right. Five were real faults in apps of ours, not planted ones: three of them wait without a limit when somebody else has the row. A run took 7 to 48 minutes. Copilot on Windows ran it once, with a draft: both verdicts were right, but it didn't ask for the time limits. Not tried: other agents, macOS, apps in Node.js, and large apps.
+While writing it, we tried this with six small apps, five in Java and one in Python, and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. Up to 0.4.1, the agent judged rightly in all 61 situations of 20 runs whether the app had survived. While we wrote the time limits of 0.5.0, drafts led it to wrong verdicts in three runs; with the final text, all 8 situations of 5 runs were right. Drafts of 0.6.0 missed a lost message once and left names out of the list; in the last nine runs, all 23 situations were right (13 of them with the text just before the last small changes). Six were real faults in apps of ours, not planted ones: three of them wait without a limit when somebody else has the row, and one loses stock when two messages for the same item arrive at once. A run took 7 to 48 minutes. Copilot on Windows ran it once, with a draft: both verdicts were right, but it didn't ask for the time limits. Not tried: other agents, macOS, apps in Node.js, and large apps.
 
 Not covered yet: other databases such as MariaDB or MongoDB, queues other than Kafka, many requests at once, and misuse on purpose. It is no security test, and it says nothing about speed.
 

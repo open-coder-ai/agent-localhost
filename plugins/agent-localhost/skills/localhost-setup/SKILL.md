@@ -27,7 +27,7 @@ Afterwards the project has everything that its tests need: the instructions, the
 6. Read the new `.agents/localhost/instructions.md` whole, with its parts for the languages. Then carry out its parts 1 and 2 (Prepare, Ask): write `environment.yaml` and `test-data.yaml`, show every open value and tool, and wait. If they are there already and you aren't setting them up anew, ask only about what is open. If no test needs another system, say so and leave them out.
 7. Write the developer's answers into the two files. Then tell the developer:
    - Commit these files, not the `*.old.yaml` copies. Then ask: "Run the functional tests." If an agent doesn't start building the simulations, ask: "Build the simulations and run the functional tests. Take the time you need."
-   - Once the functional tests pass, "Run the resilience tests" shows how the app copes when other systems fail. Whoever asks for that needs the plugin too. The agent first asks what the app should do then, and writes the answers to `.agents/localhost/resilience.yaml`; commit that file too.
+   - "Run the resilience tests" stands alone: it shows how the app copes when other systems fail. Whoever asks for that needs the plugin too. The agent first asks what the app should do then, and writes the answers to `.agents/localhost/resilience.yaml`; commit that file too.
    - The line is a request to the agent, not a lock. Only network rules or missing credentials really keep tests away from a real system.
    - If you stop an agent during a test run, what it started keeps running: stop it with the last stop command in the chat. If there is none, have the agent stop what it started.
    - A stronger model was about three times as fast in a small test, for about half as much money again.
