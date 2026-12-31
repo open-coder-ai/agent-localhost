@@ -5,7 +5,7 @@
 
 An app that depends on other systems, such as web services, a login server, a database or Kafka, is often tested in a shared QA system. agent-localhost is one page of instructions that lets your coding agent do it without one: it starts simulations of the systems that your app uses, points the app and the tests at them, runs the tests, and reports. It is for development only, not for CI.
 
-**Today:** your functional and BDD tests, and [fire drills](#run-a-fire-drill), which show how your app copes when a web service or Kafka misbehaves. **Planned:** fire drills for databases, and many requests at once.
+**Today:** your functional and BDD tests, and [resilience tests](#run-the-resilience-tests), also known as chaos testing: how does your app cope when a web service or Kafka misbehaves? **Planned:** resilience tests for databases, and many requests at once.
 
 <p><picture><source media="(max-width: 600px)" srcset="docs/assets/map-narrow.svg"><img src="docs/assets/map.svg" width="100%" alt="What runs where, in an example with Java. On your computer: your real tests call your real app, and no file of either is changed. Your coding agent starts a simulation for each system that the app and the tests use: WireMock for web services, mock-oauth2-server for the login server, H2 for an Oracle database, one Kafka broker, and GreenMail for mail. The real systems are not used: the agent is told to stay away from them."></picture></p>
 
@@ -51,7 +51,7 @@ This is what your project gets:
 | `.agents/localhost/instructions.md` | the page of instructions: a common part, and a part for each language of your project |
 | `.agents/localhost/environment.yaml` | which systems the tests need, and which tools stand in for them |
 | `.agents/localhost/test-data.yaml` | every value that the simulations hold or answer |
-| `.agents/localhost/drill.md` | the instructions for a fire drill, read only when somebody asks for one |
+| `.agents/localhost/resilience.md` | the instructions for resilience tests, read only when somebody asks for them |
 | one line in `AGENTS.md`, `CLAUDE.md` or your agent's own start file | tells the agent to read the page before it runs such tests. If there is no start file, `AGENTS.md` is created |
 
 Only the person who sets it up needs the plugin. After that, everybody's agent reads the files in the project and builds the simulations at each run, which takes time and tokens.
@@ -74,11 +74,11 @@ To update, update the plugin in your agent or copy the folder again, start a new
 
 Did you try it in a project of your own? [Tell us how it went](https://github.com/open-coder-ai/agent-localhost/issues/new?template=tried-it.yml), also if everything worked.
 
-## Run a fire drill
+## Run the resilience tests
 
-Functional tests show that your app works when everything around it works. A fire drill shows what it does when something doesn't. Once your functional tests pass, ask: *"Run a fire drill."*
+Functional tests show that your app works when everything around it works. Resilience tests show what it does when something doesn't. Once your functional tests pass, ask: *"Run the resilience tests."*
 
-1. The agent picks the situations that fit your app, at most five, and proposes what the app should do in each. **You decide; before that, it is told to disturb nothing.** Your answers are kept in `.agents/localhost/drill.yaml`.
+1. The agent picks the situations that fit your app, at most five, and proposes what the app should do in each. **You decide; before that, it is told to disturb nothing.** Your answers are kept in `.agents/localhost/resilience.yaml`.
 2. For each situation, it runs a case undisturbed, disturbs one system, runs the case again, undoes the disturbance, and runs it once more. It is told to disturb only the simulations and your app, never a real system.
 3. The report says for each: survived, not survived, not tested or can't tell, with the log lines and counts that show it.
 
@@ -90,7 +90,7 @@ Functional tests show that your app works when everything around it works. A fir
 
 Your app has survived if nothing is lost, nothing is done twice, the caller is told the truth in time, and the app recovers by itself.
 
-We tried it with two small Java apps with faults of their own and with three versions in which we had planted faults, none of them found by the functional tests; with Claude Code on Linux and a small model, the last three times with today's wording. In all 18 situations, the agent judged rightly whether the app had survived (10 times it had not); one remark beside a verdict was wrong. We never saw "a message comes twice" fail. A drill took between 12 and 47 minutes, functional tests and downloads included; the setup was done and the drill's questions were already answered. Not tried: other agents, Windows, macOS, apps in Python or Node.js, and large apps. It says nothing about speed: simulations on your computer can't show how fast the real environment is.
+We tried it with two small Java apps with faults of their own and with three versions in which we had planted faults, none of them found by the functional tests; with Claude Code on Linux and a small model, the last three times with today's wording. In all 18 situations, the agent judged rightly whether the app had survived (10 times it had not); one remark beside a verdict was wrong. We never saw "a message comes twice" fail. A run took between 12 and 47 minutes, functional tests and downloads included; the setup was done and the questions about the situations were already answered. Not tried: other agents, Windows, macOS, apps in Python or Node.js, and large apps. It says nothing about speed: simulations on your computer can't show how fast the real environment is.
 
 ## What it covers
 

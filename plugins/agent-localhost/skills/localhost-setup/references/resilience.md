@@ -1,17 +1,17 @@
-# Fire drill
+# Resilience tests
 
-Follow this page when the developer asks for a fire drill or a chaos test. It shows how the app copes when a web service or Kafka misbehaves. All rules of `instructions.md` apply here too; this page only adds to them. Disturb simulations and the app under test, never anything else.
+Follow this page when the developer asks for resilience tests; chaos tests and a fire drill mean the same. They show how the app copes when a web service or Kafka misbehaves. All rules of `instructions.md` apply here too; this page only adds to them. Disturb simulations and the app under test, never anything else.
 
-## 1. Before the drill
+## 1. Before you start
 
-1. Run the functional tests as `instructions.md` says. If one fails, stop and report that: a drill on an app that fails anyway shows nothing.
+1. Run the functional tests as `instructions.md` says. If one fails, stop and report that: resilience tests on an app that fails anyway show nothing.
 2. Find out from the code how the app uses each web service and Kafka topic in `environment.yaml`: it calls it, reads from it or sends to it. List the situations of part 4 that fit, and propose at most five: one for each system first, then second ones. Name the others.
 3. For each, propose in one sentence that can be checked what the app should do then, and how soon the caller must have an answer. Not "asks again if it can": either it must ask again, or an error to the caller is enough. Only tests and the project's instructions for agents say what it should do; what you see only in the code is what it does, so it is a proposal.
 4. A case needs new ids each time that it runs, or the app rightly refuses it as done already. Make them up, and give the simulations what they must answer for them.
-5. Write all this to `.agents/localhost/drill.yaml`, show it as a table, ask, and end your turn. **Disturb nothing while an entry there says `confirmed: no`.** The answers mean the same as in `instructions.md`: confirmed, accepted, skip. Decided entries keep their mark in later drills.
+5. Write all this to `.agents/localhost/resilience.yaml`, show it as a table, ask, and end your turn. **Disturb nothing while an entry there says `confirmed: no`.** The answers mean the same as in `instructions.md`: confirmed, accepted, skip. Decided entries keep their mark in later runs.
 
 ```yaml
-drill:
+resilience:
   - situation: web service fails once
     system: customs
     case: "Staff with the right role release a parcel"
@@ -32,11 +32,11 @@ drill:
 7. Run the case once more with new ids, undisturbed and without restarting the app.
 8. Save the logs of this situation and what you counted (answers, rows, the topic's messages) to a folder of its own in `last-run/`: a count that nobody can look up proves nothing.
 
-Spend no more than about five minutes on a situation. After that, write `can't tell` and why, and go on. In a drill, the disturbed simulation may answer by the order of the calls ("the first one fails, the next one works"); all others answer as always.
+Spend no more than about five minutes on a situation. After that, write `can't tell` and why, and go on. In these tests, the disturbed simulation may answer by the order of the calls ("the first one fails, the next one works"); all others answer as always.
 
 **Send the output of every program that you start to a file, also in a script of your own.** A program that holds on to your command's output keeps the command waiting until its time limit; that has cost ten minutes.
 
-Undo every disturbance before you end your turn, also if you stop early. At the end of the drill, run the functional tests once more.
+Undo every disturbance before you end your turn, also if you stop early. At the very end, run the functional tests once more.
 
 ## 3. Has the app survived?
 
@@ -62,4 +62,4 @@ Undo every disturbance before you end your turn, also if you stop early. At the 
 
 ## 5. Report
 
-As in `instructions.md`, plus one table: situation, system, how you disturbed it, the log line that shows that it hit, the counts undisturbed and disturbed, what was expected, what happened, and the result. For each `not survived`: what was lost, doubled or wrongly reported, the log lines and the place in the code. Name the situations that you left out, and that databases and many requests at once are not part of this drill yet. Propose repairs in words; change nothing in the app.
+As in `instructions.md`, plus one table: situation, system, how you disturbed it, the log line that shows that it hit, the counts undisturbed and disturbed, what was expected, what happened, and the result. For each `not survived`: what was lost, doubled or wrongly reported, the log lines and the place in the code. Name the situations that you left out, and that databases and many requests at once are not part of these tests yet. Propose repairs in words; change nothing in the app.

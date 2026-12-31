@@ -1,9 +1,9 @@
 # Changes
 
 ## 0.2.0
-- New: the fire drill. Ask "Run a fire drill", and the agent shows how your app copes when a web service fails, is slow, loses its answer or is down, and when a Kafka message comes twice, can't be read or is refused, or the app dies after the work. You decide first what the app should do then.
-- The setup copies the page for it, `drill.md`, into your project. Run the setup again to get it; your decisions stay. The line in your start files now names the fire drill too.
-- Databases and many requests at once are not part of the fire drill yet.
+- New: resilience tests, also known as chaos testing. Ask "Run the resilience tests", and the agent shows how your app copes when a web service fails, is slow, loses its answer or is down, and when a Kafka message comes twice, can't be read or is refused, or the app dies after the work. You decide first what the app should do then.
+- The setup copies the page for it, `resilience.md`, into your project. Run the setup again to get it; your decisions stay. The line in your start files now names them too.
+- Databases and many requests at once are not part of them yet.
 
 ## 0.1.0
 The first public version.
