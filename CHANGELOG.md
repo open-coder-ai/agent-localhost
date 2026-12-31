@@ -1,5 +1,14 @@
 # Changes
 
+## 0.5.0
+- Time limits: `resilience.yaml` holds how long your app waits for each system and how long its caller waits. The agent takes what is fixed in your app, and asks about what is set only when the app is deployed. Without any value, it proposes 30 seconds.
+- For these tests, the app is started with your values. An app that waits longer than its limit has not survived, and the report shows each limit and whether the test set it.
+- A slow system is slow at every try, not only at the first, and just below the limit the app must still work.
+- An open circuit breaker is no longer taken for an app that doesn't recover.
+- The agent answers the same questions in writing for every situation and then decides in a fixed order. Money taken without an order has not survived, even if the caller got an honest error.
+- Once everything is decided, a repeat runs without a question.
+- To update, update the plugin. If your project has a `resilience.yaml`, the agent asks only about the limits; your decisions stay.
+
 ## 0.4.1
 - The report of the resilience tests always has the same layout: the result, what to repair (the worst first), what was not tested, and the details folded. A developer sees about half of the words at once.
 - To update, update the plugin. The files in your project stay as they are.

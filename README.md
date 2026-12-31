@@ -77,7 +77,14 @@ Did you try it in a project of your own? [Tell us how it went](https://github.co
 
 Functional tests show that your app works when everything around it works. Resilience tests show what it does when something doesn't. They are a skill of their own in the plugin. Once your functional tests pass, ask: *"Run the resilience tests."*
 
-1. The agent proposes the three situations that would do the most harm to your app, and what the app should do then. **You decide; before that, it is told to disturb nothing.** Your answers are kept in `.agents/localhost/resilience.yaml`.
+1. The agent proposes the three situations that would do the most harm to your app, and what the app should do then. **You decide; before that, it is told to disturb nothing.** Your answers are kept in `.agents/localhost/resilience.yaml`, and every later run uses them again.
+
+   The time limits are in there too: how long your app waits for each system, and how long its caller waits. The agent takes what is fixed in your app. For a value that is set only when the app is deployed, it proposes one (30 seconds if it finds nothing) and asks you. Then it starts the app with your value for these tests. To try a stricter one, change the number:
+
+   ```yaml
+   limits:
+     card company, one try: {value: 30 s, setting: cards.timeout, from: default, confirmed: yes}
+   ```
 2. It disturbs one simulation at a time, never a real system, and counts before and after: such as payments, messages and records.
 3. The report starts with the result, then says what to repair, the worst first: what happened, where in the code, and the logs that prove it. The details are folded.
 
@@ -92,7 +99,7 @@ Functional tests show that your app works when everything around it works. Resil
 
 Your app has survived if nothing is lost, done twice or let through without a check, the caller is told the truth in time, and the app recovers by itself.
 
-While writing it, we tried this with six small apps, five in Java and one in Python, and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. In all 61 situations of 20 runs, the agent judged rightly whether the app had survived. Five were real faults in apps of ours, not planted ones: three of them wait without a limit when somebody else has the row. A run took 10 to 48 minutes. Not tried: other agents, Windows, macOS, apps in Node.js, and large apps.
+While writing it, we tried this with six small apps, five in Java and one in Python, and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. Up to 0.4.1, the agent judged rightly in all 61 situations of 20 runs whether the app had survived. While we wrote the time limits of 0.5.0, drafts led it to wrong verdicts in three runs; with the final text, all 8 situations of 5 runs were right. Five were real faults in apps of ours, not planted ones: three of them wait without a limit when somebody else has the row. A run took 7 to 48 minutes. Copilot on Windows ran it once, with a draft: both verdicts were right, but it didn't ask for the time limits. Not tried: other agents, macOS, apps in Node.js, and large apps.
 
 Not covered yet: other databases such as MariaDB or MongoDB, queues other than Kafka, many requests at once, and misuse on purpose. It is no security test, and it says nothing about speed.
 
