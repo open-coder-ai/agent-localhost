@@ -9,7 +9,7 @@ Afterwards the project has one folder, the skill `.agents/skills/localhost-tests
 
 **If all this is there already, the setup isn't done: it may come from an older version, or the app has changed since. Carry out every step all the same.** If the developer has already said yes to writing, don't ask again: update, and keep the decisions. At the end, say what you changed.
 
-**Before you read any file of the project, read `project-skill/main.md` in this skill's folder: what it says under Isolation, When in doubt and Ask counts now too.** Then read `references/prepare.md` and the file for each language of app and tests: `java.md` (also Kotlin), `python.md`, `node.md` (Node.js, and web apps such as React). If there is none for a language, say so and go on without it.
+**Before you read any file of the project, read `assets/localhost-tests/main.md` in this skill's folder: what it says under Isolation, When in doubt and Ask counts now too.** Then read `references/prepare.md` and the file for each language of app and tests: `java.md` (also Kotlin), `python.md`, `node.md` (Node.js, and web apps such as React). If there is none for a language, say so and go on without it.
 
 **Before you write anything, ask one question that lists every file, such as: "May I write the folder `.agents/skills/localhost-tests/`, its data also later, with your answers and after runs, and `AGENTS.md`? The line in the start files also says that you approve building the simulations at each run, which takes time and tokens. OK?"** If the developer says no to that, leave that sentence out of the line. Name the start files that this project needs. Don't ask again for the data files. Show the changes of steps 2 to 5. Write only after a yes.
 
@@ -28,18 +28,26 @@ All of it stands in `.agents/localhost/`. Name it in the question. After step 1,
 
    ```bash
    # Linux, macOS, Git Bash
-   s="<here>/project-skill"; t=.agents/skills/localhost-tests; p=$t/references/procedure.md; mkdir -p $t/references/tools; cp "$s/main.md" $t/SKILL.md
-   for k in functional resilience; do mkdir -p $t/references/$k; rm -f $t/references/$k/*.md; cp "$s"/references/$k/*.md $t/references/$k/; done
-   if [ -s $p ] && ! grep -q '^<!-- From here on the same' $p; then echo "STOP: $p has lost its line"; else touch $p; { sed '/^<!-- From here on the same/,$d' $p; cat "$s/procedure.md"; } > $p.new; mv $p.new $p; fi
+   s="<here>/assets/localhost-tests"; t=.agents/skills/localhost-tests; p=$t/references/procedure.md; m='^<!-- From here on the same'
+   if [ ! -f "$s/references/procedure.md" ]; then echo "STOP: no template in $s"
+   elif [ -s $p ] && ! grep -q "$m" $p; then echo "STOP: $p has lost its line"
+   else
+     mkdir -p $t/references/tools; cp "$s/main.md" $t/SKILL.md; touch $p
+     { sed "/$m/,\$d" $p; cat "$s/references/procedure.md"; } > $p.new && mv $p.new $p
+     for k in functional resilience; do mkdir -p $t/references/$k; find $t/references/$k -name '*.md' -delete; cp "$s"/references/$k/*.md $t/references/$k/; done
+   fi
    ```
    ```powershell
    # Windows (PowerShell)
-   $s = "<here>\project-skill"; $t = ".agents\skills\localhost-tests"; $p = "$t\references\procedure.md"; New-Item -ItemType Directory -Force "$t\references\tools" | Out-Null; Copy-Item "$s\main.md" "$t\SKILL.md" -Force
-   foreach ($k in "functional", "resilience") { New-Item -ItemType Directory -Force "$t\references\$k" | Out-Null; Remove-Item "$t\references\$k\*.md"; Copy-Item "$s\references\$k\*.md" "$t\references\$k" }
-   $own = @(); $line = $true; if (Test-Path $p) { $line = $false; foreach ($l in [IO.File]::ReadAllLines((Resolve-Path $p))) { if ($l.StartsWith("<!-- From here on the same")) { $line = $true; break }; $own += $l } }
-   if ($line) { [IO.File]::WriteAllLines("$((Resolve-Path "$t\references").Path)\procedure.md", [string[]]($own + [IO.File]::ReadAllLines("$s\procedure.md"))) } else { "STOP: $p has lost its line" }
+   $s = "<here>\assets\localhost-tests"; $t = ".agents\skills\localhost-tests"; $p = "$t\references\procedure.md"; $own = @(); $line = $true
+   if (Test-Path $p) { $line = $false; foreach ($l in [IO.File]::ReadAllLines((Resolve-Path $p))) { if ($l.StartsWith("<!-- From here on the same")) { $line = $true; break }; $own += $l } }
+   if (!(Test-Path "$s\references\procedure.md")) { "STOP: no template in $s" } elseif (!$line) { "STOP: $p has lost its line" } else {
+     New-Item -ItemType Directory -Force "$t\references\tools" | Out-Null; Copy-Item "$s\main.md" "$t\SKILL.md" -Force
+     [IO.File]::WriteAllLines("$((Resolve-Path "$t\references").Path)\procedure.md", [string[]]($own + [IO.File]::ReadAllLines((Resolve-Path "$s\references\procedure.md"))))
+     foreach ($k in "functional", "resilience") { New-Item -ItemType Directory -Force "$t\references\$k" | Out-Null; Remove-Item "$t\references\$k\*.md"; Copy-Item "$s\references\$k\*.md" "$t\references\$k" }
+   }
    ```
-   `STOP`? Somebody has removed the line that parts `procedure.md`: show the developer the file, ask which part is theirs, and put the line back before you go on.
+   `STOP`? Nothing has been changed. No template: correct `<here>`. Lost its line: show the developer `procedure.md`, ask which part is theirs, and put the line back before you go on.
 
    Then delete in `references/resilience` those of `web-services.md`, `database.md` and `kafka.md` that fit no system of this app.
 2. Add this line (without the `>`) to every start file in the project, near the top, after the first heading:
