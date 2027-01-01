@@ -105,12 +105,16 @@ resilience:                   # these tests run every time
     expected: "the caller gets an error, and the money is given back"   # what your app should do
     count: "payments, refunds and shipments for the order"      # the proof
     ids: orders QA-O-1011 to QA-O-1079                           # made-up numbers
+    data:                     # the test data, the same in every run
+      sent: item cup, 890 cents, to Harbour Street 1
+      before: nothing
+      simulations answer: "card company: PAID, refund REFUNDED; parcel company: a shipment"
     confirmed: yes            # you have decided it
 also fits:                    # not chosen: these don't run
   - "W5 it is slow · C1 the same request comes twice"
 ```
 
-`from` says where a value comes from: `developer` is you, a file name is your app. Change a value or a sentence yourself, or tell the agent.
+`from` says where a value comes from: `developer` is you, a file name is your app. Change a value or a sentence yourself, or tell the agent. If `data` is missing, the agent chooses it, writes it down and names it in the report. Only made-up values belong there.
 
 | You say | What happens |
 |---|---|

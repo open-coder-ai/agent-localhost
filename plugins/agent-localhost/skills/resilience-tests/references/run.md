@@ -5,6 +5,9 @@
 - Start the simulations and the app as part 3 of `instructions.md` says, up to the step that runs the tests.
 - Read the limits in the app again and update what came from it. If one has changed there, or differs from a decided value, say so in the report.
 - Make up new ids for every run of a case, and give the simulations their answers. Each new request gets a payment, shipment or other number of its own; only a repeat of the same request or idempotency key gets the same one again.
+- Send and answer every other value exactly as the situation's `data` says.
+  - No `data`, or the app needs one more value: choose, don't ask; step 8 writes it down.
+  - A value no longer fits the app (customs must now answer `RELEASED`, `data` says `CLEARED`): don't disturb this situation. Write the new value with `# was CLEARED` behind it, set the situation to `confirmed: no`, run the others, then show old and new and ask.
 
 ## One situation at a time
 
@@ -15,7 +18,13 @@
 5. Undo the disturbance. Then wait longer than the app's longest pause between two attempts (an open circuit breaker is one too), but no more than two minutes; ten seconds if it never tries again.
 6. Count again. **For each request or message of this situation, copy from the logs of the simulations and the app the number of everything it did or undid (payment, booking, refund, cancellation, row, message), and write them side by side,** such as `QA-O-12: charged PAY-7, refunded PAY-6`. Never write one from memory. This example is a no: the refund undid another order's payment, and PAY-7 stays charged. Then answer the questions below. Check each error answer for internals: an address, SQL, a login, lines of the program. Note how often the app tried and how long it waited in between: only a remark, unless a question below asks about it.
 7. Run the case once more with new ids, undisturbed and without restarting the app.
-8. Save the logs of this situation and what you counted to a folder of its own in `last-run/`.
+8. Save the logs of this situation and what you counted to a folder of its own in `last-run/`. **Then add to its `data` in `resilience.yaml` each value that you sent, and that the simulated web services answered undisturbed, if it is missing there,** so that the next run uses the same. Only these three lines, without notes, ids, logins or tokens; never the app's own answers (only Kafka or a database: `simulations answer: none`). Name what you added in the report and in your answer:
+   ```yaml
+   data:
+     sent: 2 kg, to Harbour Street 1
+     before: the parcel is registered
+     simulations answer: "customs: CLEARED"
+   ```
 
 If your own slip spoils a step (a malformed request, for example), do it again with new ids. If it stays undone, the result is `can't tell`, unless you can show a no. Send request bodies from a file: shells can change quotes.
 

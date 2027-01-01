@@ -149,7 +149,7 @@ What hasn't changed keeps its mark; don't ask about it again.
      b. **Clean its files now, as part 4 says,** also if it was finished: an older version cleaned less. Delete a zip that a run made of it. If it has no `report.html`, add `broken off` to its `run.txt`. Change nothing else in it.
      c. Copy the whole folder to `runs/<that name>` (taken: add `-2`) and compare: as many files, each of the same size. Only then empty `last-run/`.
      d. **If a file is missing, has another size or can't be deleted, start nothing: show the error, ask, and end your turn.** A program may still have it open.
-   - Then make `last-run/` with a `.gitignore` that holds `*`, a copy of each `.yaml` file of `.agents/localhost`, and a `run.txt`: the start of this run in UTC; the app's commit; the files outside `.agents` that differ from it (names only, or `none`); `agent-localhost 0.8.0`; which agent and model you are, or `unknown`.
+   - Then make `last-run/` with a `.gitignore` that holds `*`, a copy of each `.yaml` file of `.agents/localhost`, and a `run.txt`: the start of this run in UTC; the app's commit; the files outside `.agents` that differ from it (names only, or `none`); `agent-localhost 0.9.0`; which agent and model you are, or `unknown`.
 
    Download the agreed tools and write your start programs, outside the project.
 2. **Before you start the first program, write in the chat, without waiting for an answer:** "If you stop me before the end, what I started keeps running, and you must stop it yourself."

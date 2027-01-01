@@ -1,6 +1,6 @@
 {
   "name": "agent-localhost",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Instructions that let any coding agent run a project's functional or BDD tests, and resilience tests (chaos testing), against simulated systems on the developer's own computer, instead of a real QA system. No containers, no program of its own: one page of text and a few data files in the project.",
   "author": {
     "name": "open-coder-ai"

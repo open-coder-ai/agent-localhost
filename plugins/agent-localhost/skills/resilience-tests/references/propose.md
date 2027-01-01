@@ -9,10 +9,11 @@ Start nothing for this: reading the project is enough.
    - Set only at deployment (`${…}`, even with a default; environment, config server, deployment file), or missing: propose and ask. The proposal is the default that stands there or in the library; if there is none, 30 s. Don't look outside this project.
    - **The answer to the caller:** if the app has no setting for it, always propose 30 s. Don't compute it from its tries or time limits.
    - The developer may tighten a fixed value: `setting` and `confirmed: yes`. A decided value counts, whatever the app does.
-4. Write the three and the limits to `.agents/localhost/resilience.yaml`, as below. **Then write `also fits`:** for each heading that fits, copy its whole line from the list below, numbers and names, and take out only the three and what doesn't fit. Make up ids for every run of a case; only "the same request comes twice" sends one id twice.
+4. Write the three and the limits to `.agents/localhost/resilience.yaml`, as below. **Then write `also fits`:** for each heading that fits, copy its whole line from the list below, numbers and names, and take out only the three and what doesn't fit. Make up a range of ids for each situation, enough for every run of its case and a repeat; only "the same request comes twice" sends one id twice. **Every other value goes under `data`, in the three lines of the example:** what is sent, what must be there before, and what the simulated web services answer **when all is well** (Kafka and databases: `none`). The delay, error or loss that you will cause never stands there: the situation's name says it, and every case first runs undisturbed with these answers. Take them from the tests or `test-data.yaml` if something fits, else make them up: never a login, a token or real data of a person, also if a test holds some. No id or number in it that a run makes new: `PAY-<order id>`, not `PAY-601`. The situation's `confirmed` covers them. Put every text with a colon in quotes, or the file can't be read.
 5. **End your turn with this message. Every number of the list below stands in it,** as a proposal, under "fits too" or under "doesn't fit" (a whole heading by its letter):
 
    > **I propose these three:** … · … · … (each with number, name, why, and what the app should do then)
+   > **Test data:** W5: sent …; before …; the simulations answer … · C1: … (the `data` of each of the three)
    > **These fit too** (`*`: never tried):
    > (the lines of `also fits`, word for word: a number without its name tells the developer nothing)
    > What I see in the code: M1 … (also a danger behind a `*`, with its number)
@@ -23,7 +24,7 @@ Start nothing for this: reading the project is enough.
 6. **When the answer comes,** write it down; the words mean the same as in `instructions.md`:
    - A chosen situation gets `confirmed: accepted`, or `yes` if the developer said what the app should do.
    - A proposed one that wasn't chosen: remove its entry and add its name to `also fits`.
-   - One chosen from the others: take its name out of `also fits`, write an entry for it as in steps 2 to 4, and ask once more, only about these.
+   - One chosen from the others: take its name out of `also fits`, write an entry for it as in steps 2 to 4, and ask once more, only about these, each with its `data`.
 
    Nothing open any more? Go on with step 2 of `SKILL.md`.
 
@@ -39,7 +40,11 @@ resilience:
     expected: "the app asks again; the caller gets 200"
     count: "calls to customs and clearances for this parcel"
     source: proposal   # or the test or file that says so
-    ids: QA-P-901 to QA-P-904, cleared like QA-P-100
+    ids: QA-P-901 to QA-P-904
+    data:
+      sent: 2 kg, to Harbour Street 1
+      before: the parcel is registered
+      simulations answer: "customs: CLEARED"   # when all is well; that customs fails once stands in the name
     confirmed: no
 also fits:   # not chosen, for the report; one line for each heading
   - "calls a web service: W2 it says come back later · W3 its answer has changed · …"
