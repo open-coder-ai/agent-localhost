@@ -49,7 +49,7 @@ This is what your project gets, in the one folder `.agents/skills/localhost-test
 | File | What it is |
 |---|---|
 | `SKILL.md` | the rules: safety, how to ask, what to read when |
-| `environment.yaml` | the data for every kind of test: systems, tools, how to start, and what the agent learned in its runs |
+| `references/environment.yaml` | the data for every kind of test: systems, tools, how to start, and what the agent learned in its runs |
 | `references/procedure.md` | how a run goes, for every kind of test. Its first part is written for your app only |
 | `references/functional/` | everything for the functional tests, with their data, `functional.yaml`: every value that the simulations hold or answer |
 | `references/resilience/` | everything for the resilience tests; once you ask for them, with their data, `resilience.yaml`: what gets disturbed, what your app should do then, and the time limits |

@@ -17,7 +17,7 @@ Afterwards the project has one folder, the skill `.agents/skills/localhost-tests
 
 All of it stands in `.agents/localhost/`. Name it in the question. After step 1, move it, with `git mv` if Git knows it:
 
-- `environment.yaml` goes beside the skill's `SKILL.md`, and `resilience.yaml` into `references/resilience/`, with every decision.
+- `environment.yaml` goes into `references/` of the skill, and `resilience.yaml` into `references/resilience/`, with every decision.
 - `test-data.yaml` becomes `references/functional/functional.yaml`. Change nothing in it but its name where `environment.yaml` mentions it. If there is a `functional.yaml` too, move neither: show where the two differ, and ask which one counts.
 - `instructions.md` and `resilience.md`: the skill takes their place. Delete them, and say that the team's own changes in them are gone and that Git has them, if they were committed.
 - What is left there, such as `last-run/`, isn't used any more: say that the developer may delete the folder.
