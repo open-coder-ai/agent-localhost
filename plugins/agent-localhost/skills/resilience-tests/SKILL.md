@@ -12,7 +12,7 @@ Read the project's `.agents/localhost/instructions.md` first; all its rules appl
 - Disturb simulations and the app under test, never anything else. Change nothing in the app.
 - Disturb nothing while anything in `.agents/localhost/resilience.yaml` says `confirmed: no`. Only a situation that `references/run.md` sets aside during a run doesn't stop the others.
 - Undo every disturbance before you end your turn, also if you stop early.
-- **These tests stand alone: don't run the functional tests,** unless the developer asks for both; then run those first, and stop if one fails.
+- **These tests stand alone: don't run the functional tests,** unless the developer asks for both; then run those first, write their report, and stop if one fails.
 
 ## What to do now
 

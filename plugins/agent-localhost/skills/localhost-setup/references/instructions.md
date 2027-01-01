@@ -142,7 +142,7 @@ What hasn't changed keeps its mark; don't ask about it again.
 
 **No simulation is running yet: that is normal. Asking for the tests means asking you to build and start all of this now, however much work it is. Keep this order; the rules below say how:**
 
-1. **Make this run's folder,** named by its start in this computer's time: `.agents/localhost/runs/functional/2027-01-31-140509/`, for resilience tests `runs/resilience/…` (taken: add `-2`). Below, it is "the run's folder". Asked for both kinds: one folder each.
+1. **Make this run's folder,** named by its start in this computer's time: `.agents/localhost/runs/functional/2027-01-31-140509/`, for resilience tests `runs/resilience/…` (taken: add `-2`). Below, it is "the run's folder". Asked for both kinds: each gets its own folder and report. Finish the first one's report (part 4) before you start the other, and answer once, after both.
    - First of all, if there is no `runs/.gitignore`: write it, with one line, `*`, as UTF-8.
    - You run the tests once more in the same request: same folder, but overwrite no log of the run before.
    - Never change or delete another run's folder, and take nothing from it.
@@ -180,16 +180,20 @@ Before you stop anything, copy into the run's folder, with commands: the reports
 
 **Then stop everything that you started** (part 3, last points), and check that its ports are closed: Windows can't change a file that a program still writes.
 
-**Then clean every file in the run's folder.** First run this command in the project's folder, with the run's folder, such as `functional/2027-01-31-140509`, for `<run>`. It hides the user's name and proxy addresses; on Windows it also rewrites UTF-16 as UTF-8, or no search finds anything in it. If it fails, clean by hand, as below:
+**Then clean every file in the run's folder.** Once the last log is copied, run this command in the project's folder, with the run's folder, such as `functional/2027-01-31-140509`, for `<run>`. The last line that it prints belongs in the report; `cleaned: 0 files` means the wrong folder. It hides the user's name and proxy addresses; on Windows it also rewrites UTF-16 as UTF-8, or no search finds anything in it. If it fails, clean by hand, as below:
 
 ```powershell
-# Windows (PowerShell)
+# Windows: always PowerShell
 $n = (@($env:USERNAME, (Split-Path $HOME -Leaf)) | Where-Object { $_ } | ForEach-Object { [regex]::Escape($_) }) -join '|'
-Get-ChildItem .agents/localhost/runs/<run> -Recurse -File -Include *.txt,*.log,*.json,*.xml,*.html | ForEach-Object { $f = $_.FullName; try { [IO.File]::WriteAllLines($f, [string[]](@([IO.File]::ReadAllLines($f)) -replace "([\\/]Users[\\/]+|/home/)($n)(?![\w-])", '$1***' -replace "started by ($n) in ", 'started by *** in ' -replace '((proxyHosts?|proxyPort|https?_proxy)["'']?\s*[=:]\s*["'']?)[^\s"'',;}<]+', '$1***')) } catch { "NOT CLEANED: $f" } }
+$a = @(Get-ChildItem '.agents/localhost/runs/<run>' -Recurse -File -Include *.txt,*.log,*.out,*.json,*.xml,*.html,*.yaml)
+$a | ForEach-Object { $f = $_.FullName; try { [IO.File]::WriteAllLines($f, [string[]](@([IO.File]::ReadAllLines($f)) -replace "([\\/]Users[\\/]+|/home/)($n)(?![\w-])", '$1***' -replace "started by ($n) in ", 'started by *** in ' -replace '((proxyHosts?|proxyPort|https?_proxy)["'']?\s*[=:]\s*["'']?)[^\s"'',;}<]+', '$1***')) } catch { "NOT CLEANED: $f" } }
+"cleaned: $($a.Count) files, paths with the name: $(@($a | Select-String "[\\/]Users[\\/]+($n)(?![\w-])|started by ($n) in ").Count)"
 ```
 ```bash
-# Linux, macOS, Git Bash
-export N="$(whoami)|$(basename "$HOME")"; find .agents/localhost/runs/<run> -type f \( -name '*.txt' -o -name '*.log' -o -name '*.json' -o -name '*.xml' -o -name '*.html' \) -exec perl -i -pe 's#([\\/]Users[\\/]+|/home/)($ENV{N})(?![\w-])#$1***#gi; s#started by ($ENV{N}) in #started by *** in #g; s#((proxyHosts?|proxyPort|https?_proxy)["\x27]?\s*[=:]\s*["\x27]?)[^\s"\x27,;}<]+#$1***#gi' {} +
+# Linux, macOS
+export N="$(whoami)|$(basename "$HOME")"; f() { find '.agents/localhost/runs/<run>' -type f \( -name '*.txt' -o -name '*.log' -o -name '*.out' -o -name '*.json' -o -name '*.xml' -o -name '*.html' -o -name '*.yaml' \) "$@"; }
+f -exec perl -i -pe 's#([\\/]Users[\\/]+|/home/)($ENV{N})(?![\w-])#$1***#gi; s#started by ($ENV{N}) in #started by *** in #g; s#((proxyHosts?|proxyPort|https?_proxy)["\x27]?\s*[=:]\s*["\x27]?)[^\s"\x27,;}<]+#$1***#gi' {} +
+echo "cleaned: $(f | wc -l) files, paths with the name: $(f -exec grep -hiE "(/home/|[\\/]Users[\\/]+)($N)([^[:alnum:]_-]|$)|started by ($N) in " {} + | wc -l)"
 ```
 
 Then search all files, ignoring case, for `proxy`, `password`, `secret`, `token`, `key`, the addresses of package repositories, and the user's name (`whoami`, the part after `\`):
@@ -201,7 +205,7 @@ Then search all files, ignoring case, for `proxy`, `password`, `secret`, `token`
 
 Then write `report.html` there, without scripts, for a developer who wants to understand how this was tested and what is left to test in the real environment. How you write and lay it out is up to you; for resilience tests, the layout in the skill's `references/report.md` counts. It tells:
 
-- what `run.txt` holds, and this sentence: "An agent ran and judged this on one computer, against simulations; it is no proof of compliance."
+- what `run.txt` holds, the line that the cleaning command printed (`cleaned: N files, paths with the name: N`), and this sentence: "An agent ran and judged this on one computer, against simulations; it is no proof of compliance."
 - how many cases ran, passed, failed and were skipped (and why), in every test run, and what you changed in between
 - which tool stood in for which system, what it did, and what was therefore not tested; which libraries or drivers of the app you swapped; that real addresses, logins, certificates, network and load were never tested
 - the test data: every entry of `functional.yaml` and what else you gave a stand-in, with the value that it loaded, its source, `yes`, `accepted`, `skip` or your own choice, and the cases that use it
@@ -211,7 +215,7 @@ Then write `report.html` there, without scripts, for a developer who wants to un
 
 Write only what you saw in the files or did yourself. Don't explain what no file shows: write `not checked`. Say what is missing, which logs hold calls of your own, and that the logs count wherever the page differs from them. In your own text, show logins and tokens as `***`. **At the very end, search `report.html` and every file again, as above.**
 
-Your answer is the short version: the result, one line per stand-in ("<tool> instead of <system>; <system> itself was not tested"), every `accepted` value by its name, failures, suspected app faults, and where `report.html` is. The original logs belong to the report: name the whole folder, not only the page. In a cloud session, also zip its contents to a file in it and attach that to your answer to the developer, nowhere else (not to a pull request or issue). Say that it holds the made-up logins and tokens.
+Your answer is the short version: the result, one line per stand-in ("<tool> instead of <system>; <system> itself was not tested"), every `accepted` value by its name, failures, suspected app faults, and where each `report.html` is, with its line about the cleaning. The original logs belong to the report: name the whole folder, not only the page. In a cloud session, also zip its contents to a file in it and attach that to your answer to the developer, nowhere else (not to a pull request or issue). Say that it holds the made-up logins and tokens.
 
 ## Tools
 
