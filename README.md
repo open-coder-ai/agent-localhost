@@ -141,7 +141,7 @@ Your app has survived if nothing is lost, done twice or let through without a ch
 
 **How far we tried it:** with small apps of our own, five in Java and one in Python, with and without faults that no functional test finds.
 
-- **Claude Code on Linux, a small model:** with the final text of each version up to 0.7.1, its verdicts were right. Drafts were wrong several times: about time limits, a lost message and an open circuit breaker. Each time we changed the text and tried again. With the structure of 0.8.0, both kinds of tests in one request, a removed kind, a new project, an update from 0.7.1 and a system that the skill doesn't know all went right, one or two runs each, with one Java app.
+- **Claude Code on Linux, a small model:** the published versions judged rightly, with one exception: with an open circuit breaker, 0.6.0 said "survived" in two runs although a customer had paid for nothing; 0.7.0 got it right. Drafts were wrong more often, and each time we changed the text and tried again. With the structure of 0.8.0, five runs with one Java app went right: both kinds of tests in one request, one kind removed, a new project, an update from 0.7.1, and a system that the skill doesn't know.
 - **Copilot on Windows:** it ran 0.6.0 once, with two right verdicts. Drafts of 0.8.0 showed three weak points: it called an app "survived" that gave back the wrong payment, it said "can't tell" where the fault was there, and it left out a report and the cleaning of the logs. The text now asks for each of them more firmly.
 - **Not tried:** other agents, an agent on macOS (only the tools and the cleaning command ran there), apps in Node.js, and large apps.
 
