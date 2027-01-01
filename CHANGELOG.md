@@ -8,7 +8,7 @@
 - The report shows, for each disturbed request, the numbers from the logs side by side: what was charged, booked, refunded or cancelled. Copilot had called an app "survived" that gave back another customer's payment, although the log showed it.
 - The logs are cleaned with a fixed command that hides the name of the computer's user and proxy addresses, also in files that Windows PowerShell wrote. The programs are stopped first. The agent still has to search for real logins itself and can miss something: look at a run before you share it.
 - The resilience tests no longer ask about a time limit that is fixed in your app.
-- To update, update the plugin, start a new session, and ask: "Set up agent-localhost in this project." Your decisions stay. The resilience tests ask for this if the project still has the old page.
+- To update, update the plugin, start a new session, and ask: "Set up agent-localhost in this project." Your decisions stay. Until then, a project uses `last-run/` as before.
 
 ## 0.7.1
 - In the resilience tests, a simulation gives each new request a payment, shipment or other number of its own. In one run with Copilot on Windows, several orders got the same payment number; an app that gives back the wrong payment would have passed. In our trials with Claude Code and a small model, such an app was found with and without this change.
