@@ -3,7 +3,7 @@
 Don't run these tests during the setup: they may reach a real system.
 
 Find every system that app and tests use.
-Write two files in the project's skill `.agents/skills/localhost-tests` now, or complete them: `environment.yaml` beside its `SKILL.md`, and `references/functional/functional.yaml`. If no test needs another system, leave `functional.yaml` out, and write `environment.yaml` from the app's code, for the resilience tests. **Put no script or program into the project, not even next to these files.**
+Write two files in the project's skill `.agents/skills/localhost-tests` now, or complete them: `environment.yaml` beside its `SKILL.md`, and `references/functional/functional.yaml`. If no test needs another system, or the team removed the functional tests from the skill, leave `functional.yaml` out, and write `environment.yaml` from the app's code, for the resilience tests. **Put no script or program into the project, not even next to these files.**
 
 Other agents and people use them too, so keep exactly these shapes, with no other keys. If a file has another shape, change it to this one and keep its content and marks.
 

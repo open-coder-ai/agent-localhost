@@ -6,7 +6,7 @@ Their data: `functional.yaml` beside this file.
 
 **First learn from the test cases, anew at every run:** which setup calls come first, what each system holds after them, who reads it, what is reset and when. Don't write these flows into `functional.yaml`.
 
-**Then compare the tests with the two files, because tests change:**
+**Then compare the tests with `functional.yaml` and `environment.yaml`, because tests change:**
 
 - A test needs a simulated system to hold or answer something else than `functional.yaml` says, or something that isn't there (except as in the third and fourth points): write the new value as a proposal with `confirmed: no`, also over a decided one, and show the developer the old value, the new one and the test. Don't decide who is right: the system may have changed, or the test may be wrong. What the app itself works out, such as a total price, is no value: don't add it or ask. What it passes on from a simulated system, such as a reservation number, is one. For a new record, propose its whole block with its links: one entry for each value.
 - A test sets a value itself, also in its Background or an earlier step: nothing to ask; the simulation must cope with the value that stands in the test now.

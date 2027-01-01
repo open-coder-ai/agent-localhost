@@ -22,6 +22,7 @@ All paths here start in this skill's folder.
 - **Each kind of test keeps to its own folder:** it never writes into another kind's and never asks for its data. `environment.yaml` is for all. Asked for a kind without a folder here? Say so, and start nothing.
 - **`environment.md`, `environment.yaml` or, for functional tests, `functional.yaml` is missing, or the app or the tests use a system or a tool that `environment.md` doesn't name?** Start nothing. Say what is missing, and ask the developer to say "Set up agent-localhost in this project" (it needs the plugin agent-localhost), so that this skill learns it. End your turn.
 - Only `environment.md` and the `.yaml` files belong to the team; the setup replaces the rest. To remove a kind of test, delete its folder and its line above.
+- You may not write into this folder (Codex protects `.agents`)? Ask the developer to allow it; don't write elsewhere.
 - No containers. Don't change tests or app.
 - **Don't read README files, also where another file points to one: they are for people.** Take what you need from the instructions for agents (such as `AGENTS.md`), the build files, the code and the tests. If none of these says it, ask the developer.
 
