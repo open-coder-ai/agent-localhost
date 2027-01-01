@@ -1,7 +1,7 @@
 # Changes
 
 ## 0.9.0
-- Each resilience test keeps its test data in `resilience.yaml`, under `data`: what is sent, what must be there before, and what the simulations answer. Every later run uses the same values, so you can compare the runs. In our trials, nine runs of the same test without it had sent four different sets of made-up values; four new sessions with it sent exactly the stored ones.
+- Each resilience test keeps its test data in `resilience.yaml`, under `data`: what is sent, what must be there before, and what the simulations answer. Every later run uses the same values, so you can compare the runs. In our trials, nine runs of the same test without it had sent four different sets of made-up values; five new sessions with it sent exactly the stored ones.
 - The agent shows the data with its proposals. In an older file, it chooses the values at the next run without asking, writes them also into tests that you have decided, and names them in the report: check and commit them.
 - If a value no longer fits your app, that test waits until you have decided; the others run.
 - Only made-up values belong there: no logins, no tokens, no data of real people.
