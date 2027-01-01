@@ -13,7 +13,7 @@
 3. Disturb only the call or message that the case itself triggers. If that would also hit a test's logins or preparation, prepare and send the request or message yourself. The disturbed simulation may answer by the order of the calls; all others answer as always.
 4. Run the case with new ids. **Check that the disturbance hit:** a log or the topic shows the call or message refused, delayed, cut or repeated. Otherwise the result is `not tested`.
 5. Undo the disturbance. Then wait longer than the app's longest pause between two attempts (an open circuit breaker is one too), but no more than two minutes; ten seconds if it never tries again.
-6. Count again, and answer the questions below. Check each error answer for internals: an address, SQL, a login, lines of the program. Note how often the app tried and how long it waited in between: only a remark, unless a question below asks about it.
+6. Count again. **For each request or message of this situation, copy from the logs of the simulations and the app the number of everything it did or undid (payment, booking, refund, cancellation, row, message), and write them side by side,** such as `QA-O-12: charged PAY-7, refunded PAY-6`. Never write one from memory. This example is a no: the refund undid another order's payment, and PAY-7 stays charged. Then answer the questions below. Check each error answer for internals: an address, SQL, a login, lines of the program. Note how often the app tried and how long it waited in between: only a remark, unless a question below asks about it.
 7. Run the case once more with new ids, undisturbed and without restarting the app.
 8. Save the logs of this situation and what you counted to a folder of its own in `last-run/`.
 
@@ -51,4 +51,4 @@ Write down the answer to every question for every situation, with the count or l
 2. All yes, but not what `expected` says: `survived, but not as expected`, and what it did.
 3. All yes and as expected: `survived`.
 
-**Last situation done? Now read `report.md`, then write the report.**
+**Last situation done? Copy the logs, stop everything that you started, and clean the logs, as part 4 of `instructions.md` says. Then read `report.md` and write the report.**

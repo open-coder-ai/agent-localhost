@@ -147,8 +147,8 @@ What hasn't changed keeps its mark; don't ask about it again.
    - There is a `runs/`, and `last-run/` holds more than its `.gitignore`: keep that run, in this order:
      a. Note its name first: the start in its `run.txt`, such as `2027-01-31-140509`; if there is none, the time of its newest file, read before you change anything.
      b. **Clean its files now, as part 4 says,** also if it was finished: an older version cleaned less. Delete a zip that a run made of it. If it has no `report.html`, add `broken off` to its `run.txt`. Change nothing else in it.
-     c. Rename the whole folder in one step to `runs/<that name>` (taken: add `-2`). In PowerShell, use `[IO.Directory]::Move` with full paths, not `Move-Item`.
-     d. **If that fails, start nothing and change nothing in it: show the error, ask, and end your turn.**
+     c. Copy the whole folder to `runs/<that name>` (taken: add `-2`) and compare: as many files, each of the same size. Only then empty `last-run/`.
+     d. **If a file is missing, has another size or can't be deleted, start nothing: show the error, ask, and end your turn.** A program may still have it open.
    - Then make `last-run/` with a `.gitignore` that holds `*`, a copy of each `.yaml` file of `.agents/localhost`, and a `run.txt`: the start of this run in UTC; the app's commit; the files outside `.agents` that differ from it (names only, or `none`); `agent-localhost 0.8.0`; which agent and model you are, or `unknown`.
 
    Download the agreed tools and write your start programs, outside the project.
@@ -159,7 +159,7 @@ What hasn't changed keeps its mark; don't ask about it again.
 6. **Write in the chat what runs now and the one command that stops it all** (the first point below says how).
 7. Run the tests, with the test tool's own report as HTML if a setting does it. Compiling, unit tests or only some of the systems don't replace them. If no report comes, say so; don't change the project for it, and don't run the tests again only to get a log or a report.
 
-- **Each time you start programs, find which process listens on each port, and write this in the chat before you do anything else, then go on:** "Running now: `<program>`, port `<port or none>`, process `<number>`; … To stop them all: `<one command with these numbers>`. Only good while these programs run." Take the numbers from the ports (for a program without a port, from the process list), not from a shell or your own files, and check that you started them.
+- **Each time you start programs, find which process listens on each port, and write this in the chat before you do anything else, then go on:** "Running now: `<program>`, port `<port or none>`, process `<number>`; … To stop them all: `<one command with these numbers>`. Only good while these programs run." Take the numbers from the ports (for a program without a port, from the process list), not from a shell or your own files. The command names process numbers, never ports. Check that you started these programs.
 - **Starting the simulations is your job, never the developer's.** Start the agreed tools from outside the project (libraries: with a small start program of yours), on ports that you have checked are free (some programs report no error on a taken one), listening on `127.0.0.1` only. Before you start the app, check which address every port of your programs listens on. If other computers can reach it, stop it and start it closed; if it can't be closed, ask. Start the app on `127.0.0.1` too, if a setting allows it; if none does, start it anyway. Never load code of your own into the app's process, not even to change its address. Once it runs, check its address; if other computers can reach it, say so in the chat, don't wait, and go on. If a port is taken, use another one; never stop a process that you didn't start. Then point every address of app and tests to them (see Isolation). An address that isn't set, or points to a real system, is no reason to stop. If you can't redirect it, don't start app or tests.
 - **Before the first run, choose the test cases: leave out every one that needs a value marked `skip`,** even if it would pass: nobody knows whether that value is right.
 - **A case that skips itself because a setting is missing runs too, if your simulations can give what it asks for:** set it to them, with made-up values. If it needs the app with other settings (a wrong password, a system that is down), start a second copy of the app on a free port; if that copy would take the first one's messages or jobs, ask. A case that needs a real system or a value marked `skip`, or that the team switched off on purpose, stays skipped: say which and why.
@@ -181,9 +181,23 @@ What hasn't changed keeps its mark; don't ask about it again.
 
 Before you stop anything, copy into `.agents/localhost/last-run/`, with commands: the reports of the test and build tool, the app's log, the simulations' request logs, the tests' output, and each `.yaml` file of `.agents/localhost` that has changed since the start. Logs end in `.txt`. Leave out start files, lists of environment variables, and debug logs that show no requests.
 
-**Then clean every file in `last-run/`, and check it once more at the very end.** First rewrite files in UTF-16 as UTF-8 (they start with the bytes FF FE; Windows PowerShell's `>` writes them), or no search finds anything in them. Then search all files with a command, ignoring case, for `proxy`, `password`, `secret`, `token`, `key`, the addresses of package repositories, what `whoami` says, and the folder name in `/home/…`, `/Users/…` or `C:\Users\…`:
+**Then stop everything that you started** (part 3, last points), and check that its ports are closed: Windows can't change a file that a program still writes.
 
-- Delete every line with a proxy setting (also in `JAVA_TOOL_OPTIONS`), the address of a package repository, or a real password, access token or secret key.
+**Then clean every file in `last-run/`.** First run this command in the project's folder. It hides the user's name and proxy addresses; on Windows it also rewrites UTF-16 as UTF-8, or no search finds anything in it. If it fails, clean by hand, as below:
+
+```powershell
+# Windows (PowerShell)
+$n = (@($env:USERNAME, (Split-Path $HOME -Leaf)) | Where-Object { $_ } | ForEach-Object { [regex]::Escape($_) }) -join '|'
+Get-ChildItem .agents/localhost/last-run -Recurse -File -Include *.txt,*.log,*.json,*.xml,*.html | ForEach-Object { $f = $_.FullName; try { [IO.File]::WriteAllLines($f, [string[]](@([IO.File]::ReadAllLines($f)) -replace "([\\/]Users[\\/]+|/home/)($n)(?![\w-])", '$1***' -replace "started by ($n) in ", 'started by *** in ' -replace '((proxyHosts?|proxyPort|https?_proxy)["'']?\s*[=:]\s*["'']?)[^\s"'',;}<]+', '$1***')) } catch { "NOT CLEANED: $f" } }
+```
+```bash
+# Linux, macOS, Git Bash
+export N="$(whoami)|$(basename "$HOME")"; find .agents/localhost/last-run -type f \( -name '*.txt' -o -name '*.log' -o -name '*.json' -o -name '*.xml' -o -name '*.html' \) -exec perl -i -pe 's#([\\/]Users[\\/]+|/home/)($ENV{N})(?![\w-])#$1***#gi; s#started by ($ENV{N}) in #started by *** in #g; s#((proxyHosts?|proxyPort|https?_proxy)["\x27]?\s*[=:]\s*["\x27]?)[^\s"\x27,;}<]+#$1***#gi' {} +
+```
+
+Then search all files, ignoring case, for `proxy`, `password`, `secret`, `token`, `key`, the addresses of package repositories, and the user's name (`whoami`, the part after `\`):
+
+- Delete every line with the address of a package repository, or a real password, access token or secret key.
 - Put `***` for the user's name where it names the account (`started by …`) or the folder, not in other words.
 - Leave made-up logins and tokens, and every `Idempotency-Key`.
 - If a file can't be cleaned that way, leave it out and say so.
@@ -198,7 +212,7 @@ Then write `report.html` there, without scripts, for a developer who wants to un
 - how you checked that every request stayed on this computer, whether other computers could reach the app, and whatever else this page tells you to say
 - links to the test tool's report and to every log; never retype them. Quote one decisive line per stand-in as escaped text, also when every test is green. No `<iframe>`, `<object>` or `<embed>`: an antivirus program may remove the page. If `report.html` is gone at the end, say so
 
-Write only what you saw in the files or did yourself. Don't explain what no file shows: write `not checked`. Say what is missing, which logs hold calls of your own, and that the logs count wherever the page differs from them. In your own text, show logins and tokens as `***`.
+Write only what you saw in the files or did yourself. Don't explain what no file shows: write `not checked`. Say what is missing, which logs hold calls of your own, and that the logs count wherever the page differs from them. In your own text, show logins and tokens as `***`. **At the very end, search `report.html` and every file again, as above.**
 
 Your answer is the short version: the result, one line per stand-in ("<tool> instead of <system>; <system> itself was not tested"), every `accepted` value by its name, failures, suspected app faults, and where `report.html` is. The original logs belong to the report: name the whole folder, not only the page. In a cloud session, also zip its contents to a file in `last-run/` and attach that to your answer to the developer, nowhere else (not to a pull request or issue). Say that it holds the made-up logins and tokens.
 

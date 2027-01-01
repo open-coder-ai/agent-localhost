@@ -93,6 +93,32 @@ Functional tests show that your app works when everything around it works. Resil
 2. It disturbs one simulation at a time, never a real system, and counts before and after: such as payments, messages and records.
 3. The report starts with the result, then says what to repair, the worst first: what happened, where in the code, and the logs that prove it. The details are folded.
 
+Which tests run next time stands in `resilience.yaml`; commit it, and everybody in the team runs the same ones. This is how to read it:
+
+```yaml
+limits:                       # how long may it take?
+  card company, one try: {value: 9 s, setting: cards.timeout, from: developer, confirmed: yes}
+  answer to the caller: {value: 30 s, from: developer, confirmed: yes}
+resilience:                   # these tests run every time
+  - situation: T1 the second fails after the first said yes
+    case: "An order is paid; then the parcel company fails"      # what happens
+    expected: "the caller gets an error, and the money is given back"   # what your app should do
+    count: "payments, refunds and shipments for the order"      # the proof
+    ids: orders QA-O-1011 to QA-O-1079                           # made-up numbers
+    confirmed: yes            # you have decided it
+also fits:                    # not chosen: these don't run
+  - "W5 it is slow · C1 the same request comes twice"
+```
+
+`from` says where a value comes from: `developer` is you, a file name is your app. Change a value or a sentence yourself, or tell the agent.
+
+| You say | What happens |
+|---|---|
+| "Run the resilience tests." | every situation under `resilience` runs again, without a question |
+| "Also run W5." | W5 moves from `also fits` to `resilience` and stays there, once you have said what your app should do |
+| "What else fits?" | the agent shows the full list |
+| "Skip T1." | T1 stays in the file, but doesn't run |
+
 | Where | What goes wrong |
 |---|---|
 | Web service that your app calls | fails once; says "come back later"; answers something else; refuses the app's token; is slow; does the work, but the answer is lost; is down |
@@ -104,7 +130,7 @@ Functional tests show that your app works when everything around it works. Resil
 
 Your app has survived if nothing is lost, done twice or let through without a check, the caller is told the truth in time, and the app recovers by itself.
 
-While writing it, we tried this with six small apps, five in Java and one in Python, and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. Up to 0.4.1, the agent judged rightly in all 61 situations of 20 runs whether the app had survived. While we wrote the time limits of 0.5.0, drafts led it to wrong verdicts in three runs; with the final text, all 8 situations of 5 runs were right. Drafts of 0.6.0 missed a lost message once and left names out of the list; in the last nine runs, all 23 situations were right (13 of them with the text just before the last small changes). With an open circuit breaker, 0.6.0 said "survived" in two runs although a customer had paid for nothing, and named that only as a suspicion; with 0.7.0, all 7 situations of 5 runs were right. Six were real faults in apps of ours, not planted ones: three of them wait without a limit when somebody else has the row, and one loses stock when two messages for the same item arrive at once. A run took 2 to 48 minutes. Copilot on Windows ran 0.6.0 once: it showed the list, asked for the time limits, and both verdicts were right, but it gave several orders the same payment number. Since 0.7.1 the instructions forbid that; whether Copilot keeps to it, we haven't tried yet. Not tried: other agents, macOS, apps in Node.js, and large apps.
+While writing it, we tried this with six small apps, five in Java and one in Python, and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. Up to 0.4.1, the agent judged rightly in all 61 situations of 20 runs whether the app had survived. While we wrote the time limits of 0.5.0, drafts led it to wrong verdicts in three runs; with the final text, all 8 situations of 5 runs were right. Drafts of 0.6.0 missed a lost message once and left names out of the list; in the last nine runs, all 23 situations were right (13 of them with the text just before the last small changes). With an open circuit breaker, 0.6.0 said "survived" in two runs although a customer had paid for nothing, and named that only as a suspicion; with 0.7.0, all 7 situations of 5 runs were right. Six were real faults in apps of ours, not planted ones: three of them wait without a limit when somebody else has the row, and one loses stock when two messages for the same item arrive at once. A run took 2 to 48 minutes. Copilot on Windows ran 0.6.0 once: it showed the list, asked for the time limits, and both verdicts were right, but it gave several orders the same payment number. With a draft of 0.8.0 each order had its own. An app that gives back the wrong payment then "survived" in the first of two runs, although the log showed the mistake, and did not in the second. So the agent now has to write the numbers from the log side by side; we haven't tried that on Windows yet. Not tried: other agents, macOS, apps in Node.js, and large apps.
 
 Not covered yet: other databases such as MariaDB or MongoDB, queues other than Kafka, many requests at once, and misuse on purpose. It is no security test, and it says nothing about speed.
 
