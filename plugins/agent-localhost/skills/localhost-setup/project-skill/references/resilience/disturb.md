@@ -2,7 +2,7 @@
 
 ## Before the first situation
 
-- Start the simulations and the app as `simulations.md` says.
+- Start the simulations and the app as Start in `../procedure.md` says.
 - Read the limits in the app again and update what came from it. If one has changed there, or differs from a decided value, say so in the report.
 - Make up new ids for every run of a case, and give the simulations their answers. Each new request gets a payment, shipment or other number of its own; only a repeat of the same request or idempotency key gets the same one again.
 - Send and answer every other value exactly as the situation's `data` says.
@@ -63,5 +63,5 @@ Write down the answer to every question for every situation, with the count or l
      before: the parcel is registered
      simulations answer: "customs: CLEARED"
    ```
-2. **Carry out `finish.md`:** add traps, copy the logs, stop everything that you started, clean the logs.
+2. **Carry out Finish in `../procedure.md` to the end:** add traps, copy the logs, stop everything that you started, clean the logs.
 3. Read `report.md` and write the report.

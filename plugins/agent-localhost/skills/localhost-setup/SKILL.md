@@ -24,17 +24,20 @@ All of it stands in `.agents/localhost/`. Name it in the question. After step 1,
 
 **If the data files are there already, add to that question: "Update them and keep your decisions, or set them up anew (I first copy them to `environment.old.yaml` and `functional.old.yaml`) and decide everything again?"** A plain yes or an unclear answer means update. Anew: first copy them to `environment.old.yaml` and `functional.old.yaml` beside them (not to be committed; the developer may delete them at the end). Then write both anew from the tests and the code, every entry with `confirmed: no`, and show the old value beside the new proposal. Take over no old decision by yourself.
 
-1. **Copy the fixed part of the skill, with these commands, never by retyping.** `<here>` is this skill's folder. They replace the fixed part and leave `environment.md`, the `.yaml` files and `runs/` alone. **Was the skill there before, without a folder for one kind of test? Then the team removed that kind, or it is new: ask before you add it.** If it stays away, leave it out of the commands and of every step below, and take its line out of `SKILL.md`.
+1. **Copy the fixed part of the skill, with these commands, never by retyping.** `<here>` is this skill's folder. They leave the `.yaml` files, `runs/` and the first part of `references/procedure.md` alone. **Was the skill there before, without a folder for one kind of test? Then the team removed that kind, or it is new: ask before you add it.** If it stays away, leave it out of the commands and of every step below, and take its line out of `SKILL.md`.
 
    ```bash
    # Linux, macOS, Git Bash
-   s="<here>/project-skill"; t=.agents/skills/localhost-tests; mkdir -p $t; cp "$s/main.md" $t/SKILL.md
-   for k in functional resilience; do mkdir -p $t/references/$k; rm -f $t/references/$k/*.md; cp "$s"/references/$k/*.md "$s"/every-kind/*.md $t/references/$k/; done
+   s="<here>/project-skill"; t=.agents/skills/localhost-tests; p=$t/references/procedure.md; mkdir -p $t/references; cp "$s/main.md" $t/SKILL.md
+   for k in functional resilience; do mkdir -p $t/references/$k; rm -f $t/references/$k/*.md; cp "$s"/references/$k/*.md $t/references/$k/; done
+   touch $p; { sed '/^<!-- From here on the same/,$d' $p; cat "$s/procedure.md"; } > $p.new; mv $p.new $p
    ```
    ```powershell
    # Windows (PowerShell)
-   $s = "<here>\project-skill"; $t = ".agents\skills\localhost-tests"; New-Item -ItemType Directory -Force $t | Out-Null; Copy-Item "$s\main.md" "$t\SKILL.md" -Force
-   foreach ($k in "functional", "resilience") { New-Item -ItemType Directory -Force "$t\references\$k" | Out-Null; Remove-Item "$t\references\$k\*.md"; Copy-Item "$s\references\$k\*.md", "$s\every-kind\*.md" "$t\references\$k" }
+   $s = "<here>\project-skill"; $t = ".agents\skills\localhost-tests"; $p = "$t\references\procedure.md"; New-Item -ItemType Directory -Force "$t\references" | Out-Null; Copy-Item "$s\main.md" "$t\SKILL.md" -Force
+   foreach ($k in "functional", "resilience") { New-Item -ItemType Directory -Force "$t\references\$k" | Out-Null; Remove-Item "$t\references\$k\*.md"; Copy-Item "$s\references\$k\*.md" "$t\references\$k" }
+   $own = @(); if (Test-Path $p) { foreach ($l in [IO.File]::ReadAllLines((Resolve-Path $p))) { if ($l.StartsWith("<!-- From here on the same")) { break }; $own += $l } }
+   [IO.File]::WriteAllLines("$((Resolve-Path "$t\references").Path)\procedure.md", [string[]]($own + [IO.File]::ReadAllLines("$s\procedure.md")))
    ```
    Then delete in `references/resilience` those of `web-services.md`, `database.md` and `kafka.md` that fit no system of this app.
 2. Add this line (without the `>`) to every start file in the project, near the top, after the first heading:
@@ -46,26 +49,20 @@ All of it stands in `.agents/localhost/`. Name it in the question. After step 1,
 4. Claude Code ignores `AGENTS.md` if there is a `CLAUDE.local.md`. If there is one, but no `CLAUDE.md` or `.claude/CLAUDE.md`, also create `CLAUDE.md`: with only `@AGENTS.md` if `AGENTS.md` will exist, else with the line.
 5. Say which agents won't see the line, and offer to create the file they need: `AGENTS.md` for most; `.github/copilot-instructions.md` for Copilot chat in Visual Studio, JetBrains, Eclipse and Xcode.
 6. Carry out `references/prepare.md`: write or complete `environment.yaml`, and `functional.yaml` if the functional tests have their folder and need another system.
-7. **Write `.agents/skills/localhost-tests/environment.md`, for this app alone:** a developer should understand from it what their tests need. In this shape:
+7. **Write the first part of `references/procedure.md` in the project's skill, for this app alone,** above the line `<!-- From here on …`. A developer should understand from it how the tests of this app run. In this shape:
 
    ```markdown
-   # What <app> needs
+   # How the tests of <app> run
 
    <what it does, language, framework, build tool, in one or two sentences>
-
-   | System | Stand-in |
-   |---|---|
-   | card company (web service) | WireMock |
-
-   What each one must do, the setting that points to it, its traps, and how to start app and tests: `environment.yaml`.
 
    **Tests:** <where they are, which tool runs them, which setting holds the address of the app, and where they go without it>
 
    ## Notes on tools and language
 
-   <the setup copies them and replaces this part>
+   <copied, see below>
    ```
-   No values, no logins, no addresses of real systems. **Copy the notes with a command, never by retyping,** word for word, each with its first column: the lines for the tools that you propose, from the tables in `prepare.md` and the language's file, and from that file also the points that count for this app. In bash `grep -hF '<start of the line>' <file> >> <environment.md>`; in PowerShell `Get-Content <file> -Encoding UTF8 | Where-Object { $_.Contains('<start of the line>') } | Add-Content <environment.md> -Encoding UTF8`. Nothing that this app doesn't use. If the file is there already, keep what the team wrote above the notes, change what is no longer right and name it; delete all notes before you copy the new ones.
+   No values, no logins, no addresses of real systems, and nothing that stands in `environment.yaml`. **Copy the notes with a command, never by retyping,** word for word: from the tables in `prepare.md` and the language's file the lines for the tools that you propose, and from that file also the points that count for this app. In bash `grep -hF '<start of the line>' <file>`; in PowerShell `Get-Content <file> -Encoding UTF8 | Where-Object { $_.Contains('<start of the line>') }`. Nothing that this app doesn't use. If the part is there already, keep what the team wrote, change what is no longer right and name it, and replace the notes.
 8. Show every open value and tool, as Ask says, and wait. If nothing is open, say so.
 9. Write the developer's answers into the files. Then tell the developer:
    - Commit the folder `.agents/skills/localhost-tests` and the start files, not the `*.old.yaml` copies. Then ask: "Run the functional tests." If an agent doesn't start building the simulations, ask: "Build the simulations and run the functional tests. Take the time you need."
