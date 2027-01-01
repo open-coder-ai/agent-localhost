@@ -1,19 +1,19 @@
 {
  "_": "Every word of the README picture map.svg: what runs where. The tools are those of the Java table in the README. Drawn by render.mjs: node docs/assets/render.mjs map",
  "width": 1100,
- "height": 640,
+ "height": 782,
  "frames": [
   {
    "x": 24,
    "y": 80,
    "w": 806,
-   "h": 420
+   "h": 562
   },
   {
    "x": 866,
    "y": 80,
    "w": 210,
-   "h": 420,
+   "h": 562,
    "off": true
   }
  ],
@@ -32,24 +32,38 @@
  ],
  "nodes": [
   {
-   "id": "tests",
+   "id": "func",
    "kind": "input",
    "x": 48,
-   "y": 230,
-   "w": 196,
+   "y": 208,
+   "w": 220,
    "h": 120,
-   "name": "Your tests",
+   "name": "Functional tests",
    "lines": [
-    "Real. No file",
-    "is changed"
+    "Yours, such as BDD.",
+    "No file is changed"
+   ]
+  },
+  {
+   "id": "res",
+   "kind": "input",
+   "x": 48,
+   "y": 368,
+   "w": 220,
+   "h": 146,
+   "name": "Resilience tests",
+   "lines": [
+    "Disturb a web service,",
+    "a database or Kafka,",
+    "one at a time"
    ]
   },
   {
    "id": "app",
    "kind": "input",
-   "x": 290,
-   "y": 230,
-   "w": 196,
+   "x": 308,
+   "y": 301,
+   "w": 170,
    "h": 120,
    "name": "Your app",
    "lines": [
@@ -60,9 +74,9 @@
   {
    "id": "rest",
    "kind": "output",
-   "x": 540,
+   "x": 520,
    "y": 104,
-   "w": 266,
+   "w": 288,
    "h": 68,
    "name": "Web services",
    "lines": [
@@ -72,9 +86,9 @@
   {
    "id": "login",
    "kind": "output",
-   "x": 540,
+   "x": 520,
    "y": 181,
-   "w": 266,
+   "w": 288,
    "h": 68,
    "name": "Login server",
    "lines": [
@@ -84,9 +98,9 @@
   {
    "id": "db",
    "kind": "output",
-   "x": 540,
+   "x": 520,
    "y": 258,
-   "w": 266,
+   "w": 288,
    "h": 68,
    "name": "Oracle database",
    "lines": [
@@ -96,9 +110,9 @@
   {
    "id": "kafka",
    "kind": "output",
-   "x": 540,
+   "x": 520,
    "y": 335,
-   "w": 266,
+   "w": 288,
    "h": 68,
    "name": "Kafka",
    "lines": [
@@ -108,9 +122,9 @@
   {
    "id": "mail",
    "kind": "output",
-   "x": 540,
+   "x": 520,
    "y": 412,
-   "w": 266,
+   "w": 288,
    "h": 68,
    "name": "Mail",
    "lines": [
@@ -118,10 +132,24 @@
    ]
   },
   {
+   "id": "more",
+   "kind": "output",
+   "x": 520,
+   "y": 489,
+   "w": 288,
+   "h": 130,
+   "name": "And more",
+   "lines": [
+    "SOAP, gRPC, JMS, IBM MQ,",
+    "Redis, MongoDB, S3, SFTP,",
+    "PostgreSQL, SQL Server …"
+   ]
+  },
+  {
    "id": "qa",
    "kind": "off",
    "x": 886,
-   "y": 217,
+   "y": 288,
    "w": 170,
    "h": 146,
    "name": "Not used",
@@ -134,7 +162,11 @@
  ],
  "edges": [
   {
-   "from": "tests",
+   "from": "func",
+   "to": "app"
+  },
+  {
+   "from": "res",
    "to": "app"
   },
   {
@@ -156,22 +188,28 @@
   {
    "from": "app",
    "to": "mail"
+  },
+  {
+   "from": "app",
+   "to": "more"
   }
  ],
  "footer": [
-  "An example with Java. Your coding agent starts a simulation for each system",
-  "that your app and tests use. A resilience test disturbs one of them at a time."
+  "Your coding agent starts a simulation for each system that your app and tests use.",
+  "This is an example with Java. Python, Node.js and React apps get tools of their own."
  ],
- "footer_y": 528,
+ "footer_y": 672,
  "narrow": [
   "YOUR COMPUTER",
-  "tests",
+  "func",
+  "res",
   "app",
   "rest",
   "login",
   "db",
   "kafka",
   "mail",
+  "more",
   "REAL SYSTEMS",
   "qa"
  ]
