@@ -24,4 +24,4 @@ Has the developer just answered your question? Then first write the answer down:
    - Something says `confirmed: no`: ask only about that and end your turn.
    - Otherwise this is a repeat. Ask nothing and propose nothing new, unless the developer names another situation or asks what else fits: then `references/propose.md`.
 2. Read `references/run.md`, and for the systems that the situations disturb also `references/web-services.md`, `references/database.md` or `references/kafka.md`. Then run one situation at a time.
-3. Read `references/report.md` and write the report.
+3. **Read `references/report.md` before you write a word of the report:** its layout counts; part 4 of `instructions.md` leaves that open.
