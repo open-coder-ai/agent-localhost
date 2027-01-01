@@ -51,11 +51,11 @@ Each name has a number of its own. `*`: never tried with these tests.
 
 **W, the app calls a web service:** W1 it fails once · W2 it says "come back later" · W3 its answer has changed · W4 the token no longer works · W5 it is slow · W6 it does the work, but the answer is lost · W7 it is down for a while · W8* an error 500 · W9* a final no (400, 404, 409, 422) · W10* an error or a web page inside a success · W11* a gateway gave up, the work may be done (504) · W12* the answer is cut off or trickles in · W13* only part of a list was accepted · W14* "accepted", but the result never comes · W15* the login server is away · W16* the app's own secret or right is gone · W17* its certificate has expired
 
-**T, the app needs two systems:** T1 the second fails after the first said yes · T2* the undo fails too · T3* the app dies between the two · T4* a less important system holds up the important one
+**T, the app needs two systems:** T1 the second fails after the first said yes · T2* the undo fails too · T3* the app dies between the two · T4* a less important system holds up the important one · T5 the app's circuit breaker is open when the second step comes
 
 **D, the app saves in an SQL database:** D1 the connection breaks while saving · D2 somebody else has the row · D3 it is away (for work that a message starts, take R4) · D4* the confirmation is lost · D5* a deadlock · D6* two users change the same row · D7* a slow query · D8* the table is blocked · D9* only reading is allowed · D10* too many connections · D11* the database was restarted · D12* the password was changed · D13* the row exists already, or the one it refers to is gone
 
-**C, the app is called:** C1 the same request comes twice · C2* the same number with other content · C3* the caller gives up · C4* two requests change the same thing at once · C5* an answer sent later comes twice or too late
+**C, the app is called:** C1 the same request comes twice · C2* the same number with other content · C3* the caller gives up · C4* two requests change the same thing at once · C5* an answer sent later comes twice or too late · C6* more requests at once than the app admits (bulkhead) · C7* the app's rate limit is reached (rate limiter)
 
 **R, the app reads from Kafka:** R1 a message comes twice · R2 a message can't be read · R3 the app dies after the work · R4 the work for a message fails for a while · R5* Kafka is away · R6* a field is missing · R7* an empty message · R8* the app dies during the work · R9* the work takes too long, and another copy gets the message · R10* another copy joins or leaves · R11* another order, or hours late · R12* deleted before it was read · R13* the dead letter topic refuses too
 

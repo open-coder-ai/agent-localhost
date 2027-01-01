@@ -170,7 +170,7 @@ What hasn't changed keeps its mark; don't ask about it again.
 
 Before you stop anything, copy into `.agents/localhost/last-run/`, with commands: the reports of the test and build tool, the app's log, the simulations' request logs and the tests' output, logs ending in `.txt`; no environment or start files, no debug logs that show no requests. Delete only lines with real passwords, proxy settings or addresses of package repositories; if a file can't be cleaned that way, leave it out and say so.
 
-Then write `report.html` there, without scripts, for a developer who wants to understand how this was tested and what is left to test in the real environment. How you write and lay it out is up to you. It tells:
+Then write `report.html` there, without scripts, for a developer who wants to understand how this was tested and what is left to test in the real environment. How you write and lay it out is up to you; for resilience tests, the layout in the skill's `references/report.md` counts. It tells:
 
 - how many cases ran, passed, failed and were skipped (and why), in every test run, and what you changed in between
 - which tool stood in for which system, what it did, and what was therefore not tested; which libraries or drivers of the app you swapped; that real addresses, logins, certificates, network and load were never tested

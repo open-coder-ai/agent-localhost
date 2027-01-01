@@ -30,6 +30,7 @@ A name with `*` or `mine`: disturb, check and undo as `how` in its entry says. E
 | Situation | How to do it |
 |---|---|
 | the second fails after the first said yes | the first answers as always, the second answers 503 to every call of this case (a database: break its connection as in `database.md`) |
+| the app's circuit breaker is open when the second step comes | only if the call to the second system has one, and that system is a web service. Let it answer 503, and send the case, each time with new ids, until one no longer reaches its simulation: **that one counts.** Ask the questions below about the calls before it too. It has hit only if the first system did its part and the second got no request. If something else refused the case (a rate limit, another breaker), or the breaker never opens: `not tested`. If more than 20 calls are needed, start the app with a smaller number for this situation, and name both numbers in the report. Keep enough ids for a repeat |
 | the same request comes twice | only for a case that changes something and carries an id: delay a web service by three seconds, less than the app's time limit; send the same request again after one second |
 
 ## Has the app survived?
@@ -49,3 +50,5 @@ Write down the answer to every question for every situation, with the count or l
 1. A no that you can show: `not survived`. Repeat only such a situation, alone and from a fresh start; if it doesn't happen again, write `can't tell`, with both counts.
 2. All yes, but not what `expected` says: `survived, but not as expected`, and what it did.
 3. All yes and as expected: `survived`.
+
+**Last situation done? Now read `report.md`, then write the report.**

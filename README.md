@@ -91,7 +91,7 @@ Functional tests show that your app works when everything around it works. Resil
 | Where | What goes wrong |
 |---|---|
 | Web service that your app calls | fails once; says "come back later"; answers something else; refuses the app's token; is slow; does the work, but the answer is lost; is down |
-| Two systems in one case | the second fails after the first said yes |
+| Two systems in one case | the second fails after the first said yes; your app's circuit breaker is open when the second step comes |
 | SQL database (PostgreSQL, or H2 in place of Oracle and SQL Server) | the connection breaks while saving; somebody else has the row; it is away |
 | Whoever calls your app | the same request comes twice |
 | Kafka, your app reads | a message comes twice; a message can't be read; the app dies after the work; the work for a message fails for a while |
@@ -99,7 +99,7 @@ Functional tests show that your app works when everything around it works. Resil
 
 Your app has survived if nothing is lost, done twice or let through without a check, the caller is told the truth in time, and the app recovers by itself.
 
-While writing it, we tried this with six small apps, five in Java and one in Python, and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. Up to 0.4.1, the agent judged rightly in all 61 situations of 20 runs whether the app had survived. While we wrote the time limits of 0.5.0, drafts led it to wrong verdicts in three runs; with the final text, all 8 situations of 5 runs were right. Drafts of 0.6.0 missed a lost message once and left names out of the list; in the last nine runs, all 23 situations were right (13 of them with the text just before the last small changes). Six were real faults in apps of ours, not planted ones: three of them wait without a limit when somebody else has the row, and one loses stock when two messages for the same item arrive at once. A run took 7 to 48 minutes. Copilot on Windows ran it once, with a draft: both verdicts were right, but it didn't ask for the time limits. Not tried: other agents, macOS, apps in Node.js, and large apps.
+While writing it, we tried this with six small apps, five in Java and one in Python, and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. Up to 0.4.1, the agent judged rightly in all 61 situations of 20 runs whether the app had survived. While we wrote the time limits of 0.5.0, drafts led it to wrong verdicts in three runs; with the final text, all 8 situations of 5 runs were right. Drafts of 0.6.0 missed a lost message once and left names out of the list; in the last nine runs, all 23 situations were right (13 of them with the text just before the last small changes). With an open circuit breaker, 0.6.0 said "survived" in two runs although a customer had paid for nothing, and named that only as a suspicion; with 0.7.0, all 7 situations of 5 runs were right. Six were real faults in apps of ours, not planted ones: three of them wait without a limit when somebody else has the row, and one loses stock when two messages for the same item arrive at once. A run took 7 to 48 minutes. Copilot on Windows ran 0.6.0 once: it showed the list, asked for the time limits, and both verdicts were right. Not tried: other agents, macOS, apps in Node.js, and large apps.
 
 Not covered yet: other databases such as MariaDB or MongoDB, queues other than Kafka, many requests at once, and misuse on purpose. It is no security test, and it says nothing about speed.
 
