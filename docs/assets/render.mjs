@@ -31,7 +31,7 @@ for (const t of ['ok', 'warm', 'bad', 'unsure', 'accent', 'ink', 'soft', 'muted'
   if (ratio(C[t], C.paper) < 4.5) bad.push(`${t} on paper`);
 }
 for (const [tone, fill] of Object.entries(C.chip)) if (ratio(C[tone], fill) < 4.5) bad.push(`${tone} on its chip`);
-for (const [t, fill] of [['ink', 'paper'], ['muted', 'paper'], ['ink', 'said'], ['muted', 'said'], ['code', 'said'], ['ink', 'shown'], ['shown_ink', 'shown']]) {
+for (const [t, fill] of [['ink', 'paper'], ['muted', 'paper'], ['ink', 'said'], ['muted', 'said'], ['code', 'said'], ['shown_ink', 'shown'], ['failed_ink', 'failed']]) {
   if (ratio(C.card[t], C.card[fill]) < 4.5) bad.push(`card ${t} on ${fill}`);
 }
 if (bad.length) throw new Error(`contrast below 4.5: ${bad.join(', ')}`);
@@ -71,16 +71,17 @@ const cover = () => {
     out += `<rect x="${x}" y="322" width="${w}" height="34" rx="17" fill="${C.raised}" stroke="${C.line}"/>` + text(x + w / 2, 345, t, { size: 16, weight: 700, fill: C.soft, anchor: 'middle' });
     x += w + 12;
   }
-  // The card on the right: one test of the practice app java-parcels; worded from cover.json.
+  // The card on the right: two tests of practice apps, one that passed and one that found a fault; worded from cover.json.
   out += `<rect x="764" y="44" width="452" height="336" rx="19" fill="${K.paper}" filter="url(#shade)"/>`;
-  out += `<rect x="790" y="68" width="82" height="28" rx="14" fill="${K.shown}"/>` + text(831, 87, R.result, { size: 15, weight: 700, fill: K.shown_ink, anchor: 'middle' });
-  out += text(790, 130, R.title, { size: 24, weight: 700, fill: K.ink });
-  [[R.decided, K.said, K.muted, 148], [R.shown, K.shown, K.shown_ink, 236]].forEach(([row, fill, ink, y]) => {
-    out += `<rect x="790" y="${y}" width="400" height="76" rx="14" fill="${fill}"/>`;
-    out += text(808, y + 26, row[0], { size: 13, weight: 700, spacing: 1, fill: ink }) + text(808, y + 53, row[1], { size: 16.5, fill: K.ink });
+  out += text(790, 86, R.title, { size: 24, weight: 700, fill: K.ink });
+  R.rows.forEach((row, i) => {
+    const y = 104 + i * 114, w = Math.round(30 + row.result.length * 8);
+    out += `<rect x="790" y="${y}" width="400" height="102" rx="14" fill="${K.said}"/>` + text(808, y + 29, row.label, { size: 13, weight: 700, spacing: 1, fill: K.muted });
+    out += `<rect x="${1178 - w}" y="${y + 11}" width="${w}" height="26" rx="13" fill="${row.ok ? K.shown : K.failed}"/>` + text(1178 - w / 2, y + 29, row.result, { size: 14, weight: 700, fill: row.ok ? K.shown_ink : K.failed_ink, anchor: 'middle' });
+    row.lines.forEach((l, k) => { out += text(808, y + 59 + k * 25, l, { size: 16.5, fill: K.ink }); });
   });
-  out += text(790, 348, R.footer[0], { size: 15, fill: K.muted });
-  out += `<rect x="${R.footer_x}" y="331" width="92" height="25" rx="6" fill="${K.said}"/>` + text(R.footer_x + 46, 348.5, R.footer[1], { size: 14, mono: true, fill: K.code, anchor: 'middle' });
+  out += text(790, 358, R.footer[0], { size: 15, fill: K.muted });
+  out += `<rect x="${R.footer_x}" y="341" width="92" height="25" rx="6" fill="${K.said}"/>` + text(R.footer_x + 46, 358.5, R.footer[1], { size: 14, mono: true, fill: K.code, anchor: 'middle' });
   return `${sky(F.width, F.height)}${out}</g>`;
 };
 

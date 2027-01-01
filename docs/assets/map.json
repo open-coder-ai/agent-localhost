@@ -159,8 +159,8 @@
   }
  ],
  "footer": [
-  "An example with Java. Your coding agent starts a simulation",
-  "for each system that your app and tests use."
+  "An example with Java. Your coding agent starts a simulation for each system",
+  "that your app and tests use. A resilience test disturbs one of them at a time."
  ],
  "footer_y": 528,
  "narrow": [
