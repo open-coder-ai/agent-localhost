@@ -24,7 +24,7 @@ Another kind of test needs a folder in `project-skill/references`, a line in `ma
 ## Pull requests
 
 - Sign off your commits (`git commit -s`), as in every repository of [open-coder-ai](https://github.com/open-coder-ai/.github/blob/main/CONTRIBUTING.md). No links to private sessions.
-- Try a new wording of the page in fresh agent sessions, and say in the pull request which agent, which system and how many runs. Many of the page's rules are there because an agent did it wrong without them.
+- Try a new wording in fresh agent sessions, and say in the pull request which agent, which system and how many runs. Many of the rules are there because an agent did it wrong without them.
 - Say only what was seen working. The README marks what comes from a maker's documentation.
 - No names of people, companies or machines from your work, and no logins.
 - Each feature has a branch of its own, such as `feature/resilience-tests`, and stays there until it is tested. `main` holds only released versions: when a feature is ready, raise the version in every manifest and in `project-skill/procedure.md` (Start, step 1), add it to `CHANGELOG.md`, bring the documents up to date, and merge. There are no tags: the version in the manifests is the only one.

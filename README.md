@@ -139,7 +139,13 @@ also fits:                    # not chosen: these don't run
 
 Your app has survived if nothing is lost, done twice or let through without a check, the caller is told the truth in time, and the app recovers by itself.
 
-While writing it, we tried this with six small apps, five in Java and one in Python, and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. Up to 0.4.1, the agent judged rightly in all 61 situations of 20 runs whether the app had survived. While we wrote the time limits of 0.5.0, drafts led it to wrong verdicts in three runs; with the final text, all 8 situations of 5 runs were right. Drafts of 0.6.0 missed a lost message once and left names out of the list; in the last nine runs, all 23 situations were right (13 of them with the text just before the last small changes). With an open circuit breaker, 0.6.0 said "survived" in two runs although a customer had paid for nothing, and named that only as a suspicion; with 0.7.0, all 7 situations of 5 runs were right. Six were real faults in apps of ours, not planted ones: three of them wait without a limit when somebody else has the row, and one loses stock when two messages for the same item arrive at once. A run took 2 to 48 minutes. Copilot on Windows ran 0.6.0 once: it showed the list, asked for the time limits, and both verdicts were right, but it gave several orders the same payment number. With a draft of 0.8.0 each order had its own. An app that gives back the wrong payment then "survived" in the first of two runs, although the log showed the mistake, and did not in the second. So the agent now has to write the numbers from the log side by side. With the next draft, Copilot found the mistake in both runs, but called the first one "can't tell", because it repeated the test without an order before it; the text now says how to repeat. Not tried: other agents, macOS, apps in Node.js, and large apps.
+**How far we tried it:** with small apps of our own, five in Java and one in Python, with and without faults that no functional test finds.
+
+- **Claude Code on Linux, a small model:** with the final text of each version up to 0.7.1, its verdicts were right. Drafts were wrong several times: about time limits, a lost message and an open circuit breaker. Each time we changed the text and tried again. With the structure of 0.8.0, both kinds of tests in one request, a removed kind, a new project, an update from 0.7.1 and a system that the skill doesn't know all went right, one or two runs each, with one Java app.
+- **Copilot on Windows:** it ran 0.6.0 once, with two right verdicts. Drafts of 0.8.0 showed three weak points: it called an app "survived" that gave back the wrong payment, it said "can't tell" where the fault was there, and it left out a report and the cleaning of the logs. The text now asks for each of them more firmly.
+- **Not tried:** other agents, an agent on macOS (only the tools and the cleaning command ran there), apps in Node.js, and large apps.
+
+A run took 2 to 48 minutes.
 
 Not covered yet: other databases such as MariaDB or MongoDB, queues other than Kafka, many requests at once, and misuse on purpose. It is no security test, and it says nothing about speed.
 
@@ -147,7 +153,7 @@ Not covered yet: other databases such as MariaDB or MongoDB, queues other than K
 
 The stand-ins are ordinary programs; none of them needs a container. Those for Java apps need Java 17 or newer on the computer. Those for Node.js, React and Python apps need no Java, except those marked *; most come in the app's own language.
 
-The last two columns say where a coding agent built the simulation from the page by itself and the functional tests of a practice app passed against it. "Linux" is Claude Code in the cloud, "Windows" mostly Copilot, "Devin" its cloud machine, a VM. "With help" means that a person had to step in. "Inside a container" means that the app, the tests and all stand-ins ran together in one Docker container, started by Claude Code. These were small apps, some with earlier versions of the page. Not tried: macOS and large apps. A recent page has been tried on Windows with Copilot and one small Java app: all 6 tests passed in one run. With an earlier version, one of the 6 failed on a fault in the agent's login simulation, not in the app; the page now says how to avoid it.
+The last two columns say where a coding agent built the simulation from our instructions by itself and the functional tests of a practice app passed against it. "Linux" is Claude Code in the cloud, "Windows" mostly Copilot, "Devin" its cloud machine, a VM. "With help" means that a person had to step in. "Inside a container" means that the app, the tests and all stand-ins ran together in one Docker container, started by Claude Code. These were small apps, most with earlier versions. Not tried: large apps, and an agent on macOS; there, only WireMock, Kafka and H2 ran, without an agent.
 
 ### Java
 
@@ -191,7 +197,7 @@ Spring Boot apps, built with Gradle or Maven, and a WAR without Spring.
 | Mail (SMTP, IMAP) | Mailpit | Linux | not tried |
 | | GreenMail*, for simple cases | tried, too simple for our test app | not tried |
 
-Kafka, Mailpit and GreenMail were tried with earlier versions of the page.
+Kafka, Mailpit and GreenMail were tried with earlier versions.
 
 ### Node.js and React
 
@@ -218,7 +224,7 @@ The agent looks for a tool, proposes it, and asks you before it downloads anythi
   - **The agent's own sandbox, with the network closed** while the tests run. Codex, Copilot, Cursor and Claude Code have one; what it can do differs by agent and operating system, so check it before you rely on it.
   - **No open VPN and no tunnel** to a real system.
   - **Network rules of the company** that don't let this computer through.
-- **Take a strong model for the first run.** In our trials, small models overlooked values that they should have asked about, and with an earlier version of the page, one marked its own guesses as confirmed.
+- **Take a strong model for the first run.** In our trials, small models overlooked values that they should have asked about, and with an earlier version, one marked its own guesses as confirmed.
 - **Look for missing questions, too.** If you know a value that the agent didn't ask about, tell it.
 - **Some agents ask before they write into `.agents`,** and Codex protects this folder. Allow it. If your agent answers its own questions (such as Copilot's Autopilot), switch that off for the first run.
 - **A simulation is not the real system.** H2 is not Oracle, and ActiveMQ Artemis is not IBM MQ.
@@ -238,8 +244,8 @@ The most useful contribution needs no code: [tell us how it went](https://github
 
 ## Security
 
-See [SECURITY.md](SECURITY.md) for what the page can't enforce and how to report a vulnerability.
+See [SECURITY.md](SECURITY.md) for what the instructions can't enforce and how to report a vulnerability.
 
 ## License
 
-Apache License 2.0, see [LICENSE](LICENSE). The tools that the page names have their own licences.
+Apache License 2.0, see [LICENSE](LICENSE). The tools that it names have their own licences.
