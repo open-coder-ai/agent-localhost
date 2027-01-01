@@ -9,7 +9,7 @@ Tests that need other systems (databases, queues, web services, mail): run them 
 
 **Asked to run the functional tests? First read `environment.yaml` and `functional.yaml` in `.agents/localhost`.** If both are there, don't prepare again: after Isolation and When in doubt, go on with part 3. If not, start with part 1.
 
-**Resilience tests use `environment.yaml` and `resilience.yaml`. Nothing that this page says about `functional.yaml` counts for them:** they don't need it and never write or ask for it.
+**Resilience tests: read their skill now, before you check or ask anything.** They use `environment.yaml` and `resilience.yaml`, and the skill says what must be decided there. Nothing that this page says about `functional.yaml` counts for them: they don't need it and never write or ask for it.
 
 ## Isolation: simulations only, without exception
 
@@ -138,7 +138,7 @@ Don't ask about the project's packages, ports or folders.
 
 What hasn't changed keeps its mark; don't ask about it again.
 
-**Now search `environment.yaml` and the file of this kind of test for `confirmed: no`. If there is a single one, start nothing: no download, no simulation, no test. Go back to part 2, ask, and end your turn.** A result on values that nobody has decided on is worthless, even if every test passes.
+**Now search `environment.yaml` and `functional.yaml` for `confirmed: no`. If there is a single one, start nothing: no download, no simulation, no test. Go back to part 2, ask, and end your turn.** A result on values that nobody has decided on is worthless, even if every test passes.
 
 **No simulation is running yet: that is normal. Asking for the tests means asking you to build and start all of this now, however much work it is. Keep this order; the rules below say how:**
 
