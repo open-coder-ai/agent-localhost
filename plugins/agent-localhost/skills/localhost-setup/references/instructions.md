@@ -177,7 +177,7 @@ What hasn't changed keeps its mark; don't ask about it again.
 
 ## 4. Report
 
-**First, the `traps` in `environment.yaml`:** did this run show how the app uses a system, in a way that the next run should know (such as: it asks three times after a 503)? Add it to the traps of that system and name it in the report. Only what the app did: your simulation shows nothing about the real system. No slips of yours, no ids or logins, and nothing that may be a fault of the app. Never change or delete a trap; if one looks wrong, say so in the report. **A trap excuses nothing:** report a fault all the same.
+**First, the `traps` in `environment.yaml`:** did this run show how the app uses a system, in a way that the next run should know (such as: it asks three times after a 503)? Add it to the traps of that system, if it isn't there yet, and name it in the report. Only what the app did: your simulation shows nothing about the real system. No slips of yours, no ids or logins, and nothing that may be a fault of the app. What this run shows about the app counts more than a trap, but never change or delete one: if it looks wrong, say so in the report. **A trap excuses nothing:** report a fault all the same.
 
 Before you stop anything, copy into the run's folder, with commands: the reports of the test and build tool, the app's log, the simulations' request logs, the tests' output, and each `.yaml` file of `.agents/localhost` that has changed since the start. Logs end in `.txt`. Leave out start files, lists of environment variables, and debug logs that show no requests.
 
