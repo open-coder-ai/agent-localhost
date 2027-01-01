@@ -2,7 +2,8 @@
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; W="$(mktemp -d)"; OUT="${OUT:-$W/out}"; mkdir -p "$OUT"; FAILS=0
 for v in JAVA_HOME_17_arm64 JAVA_HOME_17_X64; do [ -n "${!v:-}" ] && export JAVA_HOME="${!v}" && export PATH="$JAVA_HOME/bin:$PATH" && break; done
 say(){ echo "$*"; echo "$*" >> "$OUT/result.txt"; }
-check(){ if [ "$2" = "$3" ]; then say "ok    $1: $2"; else say "WRONG $1: got '$2', expected '$3'"; FAILS=$((FAILS+1)); fi; }
+# exactly three values, and never empty against empty: bash 3.2 can split a quoted {a,b} inside "$( )" into more words
+check(){ if [ $# -eq 3 ] && [ -n "$3" ] && [ "$2" = "$3" ]; then say "ok    $1: $2"; else say "WRONG $1: got '$2', expected '$3'"; FAILS=$((FAILS+1)); fi; }
 # one process for each port, found by the port, as the page asks
 pid(){ lsof -nP -t -iTCP:"$1" -sTCP:LISTEN | head -1; }
 up(){ for _ in $(seq 120); do [ -n "$(pid "$1")" ] && return 0; sleep 1; done; say "WRONG port $1 never opened"; FAILS=$((FAILS+1)); return 1; }

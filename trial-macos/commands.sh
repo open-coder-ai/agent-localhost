@@ -18,5 +18,5 @@ check "proxy address hidden" "$(grep -rc '10.1.2.3' "$L" | awk -F: '{s+=$NF} END
 check "one-line file stays" "$(cat "$L/sub folder/one line.json")" '{"env":{"https_proxy":"***","orderId":"QA-O-1"},"path":"/Users/***/x"}'
 check "lines kept" "$(wc -l < "$L/app.txt" | tr -d ' ')" 5
 mkdir -p "$P/.agents/localhost/runs"; cp -R "$L" "$P/.agents/localhost/runs/2027-01-01-120000"
-check "copy has as many files of the same size" "$([ "$(sizes "$P/.agents/localhost/runs/2027-01-01-120000")" = "$(sizes "$L")" ] && echo yes)" yes
+check "copy has as many files of the same size" "$([ -n "$(sizes "$L")" ] && [ "$(sizes "$P/.agents/localhost/runs/2027-01-01-120000")" = "$(sizes "$L")" ] && echo yes)" yes
 finish "Commands of the page on $(uname -s)"

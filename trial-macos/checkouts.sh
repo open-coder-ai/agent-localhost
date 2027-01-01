@@ -15,6 +15,7 @@ t1(){ for o in "$1"-1 "$1"-2 "$1"-3; do stub $C "{\"request\":{\"method\":\"POST
   stub $C "{\"request\":{\"method\":\"POST\",\"urlPathPattern\":\"/payments/PAY-.*/refund\"},\"response\":{\"status\":200,\"headers\":{\"Content-Type\":\"application/json\"},\"jsonBody\":{\"status\":\"REFUNDED\"}}}"
   a=""; for o in "$1"-1 "$1"-2 "$1"-3; do a="$a$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d "{\"orderId\":\"$o\",\"item\":\"cup\",\"cents\":890,\"address\":\"Harbour Street 1\"}" http://127.0.0.1:18080/orders) "; done
   check "T1, $2 app: answers" "$a" "201 503 201 "
-  check "T1, $2 app: refunded payment" "$(curl -s -X POST $C/__admin/requests/find -d "{\"method\":\"POST\",\"urlPathPattern\":\"/payments/PAY-$1-.*/refund\"}" | python3 -c 'import json,sys; print(" ".join(r["url"] for r in json.load(sys.stdin)["requests"]))')" "/payments/PAY-$1-$3/refund"; }
+  q="{\"method\":\"POST\",\"urlPathPattern\":\"/payments/PAY-$1-.*/refund\"}"; curl -s -X POST $C/__admin/requests/find -d "$q" > "$W/refunds.json"
+  check "T1, $2 app: refunded payment" "$(python3 -c 'import json,sys; print(" ".join(r["url"] for r in json.load(open(sys.argv[1]))["requests"]))' "$W/refunds.json")" "/payments/PAY-$1-$3/refund"; }
 t1 R right 2; stop 18080; app "$W/faulty.jar" faulty; t1 F faulty 1
 stop 18080 18081 18082; say "ok    all three programs stopped by process number"; finish "Web services on $(uname -s)"
