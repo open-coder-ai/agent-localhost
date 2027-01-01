@@ -1,6 +1,6 @@
 {
   "name": "agent-localhost",
-  "description": "Instructions that let any coding agent run a project's functional or BDD tests against simulated systems on the developer's own computer, instead of a real QA system. No containers, no program of its own: one page of text and two data files in the project.",
+  "description": "Instructions that let any coding agent run a project's functional or BDD tests, and resilience tests (chaos testing), against simulated systems on the developer's own computer, instead of a real QA system. No containers, no program of its own: one page of text and a few data files in the project.",
   "owner": {
     "name": "open-coder-ai"
   },
@@ -8,7 +8,7 @@
     {
       "name": "agent-localhost",
       "source": "./plugins/agent-localhost",
-      "description": "Instructions that let any coding agent run a project's functional or BDD tests against simulated systems on the developer's own computer, instead of a real QA system. No containers, no program of its own: one page of text and two data files in the project.",
+      "description": "Instructions that let any coding agent run a project's functional or BDD tests, and resilience tests (chaos testing), against simulated systems on the developer's own computer, instead of a real QA system. No containers, no program of its own: one page of text and a few data files in the project.",
       "keywords": [
         "testing",
         "functional-testing",
