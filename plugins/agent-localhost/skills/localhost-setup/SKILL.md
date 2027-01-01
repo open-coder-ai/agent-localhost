@@ -30,15 +30,17 @@ All of it stands in `.agents/localhost/`. Name it in the question. After step 1,
    # Linux, macOS, Git Bash
    s="<here>/project-skill"; t=.agents/skills/localhost-tests; p=$t/references/procedure.md; mkdir -p $t/references; cp "$s/main.md" $t/SKILL.md
    for k in functional resilience; do mkdir -p $t/references/$k; rm -f $t/references/$k/*.md; cp "$s"/references/$k/*.md $t/references/$k/; done
-   touch $p; { sed '/^<!-- From here on the same/,$d' $p; cat "$s/procedure.md"; } > $p.new; mv $p.new $p
+   if [ -s $p ] && ! grep -q '^<!-- From here on the same' $p; then echo "STOP: $p has lost its line"; else touch $p; { sed '/^<!-- From here on the same/,$d' $p; cat "$s/procedure.md"; } > $p.new; mv $p.new $p; fi
    ```
    ```powershell
    # Windows (PowerShell)
    $s = "<here>\project-skill"; $t = ".agents\skills\localhost-tests"; $p = "$t\references\procedure.md"; New-Item -ItemType Directory -Force "$t\references" | Out-Null; Copy-Item "$s\main.md" "$t\SKILL.md" -Force
    foreach ($k in "functional", "resilience") { New-Item -ItemType Directory -Force "$t\references\$k" | Out-Null; Remove-Item "$t\references\$k\*.md"; Copy-Item "$s\references\$k\*.md" "$t\references\$k" }
-   $own = @(); if (Test-Path $p) { foreach ($l in [IO.File]::ReadAllLines((Resolve-Path $p))) { if ($l.StartsWith("<!-- From here on the same")) { break }; $own += $l } }
-   [IO.File]::WriteAllLines("$((Resolve-Path "$t\references").Path)\procedure.md", [string[]]($own + [IO.File]::ReadAllLines("$s\procedure.md")))
+   $own = @(); $line = $true; if (Test-Path $p) { $line = $false; foreach ($l in [IO.File]::ReadAllLines((Resolve-Path $p))) { if ($l.StartsWith("<!-- From here on the same")) { $line = $true; break }; $own += $l } }
+   if ($line) { [IO.File]::WriteAllLines("$((Resolve-Path "$t\references").Path)\procedure.md", [string[]]($own + [IO.File]::ReadAllLines("$s\procedure.md"))) } else { "STOP: $p has lost its line" }
    ```
+   `STOP`? Somebody has removed the line that parts `procedure.md`: show the developer the file, ask which part is theirs, and put the line back before you go on.
+
    Then delete in `references/resilience` those of `web-services.md`, `database.md` and `kafka.md` that fit no system of this app.
 2. Add this line (without the `>`) to every start file in the project, near the top, after the first heading:
 

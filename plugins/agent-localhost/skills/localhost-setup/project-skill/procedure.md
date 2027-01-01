@@ -1,6 +1,8 @@
-<!-- From here on the same in every project: the setup replaces it. Above it is yours. -->
+<!-- From here on the same in every project: the setup replaces it. Above it is yours; only the notes on tools are copied anew. -->
 
 ## Start the simulations and the app
+
+**Only when the `run.md` of the kind of test sends you here:** it says what must be decided first.
 
 **No simulation is running yet: that is normal. Asking for the tests means asking you to build and start all of this now, however much work it is. Keep this order; the rules below say how:**
 

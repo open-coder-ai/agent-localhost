@@ -61,7 +61,7 @@ Only the person who sets it up needs the plugin. After that, everybody's agent r
 
 - **Your app gets a new system?** Ask again: *"Set up agent-localhost in this project."* Until then, the agent starts nothing and says what is missing.
 - **You don't want one kind of test?** Delete its folder in `references` and its line in `SKILL.md`.
-- The `.yaml` files and the first part of `procedure.md` are yours. An update replaces the rest.
+- The `.yaml` files and the first part of `procedure.md` are yours. An update replaces the rest, and the notes on tools.
 
 ## Use it
 

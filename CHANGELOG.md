@@ -2,7 +2,7 @@
 
 ## 0.8.0
 **One folder for everything: a skill written for your app**
-- Your project gets a skill of its own, `.agents/skills/localhost-tests`. It replaces the page `instructions.md` and the folder `.agents/localhost`. It holds only what your app needs, so there is about a third less to read for an agent, and a developer finds their way in it.
+- Your project gets a skill of its own, `.agents/skills/localhost-tests`. It replaces the page `instructions.md` and the folder `.agents/localhost`. It holds only what your app needs, so an agent reads about a fifth less for a small Java app, and a developer finds their way in it.
 - Nobody but the person who sets it up needs the plugin any more, also for resilience tests.
 - Each kind of test has a folder with everything for it, its data too: `references/functional` and `references/resilience`. To remove a kind, delete its folder and its line in `SKILL.md`.
 - Your app gets a new system? The agent starts nothing and asks you to run the setup again.
