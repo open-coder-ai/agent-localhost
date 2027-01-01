@@ -5,7 +5,7 @@
 - **App only on this computer, Spring Boot:** `SERVER_ADDRESS=127.0.0.1`.
 - **Cucumber's HTML report:** add `"-Dcucumber.plugin=html:<full path of a file in the run's folder>,<the project's own plugins>"`, with the quotes, to `JAVA_TOOL_OPTIONS`; keep what stands there.
 - **gRPC client, Spring Boot:** `spring.grpc.client.channel.<name>.target=127.0.0.1:<port>` and `spring.grpc.client.channel.<name>.ssl.enabled=false`; a wrong channel name is ignored silently, and the call goes to the real address.
-- **Gradle:** run it with `--no-daemon`, and never `gradlew --stop`: it stops other people's builds too.
+- **Gradle:** run it with `--no-daemon`, and never `gradlew --stop`: it stops other people's builds too. A tools folder of your own needs a `settings.gradle`, even an empty one.
 
 | For: tool (licence) | Note |
 |-|-|

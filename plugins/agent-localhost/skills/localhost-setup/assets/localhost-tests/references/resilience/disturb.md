@@ -17,7 +17,7 @@
 4. Run the case with new ids. **Check that the disturbance hit:** a log or the topic shows the call or message refused, delayed, cut or repeated. Otherwise the result is `not tested`.
 5. Undo the disturbance. Then wait longer than the app's longest pause between two attempts (an open circuit breaker is one too), but no more than two minutes; ten seconds if it never tries again.
 6. Count again. **For each request or message of this situation, copy from the logs of the simulations and the app the number of everything it did or undid (payment, booking, refund, cancellation, row, message), and write them side by side,** such as `QA-O-12: charged PAY-7, refunded PAY-6`. Never write one from memory. This example is a no: the refund undid another order's payment, and PAY-7 stays charged. Then answer the questions below. Check each error answer for internals: an address, SQL, a login, lines of the program. Note how often the app tried and how long it waited in between: only a remark, unless a question below asks about it.
-7. Run the case once more with new ids, undisturbed and without restarting the app.
+7. **Recovery, not a repeat:** run the case once more with new ids, undisturbed and without restarting the app.
 8. Save the logs of this situation and what you counted to a folder of its own in the run's folder, a repeat to another one.
 
 If your own slip spoils a step (a malformed request, for example), do it again with new ids. If it stays undone, the result is `can't tell`, unless you can show a no. Send request bodies from a file: shells can change quotes.
@@ -50,11 +50,13 @@ Answer from what happened, not from what `expected` says; that comes last.
 
 Write down the answer to every question for every situation, with the count or log line that shows it. Then decide in this order:
 
-1. A no that you can show: `not survived`. Repeat only such a situation, alone, with steps 1 to 8; if it doesn't happen again, write `can't tell`, with both counts.
+1. A no that you can show: `not survived`. Repeat only such a situation, alone: **steps 1 to 8 again, from the restart to a second disturbance.** If it doesn't happen again, write `can't tell`, with both counts.
 2. All yes, but not what `expected` says: `survived, but not as expected`, and what it did.
 3. All yes and as expected: `survived`.
 
 ## Last situation done?
+
+Is every `not survived` repeated, with a second disturbance? If not, do it now. Then:
 
 1. **Write the test data down:** add to the `data` of each situation that ran, in `resilience.yaml`, each value that you sent, and that the simulated web services answered undisturbed, if it is missing there. The next run uses it; `ids` and `functional.yaml` don't replace it. Only these three lines, without notes, ids, logins or tokens; never the app's own answers (only Kafka or a database: `simulations answer: none`):
    ```yaml

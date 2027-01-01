@@ -11,12 +11,12 @@
 **Resilience tests**
 - Each test keeps its test data in `resilience.yaml`, under `data`, and every later run uses the same values. In our trials, nine runs of the same test without it had sent four different sets of made-up values; five new sessions with it sent exactly the stored ones. In an older file, the agent chooses the values at the next run and names them in the report: check and commit them. If a value no longer fits your app, that test waits until you have decided.
 - The report shows, for each disturbed request, the numbers from the logs side by side: what was charged, booked, refunded or cancelled. Copilot had called an app "survived" that gave back another customer's payment, although the log showed it.
-- A failed test is repeated with the undisturbed case first. Without it, the same fault wasn't seen again, and the result was "can't tell" instead of "not survived".
+- A failed test is repeated from a fresh start, with the undisturbed case first. Without that case, the same fault wasn't seen again, and the result was "can't tell" instead of "not survived".
 - The agent no longer asks about a time limit that is fixed in your app.
 
 **Every run**
 - The agent learns: if a run shows how your app uses a system, in a way that the next run should know, the agent adds it to `traps` in `environment.yaml` and names it in the report. Check it and commit it. It never changes or deletes a trap, because it sees only its own simulations, never the real system.
-- The logs are cleaned with a fixed command that hides the name of the computer's user and proxy addresses, also in files that Windows PowerShell wrote. The command prints what it did, and the report repeats it: Copilot had once left the cleaning out. The agent still has to search for real logins itself and can miss something: look at a run before you share it.
+- The logs are cleaned with a fixed command that hides the user's name, the computer's name in test reports, and proxy addresses, also in files that Windows PowerShell wrote. The command prints what it did, and the report repeats it: Copilot had once left the cleaning out. The agent still has to search for real logins itself and can miss something: look at a run before you share it.
 - The runs are a history, no audit trail: an agent ran and judged the tests, against simulations. Every report now says that it is no proof of compliance.
 
 **To update,** update the plugin, start a new session, and ask: "Set up agent-localhost in this project." It moves your data into the new folder, `test-data.yaml` as `functional.yaml`; your values and decisions stay. Everybody in the team who has the plugin should update it: an older one doesn't know the new folder and would write the old files anew.

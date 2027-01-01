@@ -43,32 +43,33 @@ Before you stop anything, copy into the run's folder, with commands: the reports
 
 **Then stop everything that you started** (the last points under Start), and check that its ports are closed: Windows can't change a file that a program still writes.
 
-**Then clean every file in the run's folder.** Once the last log is copied, run this command in the project's folder, with the run's folder, such as `functional/2027-01-31-140509`, for `<run>`. The last line that it prints belongs in the report; `cleaned: 0 files` means the wrong folder. It hides the user's name and proxy addresses; on Windows it also rewrites UTF-16 as UTF-8, or no search finds anything in it. If it fails, clean by hand, as below:
+**Then clean every file in the run's folder.** Once the last log is copied, run this command in the project's folder, with the run's folder, such as `functional/2027-01-31-140509`, for `<run>`. The last line that it prints belongs in the report; `cleaned: 0 files` means the wrong folder. It hides the user's name, the computer's name in test reports, and proxy addresses; on Windows it also rewrites UTF-16 as UTF-8, or no search finds anything in it. If it fails, clean by hand, as below:
 
 ```powershell
 # Windows: always PowerShell
 $n = (@($env:USERNAME, (Split-Path $HOME -Leaf)) | Where-Object { $_ } | ForEach-Object { [regex]::Escape($_) }) -join '|'
 $a = @(Get-ChildItem '.agents/skills/localhost-tests/runs/<run>' -Recurse -File -Include *.txt,*.log,*.out,*.json,*.xml,*.html,*.yaml)
-$a | ForEach-Object { $f = $_.FullName; try { [IO.File]::WriteAllLines($f, [string[]](@([IO.File]::ReadAllLines($f)) -replace "([\\/]Users[\\/]+|/home/)($n)(?![\w-])", '$1***' -replace "started by ($n) in ", 'started by *** in ' -replace '((proxyHosts?|proxyPort|https?_proxy)["'']?\s*[=:]\s*["'']?)[^\s"'',;}<]+', '$1***')) } catch { "NOT CLEANED: $f" } }
-"cleaned: $($a.Count) files, paths with the name: $(@($a | Select-String "[\\/]Users[\\/]+($n)(?![\w-])|started by ($n) in ").Count)"
+$a | ForEach-Object { $f = $_.FullName; try { [IO.File]::WriteAllLines($f, [string[]](@([IO.File]::ReadAllLines($f)) -replace "([\\/]Users[\\/]+|/home/)($n)(?![\w-])", '$1***' -replace "started by ($n) in ", 'started by *** in ' -replace '(<testsuite [^>]*hostname="|name="user\.name" value=")[^"]*"', '$1***"' -replace '((proxyHosts?|proxyPort|https?_proxy)["'']?\s*[=:]\s*["'']?)[^\s"'',;}<]+', '$1***')) } catch { "NOT CLEANED: $f" } }
+$m = "[\\/]Users[\\/]+($n)(?![\w-])|started by ($n) in " + '|(<testsuite [^>]*hostname="|name="user\.name" value=")[^*"]'
+"cleaned: $($a.Count) files, known places with the name left: $(@($a | Select-String $m).Count)"
 ```
 ```bash
 # Linux, macOS
 export N="$(whoami)|$(basename "$HOME")"; f() { find '.agents/skills/localhost-tests/runs/<run>' -type f \( -name '*.txt' -o -name '*.log' -o -name '*.out' -o -name '*.json' -o -name '*.xml' -o -name '*.html' -o -name '*.yaml' \) "$@"; }
-f -exec perl -i -pe 's#([\\/]Users[\\/]+|/home/)($ENV{N})(?![\w-])#$1***#gi; s#started by ($ENV{N}) in #started by *** in #g; s#((proxyHosts?|proxyPort|https?_proxy)["\x27]?\s*[=:]\s*["\x27]?)[^\s"\x27,;}<]+#$1***#gi' {} +
-echo "cleaned: $(f | wc -l) files, paths with the name: $(f -exec grep -hiE "(/home/|[\\/]Users[\\/]+)($N)([^[:alnum:]_-]|$)|started by ($N) in " {} + | wc -l)"
+f -exec perl -i -pe 's#([\\/]Users[\\/]+|/home/)($ENV{N})(?![\w-])#$1***#gi; s#started by ($ENV{N}) in #started by *** in #gi; s#(<testsuite [^>]*hostname="|name="user\.name" value=")[^"]*"#$1***"#gi; s#((proxyHosts?|proxyPort|https?_proxy)["\x27]?\s*[=:]\s*["\x27]?)[^\s"\x27,;}<]+#$1***#gi' {} +
+echo "cleaned: $(f | wc -l) files, known places with the name left: $(f -exec grep -hiE "(/home/|[\\/]Users[\\/]+)($N)([^[:alnum:]_-]|$)|started by ($N) in |(<testsuite [^>]*hostname=\"|name=\"user\.name\" value=\")[^*\"]" {} + | wc -l)"
 ```
 
 Then search all files, ignoring case, for `proxy`, `password`, `secret`, `token`, `key`, the addresses of package repositories, and the user's name (`whoami`, the part after `\`):
 
 - Delete every line with the address of a package repository, or a real password, access token or secret key.
-- Put `***` for the user's name where it names the account (`started by …`) or the folder, not in other words.
+- Put `***` for the user's name where it names the account (`started by …`), the folder or the computer, not in other words.
 - Leave made-up logins and tokens, and every `Idempotency-Key`.
 - If a file can't be cleaned that way, leave it out and say so.
 
 Then write `report.html` there, without scripts, for a developer who wants to understand how this was tested and what is left to test in the real environment. **`report.md` in the folder of this kind of test says what it tells for this kind of test and how it is laid out: read it now.** Every report tells also:
 
-- what `run.txt` holds, the line that the cleaning command printed (`cleaned: N files, paths with the name: N`), and this sentence: "An agent ran and judged this on one computer, against simulations; it is no proof of compliance."
+- what `run.txt` holds, the line that the cleaning command printed (`cleaned: N files, known places with the name left: N`), and this sentence: "An agent ran and judged this on one computer, against simulations; it is no proof of compliance."
 - which tool stood in for which system, what it did, and what was therefore not tested; which libraries or drivers of the app you swapped; that real addresses, logins, certificates, network and load were never tested
 - how you checked that every request stayed on this computer, whether other computers could reach the app, and whatever else this skill tells you to say
 - links to the test tool's report and to every log; never retype them. Quote one decisive line per stand-in as escaped text, also when every test is green. No `<iframe>`, `<object>` or `<embed>`: an antivirus program may remove the page. If `report.html` is gone at the end, say so
