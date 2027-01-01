@@ -1,8 +1,8 @@
 # Changes
 
 ## 0.10.0
-- The agent learns from its runs: what it finds out about a system or your app that lasts, and that your code and tests don't show, goes into `traps` in `environment.yaml`, for every kind of test. It corrects or deletes what proved wrong, and names each change in the report: check and commit it.
-- One more hint for WireMock: a JSON answer needs its `Content-Type`. In one of our runs, three of five tests failed first because of this.
+- The agent learns from its runs: if a run shows how your app uses a system, in a way that the next run should know, the agent adds it to `traps` in `environment.yaml` and names it in the report. Check it and commit it. It never changes or deletes a trap, because it sees only its own simulations, never the real system.
+- WireMock: a JSON answer needs its `Content-Type`.
 - To update, update the plugin, start a new session, and ask: "Set up agent-localhost in this project." Your decisions stay.
 
 ## 0.9.0

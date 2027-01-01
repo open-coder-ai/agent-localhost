@@ -63,5 +63,5 @@ Write down the answer to every question for every situation, with the count or l
      before: the parcel is registered
      simulations answer: "customs: CLEARED"
    ```
-2. **Copy the logs, stop everything that you started, and clean the logs,** as part 4 of `instructions.md` says.
+2. **Carry out part 4 of `instructions.md`:** add traps, copy the logs, stop everything that you started, clean the logs.
 3. Read `report.md` and write the report.
