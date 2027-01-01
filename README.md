@@ -12,12 +12,12 @@ An app that depends on other systems, such as web services, a login server, a da
 - **You decide the test data.** Before anything runs, the agent is told to list the values and tools it needs, to stop until you have answered, and only then to download the tools from your package repository.
 - **No containers.** The simulations are ordinary programs, such as WireMock or a real Kafka broker.
 - **No file of your app or your tests changes.** They get other addresses and made-up logins through settings. A library that a stand-in needs, such as H2's driver, is added at start.
-- **Your tools come first.** The page names a free tool for most kinds of systems. You can replace every one.
-- **No program of ours in your project.** The plugin is text. What the agent finds out, and what you decide, is kept in a few data files in your project.
+- **Your tools come first.** The plugin names a free tool for most kinds of systems. You can replace every one.
+- **No program of ours in your project.** The plugin is text. What the agent finds out, and what you decide, is kept in one folder in your project.
 
 ## How it works
 
-<p><picture><source media="(max-width: 600px)" srcset="docs/assets/flow-narrow.svg"><img src="docs/assets/flow.svg" width="100%" alt="Flow chart. Set up, once: 1 the agent looks which systems your app and tests use and which values they need; 2 you decide: it is told to ask about each open value and tool, and to run nothing before you answer; 3 instructions.md, environment.yaml and functional.yaml are saved in your project. Run, each time: 4 it starts one simulation for each system, with made-up logins, open only to this computer; 5 it runs your tests: functional tests, or resilience tests, which disturb one simulation at a time; 6 you get report.html with results, test data and logs, and it stops what it started. The agent is asked to work like this; it is not a lock."></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="docs/assets/flow-narrow.svg"><img src="docs/assets/flow.svg" width="100%" alt="Flow chart. Set up, once: 1 the agent looks which systems your app and tests use and which values they need; 2 you decide: it is told to ask about each open value and tool, and to run nothing before you answer; 3 a skill written for your app, with its data, is saved in your project. Run, each time: 4 it starts one simulation for each system, with made-up logins, open only to this computer; 5 it runs your tests: functional tests, or resilience tests, which disturb one simulation at a time; 6 you get report.html with results, test data and logs, and it stops what it started. The agent is asked to work like this; it is not a lock."></picture></p>
 
 ## Set it up
 
@@ -30,7 +30,7 @@ An app that depends on other systems, such as web services, a login server, a da
    | Codex | `codex plugin marketplace add open-coder-ai/agent-localhost`<br>`codex plugin add agent-localhost@agent-localhost` |
    | Factory Droid | `droid plugin marketplace add open-coder-ai/agent-localhost`<br>`droid plugin install agent-localhost@agent-localhost` |
    | Grok | `grok plugin install open-coder-ai/agent-localhost#plugins/agent-localhost`<br>`grok plugin enable agent-localhost` |
-   | Gemini CLI | `gemini skills install https://github.com/open-coder-ai/agent-localhost.git --path plugins/agent-localhost/skills/localhost-setup`<br>for resilience tests, the same with `…/skills/resilience-tests` |
+   | Gemini CLI | `gemini skills install https://github.com/open-coder-ai/agent-localhost.git --path plugins/agent-localhost/skills/localhost-setup` |
    | Devin CLI * | `devin plugins install open-coder-ai/agent-localhost#plugins/agent-localhost` |
    | Kimi Code * | `/plugins install https://github.com/open-coder-ai/agent-localhost/tree/main/plugins/agent-localhost` |
    | VS Code with Copilot * | Agent Customizations → Plugins → Browse → Configure Marketplaces → Add Marketplace: `open-coder-ai/agent-localhost`. Then install it under Browse |
@@ -39,23 +39,29 @@ An app that depends on other systems, such as web services, a login server, a da
 
    Commands that start with `/` go into the agent's chat, the others into a terminal. Then start a new session. Use only one way: with a plugin and a copied folder, the agent has the skill twice.
 
-   \* From the maker's documentation; we haven't tried it. For the others, we tried the installation on Linux: the agent lists the skill. The second skill, `resilience-tests`, we have seen only in Claude Code, Codex and Copilot CLI. In the last row, we tried only OpenCode. That says nothing about the setup or the tests; Droid, Grok, Gemini CLI and OpenCode have run neither yet.
+   \* From the maker's documentation; we haven't tried it. For the others, we tried the installation on Linux: the agent lists the skill. In the last row, we tried only OpenCode. That says nothing about the setup or the tests; Droid, Grok, Gemini CLI and OpenCode have run neither yet.
 2. Ask in your project: *"Set up agent-localhost in this project."*
 3. Look at the changes it shows you and say yes.
-4. It writes the two data files and asks you about every value and tool in them. Answer, and commit everything.
+4. It writes a skill for your app and its data, and asks you about every value and tool. Answer, and commit everything.
 
-This is what your project gets:
+This is what your project gets, in the one folder `.agents/skills/localhost-tests`:
 
 | File | What it is |
 |---|---|
-| `.agents/localhost/instructions.md` | the page of instructions: a common part, and a part for each language of your project |
-| `.agents/localhost/environment.yaml` | which systems the tests need, which tools stand in for them, and what the agent learned about them in its runs |
-| `.agents/localhost/functional.yaml` | for the functional tests: every value that the simulations hold or answer |
-| `.agents/localhost/resilience.yaml` | only once you ask for resilience tests: what gets disturbed, what your app should do then, and the time limits |
-| `.agents/localhost/runs/` | the report and the logs of every run, in a folder of its own: `functional/` or `resilience/`, then date and time; git ignores them |
-| one line in `AGENTS.md`, `CLAUDE.md` or your agent's own start file | tells the agent to read the page before it runs such tests. If there is no start file, `AGENTS.md` is created |
+| `SKILL.md` | the rules: safety, how to ask, what to read when |
+| `environment.md` | written for your app only: which systems it needs, and notes on exactly these |
+| `environment.yaml` | the data for every kind of test: systems, tools, how to start, and what the agent learned in its runs |
+| `references/functional/` | everything for the functional tests, with their data, `functional.yaml`: every value that the simulations hold or answer |
+| `references/resilience/` | everything for the resilience tests; once you ask for them, with their data, `resilience.yaml`: what gets disturbed, what your app should do then, and the time limits |
+| `runs/` | the report and the logs of every run, in a folder of its own: `functional/` or `resilience/`, then date and time; git ignores them |
 
-Only the person who sets it up needs the plugin. After that, everybody's agent reads the files in the project and builds the simulations at each run, which takes time and tokens. Only [resilience tests](#run-the-resilience-tests) need the plugin for everybody who runs them.
+Outside this folder, it adds one line to `AGENTS.md`, `CLAUDE.md` or your agent's own start file: read the skill before you run such tests. If there is no start file, it creates `AGENTS.md`.
+
+Only the person who sets it up needs the plugin. After that, everybody's agent reads the skill in the project and builds the simulations at each run, which takes time and tokens.
+
+- **Your app gets a new system?** Ask again: *"Set up agent-localhost in this project."* Until then, the agent starts nothing and says what is missing.
+- **You don't want one kind of test?** Delete its folder in `references` and its line in `SKILL.md`.
+- `environment.md` and the `.yaml` files are yours. An update replaces the rest.
 
 ## Use it
 
@@ -67,7 +73,7 @@ This is how you answer the agent's questions, during the setup and later:
 | "take your proposal for the rest" | accepted: used, but named in every report, because nobody has confirmed it |
 | "skip it" | the tests that need this value don't run |
 
-Then ask: *"Run the functional tests."* From then on, the agent only asks about what is new. After a run, read its `report.html`: the newest folder in `.agents/localhost/runs/functional/`.
+Then ask: *"Run the functional tests."* From then on, the agent only asks about what is new. After a run, read its `report.html`: the newest folder in `runs/functional/`.
 
 No run replaces another one. Delete those that you no longer need. The runs stay on your computer only: git ignores them, and `git clean -x` deletes them. The agent cleans the logs and can miss something, so look at a run before you share it. It is a history of your tests, no proof of compliance: an agent ran and judged them, against simulations.
 
@@ -79,9 +85,9 @@ Did you try it in a project of your own? [Tell us how it went](https://github.co
 
 ## Run the resilience tests
 
-Functional tests show that your app works when everything around it works. Resilience tests show what it does when something doesn't. They are a skill of their own in the plugin. The two stand alone: ask *"Run the functional tests."*, *"Run the resilience tests."* or *"Run both."* Your project needs no functional tests for the resilience tests.
+Functional tests show that your app works when everything around it works. Resilience tests show what it does when something doesn't. The two stand alone: ask *"Run the functional tests."*, *"Run the resilience tests."* or *"Run both."* Your project needs no functional tests for the resilience tests.
 
-1. The agent reads your code and proposes the three situations that would do the most harm to your app, and what the app should do then. It also lists everything else that can go wrong for what your app does, and says what we have never tried. **You choose by number; before that, it is told to disturb nothing.** Your answers are kept in `.agents/localhost/resilience.yaml`, and every later run uses them again.
+1. The agent reads your code and proposes the three situations that would do the most harm to your app, and what the app should do then. It also lists everything else that can go wrong for what your app does, and says what we have never tried. **You choose by number; before that, it is told to disturb nothing.** Your answers are kept in `resilience.yaml`, and every later run uses them again.
 
    The time limits are in there too: how long your app waits for each system, and how long its caller waits. The agent takes what is fixed in your app. For a value that is set only when the app is deployed, it proposes one (30 seconds if it finds nothing) and asks you. Then it starts the app with your value for these tests. To try a stricter one, change the number:
 
@@ -203,7 +209,7 @@ The web app was tested with Playwright in Chromium, the server with Vitest. The 
 
 ### Anything else
 
-The agent looks for a tool, proposes it, and asks you before it downloads anything. IBM MQ without the Spring starter, and Oracle in apps that aren't written in Java, have no stand-in in the page yet. A login with SAML and RabbitMQ aren't in it either.
+The agent looks for a tool, proposes it, and asks you before it downloads anything. IBM MQ without the Spring starter, and Oracle in apps that aren't written in Java, have no stand-in here yet. A login with SAML and RabbitMQ aren't there either.
 
 ## Good to know
 
@@ -214,7 +220,7 @@ The agent looks for a tool, proposes it, and asks you before it downloads anythi
   - **Network rules of the company** that don't let this computer through.
 - **Take a strong model for the first run.** In our trials, small models overlooked values that they should have asked about, and with an earlier version of the page, one marked its own guesses as confirmed.
 - **Look for missing questions, too.** If you know a value that the agent didn't ask about, tell it.
-- **Some agents ask before they edit `.agents/localhost`.** Allow it. If your agent answers its own questions (such as Copilot's Autopilot), switch that off for the first run.
+- **Some agents ask before they write into `.agents`,** and Codex protects this folder. Allow it. If your agent answers its own questions (such as Copilot's Autopilot), switch that off for the first run.
 - **A simulation is not the real system.** H2 is not Oracle, and ActiveMQ Artemis is not IBM MQ.
 
 ## Related tools

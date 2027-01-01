@@ -1,9 +1,12 @@
 # Changes
 
 ## 0.8.0
-**Where things are**
-- Every run gets a new folder, named by date and time: `.agents/localhost/runs/functional/2027-01-31-140509/`, or `runs/resilience/…`. No run replaces another one; until now, each run emptied `last-run/`. Ask for both kinds of tests, and each gets its own report. Git ignores the runs; they stay on your computer, and you decide what to delete. `git clean -x` deletes them all.
-- Each kind of test has a file of its own, and no run writes into the file of another kind: `functional.yaml` (until now `test-data.yaml`) and `resilience.yaml`. `environment.yaml` is for all of them. Resilience tests no longer need the file of the functional tests. New setups put an app setting that only one kind of test needs, such as a made-up time limit, into its file.
+**One folder for everything: a skill written for your app**
+- Your project gets a skill of its own, `.agents/skills/localhost-tests`. It replaces the page `instructions.md` and the folder `.agents/localhost`. It holds only what your app needs, so there is about a third less to read for an agent, and a developer finds their way in it.
+- Nobody but the person who sets it up needs the plugin any more, also for resilience tests.
+- Each kind of test has a folder with everything for it, its data too: `references/functional` and `references/resilience`. To remove a kind, delete its folder and its line in `SKILL.md`.
+- Your app gets a new system? The agent starts nothing and asks you to run the setup again.
+- Every run gets a new folder, named by date and time, such as `runs/functional/2027-01-31-140509/`. No run replaces another one; until now, each run emptied `last-run/`. Ask for both kinds of tests, and each gets its own report. Git ignores the runs; they stay on your computer, and you decide what to delete.
 
 **Resilience tests**
 - Each test keeps its test data in `resilience.yaml`, under `data`, and every later run uses the same values. In our trials, nine runs of the same test without it had sent four different sets of made-up values; five new sessions with it sent exactly the stored ones. In an older file, the agent chooses the values at the next run and names them in the report: check and commit them. If a value no longer fits your app, that test waits until you have decided.
@@ -16,7 +19,7 @@
 - The logs are cleaned with a fixed command that hides the name of the computer's user and proxy addresses, also in files that Windows PowerShell wrote. The command prints what it did, and the report repeats it: Copilot had once left the cleaning out. The agent still has to search for real logins itself and can miss something: look at a run before you share it.
 - The runs are a history, no audit trail: an agent ran and judged the tests, against simulations. Every report now says that it is no proof of compliance.
 
-**To update,** update the plugin, start a new session, and ask: "Set up agent-localhost in this project." It renames `test-data.yaml`; your values and decisions stay. Nothing uses an old `last-run/` any more; you can delete it. Everybody in the team who has the plugin should update it: an older one looks for `test-data.yaml` and writes it anew.
+**To update,** update the plugin, start a new session, and ask: "Set up agent-localhost in this project." It moves your data into the new folder, `test-data.yaml` as `functional.yaml`; your values and decisions stay. Everybody in the team who has the plugin should update it: an older one doesn't know the new folder and would write the old files anew.
 
 ## 0.7.1
 - In the resilience tests, a simulation gives each new request a payment, shipment or other number of its own. In one run with Copilot on Windows, several orders got the same payment number; an app that gives back the wrong payment would have passed. In our trials with Claude Code and a small model, such an app was found with and without this change.

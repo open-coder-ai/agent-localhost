@@ -4,7 +4,9 @@ Thanks for helping. Did you try it? [Tell us how it went](https://github.com/ope
 
 ## Where things are
 
-In `plugins/agent-localhost/skills/localhost-setup`, `SKILL.md` sets a project up. The folder `references` holds the page that ends up in the project: `instructions.md` for every project, and one file per language. The setup joins them. `plugins/agent-localhost/skills/resilience-tests` is a skill of its own, so that a normal test run doesn't have to read it. Its `SKILL.md` is slim: the hard rules, when to ask, when to run, and which file of `references` to read when. The folder stays flat; what is true for one language only goes into its file. The other files only tell each coding agent where to find the skill.
+In `plugins/agent-localhost/skills/localhost-setup`, `SKILL.md` sets a project up. The folder `references` is for the setup only: what to prepare, the tools, and one file per language. The folder `project-skill` is what every project gets, word for word: `main.md` becomes its `SKILL.md`, and `references` has a folder for each kind of test with everything for it. `every-kind` holds the two files that each kind needs; the setup copies them into each folder, so that there is one source here and each kind stands alone there. The setup then writes `environment.md` for the app. `plugins/agent-localhost/skills/resilience-tests` only points to the project's skill.
+
+Another kind of test needs a folder in `project-skill/references`, a line in `main.md`, and its name in the copy commands. The other files only tell each coding agent where to find the skill.
 
 ## What stays as it is
 
@@ -25,7 +27,7 @@ In `plugins/agent-localhost/skills/localhost-setup`, `SKILL.md` sets a project u
 - Try a new wording of the page in fresh agent sessions, and say in the pull request which agent, which system and how many runs. Many of the page's rules are there because an agent did it wrong without them.
 - Say only what was seen working. The README marks what comes from a maker's documentation.
 - No names of people, companies or machines from your work, and no logins.
-- Each feature has a branch of its own, such as `feature/resilience-tests`, and stays there until it is tested. `main` holds only released versions: when a feature is ready, raise the version in every manifest and in `instructions.md` (part 3, step 1), add it to `CHANGELOG.md`, bring the documents up to date, and merge. There are no tags: the version in the manifests is the only one.
+- Each feature has a branch of its own, such as `feature/resilience-tests`, and stays there until it is tested. `main` holds only released versions: when a feature is ready, raise the version in every manifest and in `project-skill/every-kind/simulations.md` (step 1), add it to `CHANGELOG.md`, bring the documents up to date, and merge. There are no tags: the version in the manifests is the only one.
 - **The documents change with the code, in the same pull request:** the README (text, tables, pictures, what was tried and what wasn't), `CHANGELOG.md`, `SECURITY.md`, this page, the issue form, and the description in every manifest. Say in the pull request which ones you checked.
 - One plugin folder serves every agent, because it is only text. `plugin.json` follows the open Agent Plugins format, for Copilot, VS Code, goose and Antigravity; keep its `$schema` at 1.0.0, which VS Code expects. The other agents have a manifest of their own. After a change there, install the plugin in each agent's program with an empty profile.
 - The pictures in the README are drawn by a script: edit `cover.json`, `map.json` or `flow.json` in `docs/assets`, then run `node docs/assets/render.mjs cover` (or `map`, `flow`). Change the description in the README too.

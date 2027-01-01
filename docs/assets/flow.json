@@ -1,5 +1,5 @@
 {
- "_": "Every word of the README flow chart (flow.svg). The steps are those of SKILL.md and of the parts of instructions.md. Drawn by render.mjs: node docs/assets/render.mjs flow",
+ "_": "Every word of the README flow chart (flow.svg). The steps are those of the setup and of the skill that each project gets. Drawn by render.mjs: node docs/assets/render.mjs flow",
  "width": 1100,
  "height": 600,
  "titles": [
@@ -52,9 +52,9 @@
    "h": 148,
    "name": "3  Saved in your project",
    "lines": [
-    "instructions.md",
-    "environment.yaml",
-    "functional.yaml"
+    "a skill for your app:",
+    "how to run the tests,",
+    "the data you decided"
    ]
   },
   {
