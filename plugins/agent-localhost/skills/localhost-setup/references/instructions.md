@@ -9,8 +9,6 @@ Tests that need other systems (databases, queues, web services, mail): run them 
 
 **Asked to run the tests? First read `environment.yaml` and `test-data.yaml` in `.agents/localhost`.** If both are there, don't prepare again: after Isolation and When in doubt, go on with part 3. If not, start with part 1.
 
-**Asked to keep the runs?** Create `.agents/localhost/runs/` with a `.gitignore` of two lines, `*` and `!.gitignore`, as UTF-8 (keep what is there). From then on, every run is kept there (part 3, step 1). Never change or delete anything in it, and don't read it for a run. Say that the runs stay on this computer only, that `git clean -x` deletes them, and that the developer should look at a run before sharing it.
-
 ## Isolation: simulations only, without exception
 
 - **Never connect to a real or shared system** (QA, test, staging, production): no test, no request, no health check, no login, no look at its data "just to see".
@@ -142,14 +140,11 @@ What hasn't changed keeps its mark; don't ask about it again.
 
 **No simulation is running yet: that is normal. Asking for the tests means asking you to build and start all of this now, however much work it is. Keep this order; the rules below say how:**
 
-1. **Make `last-run/` ready** (all in `.agents/localhost`):
-   - There is no `runs/`: empty `last-run/` (delete nothing outside it).
-   - There is a `runs/`, and `last-run/` holds more than its `.gitignore`: keep that run, in this order:
-     a. Note its name first: the start in its `run.txt`, such as `2027-01-31-140509`; if there is none, the time of its newest file, read before you change anything.
-     b. **Clean its files now, as part 4 says,** also if it was finished: an older version cleaned less. Delete a zip that a run made of it. If it has no `report.html`, add `broken off` to its `run.txt`. Change nothing else in it.
-     c. Copy the whole folder to `runs/<that name>` (taken: add `-2`) and compare: as many files, each of the same size. Only then empty `last-run/`.
-     d. **If a file is missing, has another size or can't be deleted, start nothing: show the error, ask, and end your turn.** A program may still have it open.
-   - Then make `last-run/` with a `.gitignore` that holds `*`, a copy of each `.yaml` file of `.agents/localhost`, and a `run.txt`: the start of this run in UTC; the app's commit; the files outside `.agents` that differ from it (names only, or `none`); `agent-localhost 0.8.0`; which agent and model you are, or `unknown`.
+1. **Make this run's folder,** named by its start in this computer's time: `.agents/localhost/runs/functional/2027-01-31-140509/`, for resilience tests `runs/resilience/…` (taken: add `-2`). Below, it is "the run's folder". Asked for both kinds: one folder each.
+   - First of all, if there is no `runs/.gitignore`: write it, with one line, `*`, as UTF-8.
+   - You run the tests once more in the same request: same folder, but overwrite no log of the run before.
+   - Never change or delete another run's folder, and take nothing from it.
+   - Put into the run's folder a copy of each `.yaml` file of `.agents/localhost`, and a `run.txt`: the start of this run in UTC; the app's commit; the files outside `.agents` that differ from it (names only, or `none`); `agent-localhost 0.8.0`; which agent and model you are, or `unknown`.
 
    Download the agreed tools and write your start programs, outside the project.
 2. **Before you start the first program, write in the chat, without waiting for an answer:** "If you stop me before the end, what I started keeps running, and you must stop it yourself."
@@ -175,24 +170,24 @@ What hasn't changed keeps its mark; don't ask about it again.
 - If a test fails, compare the simulation with `test-data.yaml` first, then check the app. Never change a value to pass.
 - Check that settings took effect and that all requests went to the simulations. **Look in their logs for requests that they refused or didn't know,** also if every test is green. For each one that no test expects, say in the report whether the app or the simulation is wrong, or why it is harmless (such as a health check).
 - **Before you end your turn, also after a failure or to ask something, stop everything you started, and nothing else.** Stop only by process number, never by name and never with a command that stops all of a kind (`pkill`, `taskkill /IM`). Check that its ports are closed, and name what still runs.
-- Change nothing else in the project (except ignored packages, and `last-run/` and `runs/` in `.agents/localhost`). Keep others' changes.
+- Change nothing else in the project (except ignored packages, and `runs/` in `.agents/localhost`). Keep others' changes.
 
 ## 4. Report
 
-Before you stop anything, copy into `.agents/localhost/last-run/`, with commands: the reports of the test and build tool, the app's log, the simulations' request logs, the tests' output, and each `.yaml` file of `.agents/localhost` that has changed since the start. Logs end in `.txt`. Leave out start files, lists of environment variables, and debug logs that show no requests.
+Before you stop anything, copy into the run's folder, with commands: the reports of the test and build tool, the app's log, the simulations' request logs, the tests' output, and each `.yaml` file of `.agents/localhost` that has changed since the start. Logs end in `.txt`. Leave out start files, lists of environment variables, and debug logs that show no requests.
 
 **Then stop everything that you started** (part 3, last points), and check that its ports are closed: Windows can't change a file that a program still writes.
 
-**Then clean every file in `last-run/`.** First run this command in the project's folder. It hides the user's name and proxy addresses; on Windows it also rewrites UTF-16 as UTF-8, or no search finds anything in it. If it fails, clean by hand, as below:
+**Then clean every file in the run's folder.** First run this command in the project's folder, with the run's folder, such as `functional/2027-01-31-140509`, for `<run>`. It hides the user's name and proxy addresses; on Windows it also rewrites UTF-16 as UTF-8, or no search finds anything in it. If it fails, clean by hand, as below:
 
 ```powershell
 # Windows (PowerShell)
 $n = (@($env:USERNAME, (Split-Path $HOME -Leaf)) | Where-Object { $_ } | ForEach-Object { [regex]::Escape($_) }) -join '|'
-Get-ChildItem .agents/localhost/last-run -Recurse -File -Include *.txt,*.log,*.json,*.xml,*.html | ForEach-Object { $f = $_.FullName; try { [IO.File]::WriteAllLines($f, [string[]](@([IO.File]::ReadAllLines($f)) -replace "([\\/]Users[\\/]+|/home/)($n)(?![\w-])", '$1***' -replace "started by ($n) in ", 'started by *** in ' -replace '((proxyHosts?|proxyPort|https?_proxy)["'']?\s*[=:]\s*["'']?)[^\s"'',;}<]+', '$1***')) } catch { "NOT CLEANED: $f" } }
+Get-ChildItem .agents/localhost/runs/<run> -Recurse -File -Include *.txt,*.log,*.json,*.xml,*.html | ForEach-Object { $f = $_.FullName; try { [IO.File]::WriteAllLines($f, [string[]](@([IO.File]::ReadAllLines($f)) -replace "([\\/]Users[\\/]+|/home/)($n)(?![\w-])", '$1***' -replace "started by ($n) in ", 'started by *** in ' -replace '((proxyHosts?|proxyPort|https?_proxy)["'']?\s*[=:]\s*["'']?)[^\s"'',;}<]+', '$1***')) } catch { "NOT CLEANED: $f" } }
 ```
 ```bash
 # Linux, macOS, Git Bash
-export N="$(whoami)|$(basename "$HOME")"; find .agents/localhost/last-run -type f \( -name '*.txt' -o -name '*.log' -o -name '*.json' -o -name '*.xml' -o -name '*.html' \) -exec perl -i -pe 's#([\\/]Users[\\/]+|/home/)($ENV{N})(?![\w-])#$1***#gi; s#started by ($ENV{N}) in #started by *** in #g; s#((proxyHosts?|proxyPort|https?_proxy)["\x27]?\s*[=:]\s*["\x27]?)[^\s"\x27,;}<]+#$1***#gi' {} +
+export N="$(whoami)|$(basename "$HOME")"; find .agents/localhost/runs/<run> -type f \( -name '*.txt' -o -name '*.log' -o -name '*.json' -o -name '*.xml' -o -name '*.html' \) -exec perl -i -pe 's#([\\/]Users[\\/]+|/home/)($ENV{N})(?![\w-])#$1***#gi; s#started by ($ENV{N}) in #started by *** in #g; s#((proxyHosts?|proxyPort|https?_proxy)["\x27]?\s*[=:]\s*["\x27]?)[^\s"\x27,;}<]+#$1***#gi' {} +
 ```
 
 Then search all files, ignoring case, for `proxy`, `password`, `secret`, `token`, `key`, the addresses of package repositories, and the user's name (`whoami`, the part after `\`):
@@ -214,7 +209,7 @@ Then write `report.html` there, without scripts, for a developer who wants to un
 
 Write only what you saw in the files or did yourself. Don't explain what no file shows: write `not checked`. Say what is missing, which logs hold calls of your own, and that the logs count wherever the page differs from them. In your own text, show logins and tokens as `***`. **At the very end, search `report.html` and every file again, as above.**
 
-Your answer is the short version: the result, one line per stand-in ("<tool> instead of <system>; <system> itself was not tested"), every `accepted` value by its name, failures, suspected app faults, and where `report.html` is. The original logs belong to the report: name the whole folder, not only the page. In a cloud session, also zip its contents to a file in `last-run/` and attach that to your answer to the developer, nowhere else (not to a pull request or issue). Say that it holds the made-up logins and tokens.
+Your answer is the short version: the result, one line per stand-in ("<tool> instead of <system>; <system> itself was not tested"), every `accepted` value by its name, failures, suspected app faults, and where `report.html` is. The original logs belong to the report: name the whole folder, not only the page. In a cloud session, also zip its contents to a file in it and attach that to your answer to the developer, nowhere else (not to a pull request or issue). Say that it holds the made-up logins and tokens.
 
 ## Tools
 

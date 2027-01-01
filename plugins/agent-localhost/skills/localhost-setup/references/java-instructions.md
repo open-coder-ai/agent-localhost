@@ -3,7 +3,7 @@
 
 - **Access log, Spring Boot with Tomcat:** `SERVER_TOMCAT_ACCESSLOG_ENABLED=true`, `SERVER_TOMCAT_ACCESSLOG_BUFFERED=false` and `SERVER_TOMCAT_ACCESSLOG_DIRECTORY=<full path>`. With the first alone, the file stays empty and is gone when the app stops.
 - **App only on this computer, Spring Boot:** `SERVER_ADDRESS=127.0.0.1`.
-- **Cucumber's HTML report:** add `"-Dcucumber.plugin=html:<full path of a file in last-run/>,<the project's own plugins>"`, with the quotes, to `JAVA_TOOL_OPTIONS`; keep what stands there.
+- **Cucumber's HTML report:** add `"-Dcucumber.plugin=html:<full path of a file in the run's folder>,<the project's own plugins>"`, with the quotes, to `JAVA_TOOL_OPTIONS`; keep what stands there.
 - **gRPC client, Spring Boot:** `spring.grpc.client.channel.<name>.target=127.0.0.1:<port>` and `spring.grpc.client.channel.<name>.ssl.enabled=false`; a wrong channel name is ignored silently, and the call goes to the real address.
 - **Gradle:** run it with `--no-daemon`, and never `gradlew --stop`: it stops other people's builds too.
 

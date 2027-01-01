@@ -1,13 +1,14 @@
 # Changes
 
 ## 0.8.0
-- Keep every run, if you want to: say "Keep the runs" once. When the next run starts, the one before moves to a folder of its own in `.agents/localhost/runs/`, also if it was broken off. It holds the report, the logs, the test data, the app's commit, and which agent and model judged. This works for functional and resilience tests.
-- Git ignores the runs; they stay on your computer, and `git clean -x` deletes them. Commit the `.gitignore` in `runs/` if everybody in the team should keep theirs.
-- It is a history, no audit trail: an agent ran and judged the tests, against simulations. Every report now says that it is no proof of compliance.
+- Every run gets a new folder, named by date and time: `.agents/localhost/runs/functional/2027-01-31-140509/`, or `runs/resilience/…`. No run replaces or deletes another one, and functional and resilience tests no longer share a folder. It holds the report, the logs, the test data, the app's commit, and which agent and model judged. Until now, each run emptied `last-run/`, also that of the other kind.
+- Git ignores the runs; they stay on your computer, and you decide what to delete. `git clean -x` deletes them all. Nothing uses an old `last-run/` any more; you can delete it.
+- The resilience tests repeat a failed situation with the undisturbed case first. Copilot had sent the disturbed request right after the restart; the app's fault needs an earlier order, so it wasn't seen again, and the result was "can't tell" instead of "not survived".
+- The runs are a history, no audit trail: an agent ran and judged the tests, against simulations. Every report now says that it is no proof of compliance.
 - The report shows, for each disturbed request, the numbers from the logs side by side: what was charged, booked, refunded or cancelled. Copilot had called an app "survived" that gave back another customer's payment, although the log showed it.
 - The logs are cleaned with a fixed command that hides the name of the computer's user and proxy addresses, also in files that Windows PowerShell wrote. The programs are stopped first. The agent still has to search for real logins itself and can miss something: look at a run before you share it.
 - The resilience tests no longer ask about a time limit that is fixed in your app.
-- To update, update the plugin, start a new session, and ask: "Set up agent-localhost in this project." Your decisions stay.
+- To update, update the plugin, start a new session, and ask: "Set up agent-localhost in this project." Your decisions stay. The resilience tests ask for this if the project still has the old page.
 
 ## 0.7.1
 - In the resilience tests, a simulation gives each new request a payment, shipment or other number of its own. In one run with Copilot on Windows, several orders got the same payment number; an app that gives back the wrong payment would have passed. In our trials with Claude Code and a small model, such an app was found with and without this change.
