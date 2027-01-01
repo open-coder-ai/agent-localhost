@@ -67,6 +67,8 @@ This is how you answer the agent's questions, during the setup and later:
 
 Then ask: *"Run the functional tests."* From then on, the agent only asks about what is new. After a run, read `.agents/localhost/last-run/report.html`.
 
+The next run replaces it. To keep every run, say once: *"Keep the runs."* Then the run before moves to `.agents/localhost/runs/`, with its report, logs and test data, when the next one starts. The runs stay on your computer only: git ignores them, and `git clean -x` deletes them. The agent cleans the logs and can miss something, so look at a run before you share it. It is a history of your tests, no proof of compliance: an agent ran and judged them, against simulations.
+
 If you interrupt the agent, its programs keep running: stop them with the last stop command in the chat.
 
 To update, update the plugin in your agent or copy the folder again, start a new session, and ask again: *"Set up agent-localhost in this project."* Your decisions stay.

@@ -9,6 +9,8 @@ Tests that need other systems (databases, queues, web services, mail): run them 
 
 **Asked to run the tests? First read `environment.yaml` and `test-data.yaml` in `.agents/localhost`.** If both are there, don't prepare again: after Isolation and When in doubt, go on with part 3. If not, start with part 1.
 
+**Asked to keep the runs?** Create `.agents/localhost/runs/` with a `.gitignore` of two lines, `*` and `!.gitignore`, as UTF-8 (keep what is there). From then on, every run is kept there (part 3, step 1). Never change or delete anything in it, and don't read it for a run. Say that the runs stay on this computer only, that `git clean -x` deletes them, and that the developer should look at a run before sharing it.
+
 ## Isolation: simulations only, without exception
 
 - **Never connect to a real or shared system** (QA, test, staging, production): no test, no request, no health check, no login, no look at its data "just to see".
@@ -140,7 +142,16 @@ What hasn't changed keeps its mark; don't ask about it again.
 
 **No simulation is running yet: that is normal. Asking for the tests means asking you to build and start all of this now, however much work it is. Keep this order; the rules below say how:**
 
-1. Empty `.agents/localhost/last-run/` (delete nothing outside it) and put a `.gitignore` in it that holds `*`. Download the agreed tools and write your start programs, outside the project.
+1. **Make `last-run/` ready** (all in `.agents/localhost`):
+   - There is no `runs/`: empty `last-run/` (delete nothing outside it).
+   - There is a `runs/`, and `last-run/` holds more than its `.gitignore`: keep that run, in this order:
+     a. Note its name first: the start in its `run.txt`, such as `2027-01-31-140509`; if there is none, the time of its newest file, read before you change anything.
+     b. **Clean its files now, as part 4 says,** also if it was finished: an older version cleaned less. Delete a zip that a run made of it. If it has no `report.html`, add `broken off` to its `run.txt`. Change nothing else in it.
+     c. Rename the whole folder in one step to `runs/<that name>` (taken: add `-2`). In PowerShell, use `[IO.Directory]::Move` with full paths, not `Move-Item`.
+     d. **If that fails, start nothing and change nothing in it: show the error, ask, and end your turn.**
+   - Then make `last-run/` with a `.gitignore` that holds `*`, a copy of each `.yaml` file of `.agents/localhost`, and a `run.txt`: the start of this run in UTC; the app's commit; the files outside `.agents` that differ from it (names only, or `none`); `agent-localhost 0.8.0`; which agent and model you are, or `unknown`.
+
+   Download the agreed tools and write your start programs, outside the project.
 2. **Before you start the first program, write in the chat, without waiting for an answer:** "If you stop me before the end, what I started keeps running, and you must stop it yourself."
 3. Start a simulation for every entry under `systems` in `environment.yaml`, with its log of requests and answers on, if the tool has one. None is optional, unless its tool is marked `skip`. A tool that `environment.yaml` lists as your own program: write it.
 4. Point every address of app and tests to them. Put into the simulations what must be there before the app starts (such as buckets, topics, another team's tables); leave to the app what it creates itself. Then start the app, with its access log on, if a setting does it.
@@ -164,14 +175,22 @@ What hasn't changed keeps its mark; don't ask about it again.
 - If a test fails, compare the simulation with `test-data.yaml` first, then check the app. Never change a value to pass.
 - Check that settings took effect and that all requests went to the simulations. **Look in their logs for requests that they refused or didn't know,** also if every test is green. For each one that no test expects, say in the report whether the app or the simulation is wrong, or why it is harmless (such as a health check).
 - **Before you end your turn, also after a failure or to ask something, stop everything you started, and nothing else.** Stop only by process number, never by name and never with a command that stops all of a kind (`pkill`, `taskkill /IM`). Check that its ports are closed, and name what still runs.
-- Change nothing else in the project (except ignored packages and `.agents/localhost/last-run/`). Keep others' changes.
+- Change nothing else in the project (except ignored packages, and `last-run/` and `runs/` in `.agents/localhost`). Keep others' changes.
 
 ## 4. Report
 
-Before you stop anything, copy into `.agents/localhost/last-run/`, with commands: the reports of the test and build tool, the app's log, the simulations' request logs and the tests' output, logs ending in `.txt`; no environment or start files, no debug logs that show no requests. Delete only lines with real passwords, proxy settings or addresses of package repositories; if a file can't be cleaned that way, leave it out and say so.
+Before you stop anything, copy into `.agents/localhost/last-run/`, with commands: the reports of the test and build tool, the app's log, the simulations' request logs, the tests' output, and each `.yaml` file of `.agents/localhost` that has changed since the start. Logs end in `.txt`. Leave out start files, lists of environment variables, and debug logs that show no requests.
+
+**Then clean every file in `last-run/`, and check it once more at the very end.** First rewrite files in UTF-16 as UTF-8 (they start with the bytes FF FE; Windows PowerShell's `>` writes them), or no search finds anything in them. Then search all files with a command, ignoring case, for `proxy`, `password`, `secret`, `token`, `key`, the addresses of package repositories, what `whoami` says, and the folder name in `/home/…`, `/Users/…` or `C:\Users\…`:
+
+- Delete every line with a proxy setting (also in `JAVA_TOOL_OPTIONS`), the address of a package repository, or a real password, access token or secret key.
+- Put `***` for the user's name where it names the account (`started by …`) or the folder, not in other words.
+- Leave made-up logins and tokens, and every `Idempotency-Key`.
+- If a file can't be cleaned that way, leave it out and say so.
 
 Then write `report.html` there, without scripts, for a developer who wants to understand how this was tested and what is left to test in the real environment. How you write and lay it out is up to you; for resilience tests, the layout in the skill's `references/report.md` counts. It tells:
 
+- what `run.txt` holds, and this sentence: "An agent ran and judged this on one computer, against simulations; it is no proof of compliance."
 - how many cases ran, passed, failed and were skipped (and why), in every test run, and what you changed in between
 - which tool stood in for which system, what it did, and what was therefore not tested; which libraries or drivers of the app you swapped; that real addresses, logins, certificates, network and load were never tested
 - the test data: every entry of `test-data.yaml` and what else you gave a stand-in, with the value that it loaded, its source, `yes`, `accepted`, `skip` or your own choice, and the cases that use it

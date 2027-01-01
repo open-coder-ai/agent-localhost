@@ -1,5 +1,13 @@
 # Changes
 
+## 0.8.0
+- Keep every run, if you want to: say "Keep the runs" once. When the next run starts, the one before moves to a folder of its own in `.agents/localhost/runs/`, also if it was broken off. It holds the report, the logs, the test data, the app's commit, and which agent and model judged. This works for functional and resilience tests.
+- Git ignores the runs; they stay on your computer, and `git clean -x` deletes them. Commit the `.gitignore` in `runs/` if everybody in the team should keep theirs.
+- It is a history, no audit trail: an agent ran and judged the tests, against simulations. Every report now says that it is no proof of compliance.
+- The logs are cleaned more thoroughly: also the name of the computer's user, and files that Windows PowerShell wrote. The agent can miss something: look at a run before you share it.
+- The resilience tests no longer ask about a time limit that is fixed in your app.
+- To update, update the plugin, start a new session, and ask: "Set up agent-localhost in this project." Your decisions stay.
+
 ## 0.7.1
 - In the resilience tests, a simulation gives each new request a payment, shipment or other number of its own. In one run with Copilot on Windows, several orders got the same payment number; an app that gives back the wrong payment would have passed. In our trials with Claude Code and a small model, such an app was found with and without this change.
 - To update, update the plugin. The files in your project stay as they are.
