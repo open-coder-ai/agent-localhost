@@ -1,4 +1,4 @@
-<!-- From here on the same in every project: the setup replaces it. Above it is yours; only the notes on tools are copied anew. -->
+<!-- From here on the same in every project: the setup replaces it. Above it is yours. -->
 
 ## Start the simulations and the app
 

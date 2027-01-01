@@ -9,7 +9,7 @@ Tests that need other systems (databases, queues, web services, mail): run them 
 
 All paths here start in this skill's folder.
 
-1. **Read `references/procedure.md` now: this app, and how every run starts and ends.** Then `references/environment.yaml`: its systems, tools and what was decided.
+1. **Read `references/procedure.md` now: this app, and how every run starts and ends.** Then the folder `references/tools`: `environment.yaml` says which systems and tools, and what was decided; `notes.md` how these tools are used.
 2. Each kind of test has a folder with everything of its own, its data too. Read its `run.md` now, and carry it out:
 
    | Asked for | Folder |
@@ -20,8 +20,8 @@ All paths here start in this skill's folder.
    Asked for both: the functional ones first, with their report; if one fails, stop there.
 
 - **Each kind of test keeps to its own folder:** it never writes into another kind's and never asks for its data. `environment.yaml` is for all. Asked for a kind without a folder here? Say so, and start nothing.
-- **`procedure.md`, `environment.yaml` or, for functional tests, `functional.yaml` is missing? The app or the tests use a system that `environment.yaml` doesn't name, or a tool has no note in `procedure.md`?** Start nothing. Say what is missing, and ask the developer to say "Set up agent-localhost in this project" (it needs the plugin agent-localhost), so that this skill learns it. End your turn.
-- The `.yaml` files and the first part of `procedure.md` belong to the team; the setup replaces the rest, and the notes on tools. To remove a kind of test, delete its folder and its line above.
+- **`procedure.md`, `environment.yaml`, `notes.md` or, for functional tests, `functional.yaml` is missing? The app or the tests use a system that `environment.yaml` doesn't name, or a tool has no note in `notes.md`?** Start nothing. Say what is missing, and ask the developer to say "Set up agent-localhost in this project" (it needs the plugin agent-localhost), so that this skill learns it. End your turn.
+- The `.yaml` files and the first part of `procedure.md` belong to the team; the setup replaces the rest. To remove a kind of test, delete its folder and its line above.
 - You may not write into this folder (Codex protects `.agents`)? Ask the developer to allow it; don't write elsewhere.
 - No containers. Don't change tests or app.
 - **Don't read README files, also where another file points to one: they are for people.** Take what you need from the instructions for agents (such as `AGENTS.md`), the build files, the code and the tests. If none of these says it, ask the developer.

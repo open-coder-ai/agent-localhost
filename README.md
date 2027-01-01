@@ -49,8 +49,8 @@ This is what your project gets, in the one folder `.agents/skills/localhost-test
 | File | What it is |
 |---|---|
 | `SKILL.md` | the rules: safety, how to ask, what to read when |
-| `references/environment.yaml` | the data for every kind of test: systems, tools, how to start, and what the agent learned in its runs |
 | `references/procedure.md` | how a run goes, for every kind of test. Its first part is written for your app only |
+| `references/tools/` | for every kind of test: `environment.yaml` with the systems, the tools, your decisions, how to start, and what the agent learned in its runs; `notes.md` with hints on exactly these tools |
 | `references/functional/` | everything for the functional tests, with their data, `functional.yaml`: every value that the simulations hold or answer |
 | `references/resilience/` | everything for the resilience tests; once you ask for them, with their data, `resilience.yaml`: what gets disturbed, what your app should do then, and the time limits |
 | `runs/` | the report and the logs of every run, in a folder of its own: `functional/` or `resilience/`, then date and time; git ignores them |
@@ -61,7 +61,7 @@ Only the person who sets it up needs the plugin. After that, everybody's agent r
 
 - **Your app gets a new system?** Ask again: *"Set up agent-localhost in this project."* Until then, the agent starts nothing and says what is missing.
 - **You don't want one kind of test?** Delete its folder in `references` and its line in `SKILL.md`.
-- The `.yaml` files and the first part of `procedure.md` are yours. An update replaces the rest, and the notes on tools.
+- The `.yaml` files and the first part of `procedure.md` are yours. An update replaces the rest.
 
 ## Use it
 

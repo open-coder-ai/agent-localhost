@@ -4,7 +4,7 @@ Thanks for helping. Did you try it? [Tell us how it went](https://github.com/ope
 
 ## Where things are
 
-In `plugins/agent-localhost/skills/localhost-setup`, `SKILL.md` sets a project up. The folder `references` is for the setup only: what to prepare, the tools, and one file per language. The folder `project-skill` is what every project gets, word for word: `main.md` becomes its `SKILL.md`, `procedure.md` is what every kind of test needs (start, finish), and `references` has a folder for each kind with everything of its own. The setup then writes the first part of `procedure.md` for the app. `plugins/agent-localhost/skills/resilience-tests` only points to the project's skill.
+In `plugins/agent-localhost/skills/localhost-setup`, `SKILL.md` sets a project up. The folder `references` is for the setup only: what to prepare, the tools, and one file per language. The folder `project-skill` is what every project gets, word for word: `main.md` becomes its `SKILL.md`, `procedure.md` is what every kind of test needs (start, finish), and `references` has a folder for each kind with everything of its own. The setup then writes the first part of `procedure.md` for the app, and copies into `references/tools/notes.md` only the lines on the tools that it uses. `plugins/agent-localhost/skills/resilience-tests` only points to the project's skill.
 
 Another kind of test needs a folder in `project-skill/references`, a line in `main.md`, and its name in the copy commands. The other files only tell each coding agent where to find the skill.
 

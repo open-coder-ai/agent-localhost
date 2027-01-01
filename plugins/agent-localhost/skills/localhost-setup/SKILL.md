@@ -17,7 +17,7 @@ Afterwards the project has one folder, the skill `.agents/skills/localhost-tests
 
 All of it stands in `.agents/localhost/`. Name it in the question. After step 1, move it, with `git mv` if Git knows it:
 
-- `environment.yaml` goes into `references/` of the skill, and `resilience.yaml` into `references/resilience/`, with every decision.
+- `environment.yaml` goes into `references/tools/` of the skill, and `resilience.yaml` into `references/resilience/`, with every decision.
 - `test-data.yaml` becomes `references/functional/functional.yaml`. Change nothing in it but its name where `environment.yaml` mentions it. If there is a `functional.yaml` too, move neither: show where the two differ, and ask which one counts.
 - `instructions.md` and `resilience.md`: the skill takes their place. Delete them, and say that the team's own changes in them are gone and that Git has them, if they were committed.
 - What is left there, such as `last-run/`, isn't used any more: say that the developer may delete the folder.
@@ -28,13 +28,13 @@ All of it stands in `.agents/localhost/`. Name it in the question. After step 1,
 
    ```bash
    # Linux, macOS, Git Bash
-   s="<here>/project-skill"; t=.agents/skills/localhost-tests; p=$t/references/procedure.md; mkdir -p $t/references; cp "$s/main.md" $t/SKILL.md
+   s="<here>/project-skill"; t=.agents/skills/localhost-tests; p=$t/references/procedure.md; mkdir -p $t/references/tools; cp "$s/main.md" $t/SKILL.md
    for k in functional resilience; do mkdir -p $t/references/$k; rm -f $t/references/$k/*.md; cp "$s"/references/$k/*.md $t/references/$k/; done
    if [ -s $p ] && ! grep -q '^<!-- From here on the same' $p; then echo "STOP: $p has lost its line"; else touch $p; { sed '/^<!-- From here on the same/,$d' $p; cat "$s/procedure.md"; } > $p.new; mv $p.new $p; fi
    ```
    ```powershell
    # Windows (PowerShell)
-   $s = "<here>\project-skill"; $t = ".agents\skills\localhost-tests"; $p = "$t\references\procedure.md"; New-Item -ItemType Directory -Force "$t\references" | Out-Null; Copy-Item "$s\main.md" "$t\SKILL.md" -Force
+   $s = "<here>\project-skill"; $t = ".agents\skills\localhost-tests"; $p = "$t\references\procedure.md"; New-Item -ItemType Directory -Force "$t\references\tools" | Out-Null; Copy-Item "$s\main.md" "$t\SKILL.md" -Force
    foreach ($k in "functional", "resilience") { New-Item -ItemType Directory -Force "$t\references\$k" | Out-Null; Remove-Item "$t\references\$k\*.md"; Copy-Item "$s\references\$k\*.md" "$t\references\$k" }
    $own = @(); $line = $true; if (Test-Path $p) { $line = $false; foreach ($l in [IO.File]::ReadAllLines((Resolve-Path $p))) { if ($l.StartsWith("<!-- From here on the same")) { $line = $true; break }; $own += $l } }
    if ($line) { [IO.File]::WriteAllLines("$((Resolve-Path "$t\references").Path)\procedure.md", [string[]]($own + [IO.File]::ReadAllLines("$s\procedure.md"))) } else { "STOP: $p has lost its line" }
@@ -59,14 +59,19 @@ All of it stands in `.agents/localhost/`. Name it in the question. After step 1,
    <what it does, language, framework, build tool, in one or two sentences>
 
    **Tests:** <where they are, which tool runs them, which setting holds the address of the app, and where they go without it>
-
-   ## Notes on tools and language
-
-   <copied, see below>
    ```
-   No values, no logins, no addresses of real systems, and nothing that stands in `environment.yaml`. **Copy the notes with a command, never by retyping,** word for word: from the tables in `prepare.md` and the language's file the lines for the tools that you propose, and from that file also the points that count for this app. In bash `grep -hF '<start of the line>' <file>`; in PowerShell `Get-Content <file> -Encoding UTF8 | Where-Object { $_.Contains('<start of the line>') }`. Nothing that this app doesn't use. If the part is there already, keep what the team wrote, change what is no longer right and name it, and replace the notes.
-8. Show every open value and tool, as Ask says, and wait. If nothing is open, say so.
-9. Write the developer's answers into the files. Then tell the developer:
+   No values, no logins, no addresses of real systems, and nothing that stands in `environment.yaml`. If it is there already, keep what the team wrote, change what is no longer right, and name it.
+8. **Make `references/tools/notes.md` anew, with commands, never by retyping:** from the tables in `prepare.md` and the language's file the lines for the tools that you propose, and from that file also the points that count for this app; nothing that it doesn't use. In bash, for example:
+
+   ```bash
+   n=.agents/skills/localhost-tests/references/tools/notes.md
+   printf '%s\n' '# Notes on the tools and the language of this app' '' 'The setup copies them and replaces this file.' '' '| For: tool (licence) | Note |' '|-|-|' > $n
+   grep -hF '| Web services: WireMock' "<here>/references/prepare.md" >> $n; echo >> $n
+   grep -hF -e '- **Gradle:**' -e '- **App only on this computer' "<here>/references/java.md" >> $n
+   ```
+   In PowerShell, `Get-Content <file> -Encoding UTF8 | Where-Object { $_.Contains('<start of the line>') } | Add-Content <notes.md> -Encoding UTF8`.
+9. Show every open value and tool, as Ask says, and wait. If nothing is open, say so.
+10. Write the developer's answers into the files. Then tell the developer:
    - Commit the folder `.agents/skills/localhost-tests` and the start files, not the `*.old.yaml` copies. Then ask: "Run the functional tests." If an agent doesn't start building the simulations, ask: "Build the simulations and run the functional tests. Take the time you need."
    - When the app gets a new system or a new version of agent-localhost comes out, say again: "Set up agent-localhost in this project."
    - "Run the resilience tests" stands alone: it shows how the app copes when other systems fail. The agent first asks what the app should do then, and writes the answers to `references/resilience/resilience.yaml`.
