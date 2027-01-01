@@ -1,8 +1,8 @@
-# Run
+# Disturb
 
 ## Before the first situation
 
-- Start the simulations and the app as part 3 of `instructions.md` says, up to the step that runs the tests.
+- Start the simulations and the app as `simulations.md` says.
 - Read the limits in the app again and update what came from it. If one has changed there, or differs from a decided value, say so in the report.
 - Make up new ids for every run of a case, and give the simulations their answers. Each new request gets a payment, shipment or other number of its own; only a repeat of the same request or idempotency key gets the same one again.
 - Send and answer every other value exactly as the situation's `data` says.
@@ -11,7 +11,7 @@
 
 ## One situation at a time
 
-1. Start fresh: the data that `instructions.md` asks for before every test run, and the app started again with each decided value in its `setting` (Spring: as a start argument, `--warehouse.timeout=30s`, since variables miss some names). Check in a log or by time that it arrived, else write `not applied`.
+1. Start fresh: restart each simulation whose data an earlier run changed, and the app with each decided value in its `setting` (Spring: as a start argument, `--warehouse.timeout=30s`, since variables miss some names). Check in a log or by time that it arrived, else write `not applied`.
 2. **Count first, undisturbed, after step 1 every time,** also in a later situation and in a repeat, since some faults need an earlier request: run the case and note the answers to the caller, records, messages and calls that change something, also those that no case asked for. **The case works only if** the answer and every record, message and call that it should cause are there, and no simulation's log shows a request that it refused or didn't know (unless that is harmless). If it doesn't work, disturb nothing: repair the simulation if that is wrong; else the result is `not tested`, because the app already fails undisturbed.
 3. Disturb only the call or message that the case itself triggers. If that would also hit a test's logins or preparation, prepare and send the request or message yourself. The disturbed simulation may answer by the order of the calls; all others answer as always.
 4. Run the case with new ids. **Check that the disturbance hit:** a log or the topic shows the call or message refused, delayed, cut or repeated. Otherwise the result is `not tested`.
@@ -63,5 +63,5 @@ Write down the answer to every question for every situation, with the count or l
      before: the parcel is registered
      simulations answer: "customs: CLEARED"
    ```
-2. **Carry out part 4 of `instructions.md`:** add traps, copy the logs, stop everything that you started, clean the logs.
+2. **Carry out `finish.md`:** add traps, copy the logs, stop everything that you started, clean the logs.
 3. Read `report.md` and write the report.
