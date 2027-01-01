@@ -8,4 +8,4 @@ description: Test how an app copes when a web service, an SQL database or Kafka 
 The project's own skill holds these tests.
 
 - There is `.agents/skills/localhost-tests/SKILL.md`: read it now and follow it.
-- There is none: agent-localhost must be set up here first, or updated if there is `.agents/localhost/instructions.md`. Disturb nothing, say so, offer to do it with the skill `localhost-setup`, and end your turn. The developer's decisions stay.
+- There is none: agent-localhost must be set up here first, or updated if there is a folder `.agents/localhost`. Disturb nothing, say so, offer to do it with the skill `localhost-setup`, and end your turn. The developer's decisions stay.

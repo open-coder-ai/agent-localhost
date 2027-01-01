@@ -2,7 +2,7 @@
 
 **First, the `traps` in `environment.yaml`:** did this run show how the app uses a system, so that the next run would build its simulation wrong or misread a result without knowing it (such as: it tries three times in all if a 503 comes)? Add it to the traps of that system, if it isn't there yet, also in other words, and name it in the report. Most runs add nothing. Does one that is there say something else than the app did (it says two tries, you counted three)? Never change or delete it, but name both in the report. Only what the app did belongs here: your simulation shows nothing about the real system. No slips of yours, no ids or logins, and nothing that may be a fault of the app. **A trap excuses nothing:** report a fault all the same.
 
-Before you stop anything, copy into the run's folder, with commands: the reports of the test and build tool, the app's log, the simulations' request logs, the tests' output, and each `.yaml` file of `.agents/localhost` that has changed since the start. Logs end in `.txt`. Leave out start files, lists of environment variables, and debug logs that show no requests.
+Before you stop anything, copy into the run's folder, with commands: the reports of the test and build tool, the app's log, the simulations' request logs, the tests' output, and each `.yaml` file of this skill that has changed since the start. Logs end in `.txt`. Leave out start files, lists of environment variables, and debug logs that show no requests.
 
 **Then stop everything that you started** (`simulations.md`, last points), and check that its ports are closed: Windows can't change a file that a program still writes.
 
@@ -11,13 +11,13 @@ Before you stop anything, copy into the run's folder, with commands: the reports
 ```powershell
 # Windows: always PowerShell
 $n = (@($env:USERNAME, (Split-Path $HOME -Leaf)) | Where-Object { $_ } | ForEach-Object { [regex]::Escape($_) }) -join '|'
-$a = @(Get-ChildItem '.agents/localhost/runs/<run>' -Recurse -File -Include *.txt,*.log,*.out,*.json,*.xml,*.html,*.yaml)
+$a = @(Get-ChildItem '.agents/skills/localhost-tests/runs/<run>' -Recurse -File -Include *.txt,*.log,*.out,*.json,*.xml,*.html,*.yaml)
 $a | ForEach-Object { $f = $_.FullName; try { [IO.File]::WriteAllLines($f, [string[]](@([IO.File]::ReadAllLines($f)) -replace "([\\/]Users[\\/]+|/home/)($n)(?![\w-])", '$1***' -replace "started by ($n) in ", 'started by *** in ' -replace '((proxyHosts?|proxyPort|https?_proxy)["'']?\s*[=:]\s*["'']?)[^\s"'',;}<]+', '$1***')) } catch { "NOT CLEANED: $f" } }
 "cleaned: $($a.Count) files, paths with the name: $(@($a | Select-String "[\\/]Users[\\/]+($n)(?![\w-])|started by ($n) in ").Count)"
 ```
 ```bash
 # Linux, macOS
-export N="$(whoami)|$(basename "$HOME")"; f() { find '.agents/localhost/runs/<run>' -type f \( -name '*.txt' -o -name '*.log' -o -name '*.out' -o -name '*.json' -o -name '*.xml' -o -name '*.html' -o -name '*.yaml' \) "$@"; }
+export N="$(whoami)|$(basename "$HOME")"; f() { find '.agents/skills/localhost-tests/runs/<run>' -type f \( -name '*.txt' -o -name '*.log' -o -name '*.out' -o -name '*.json' -o -name '*.xml' -o -name '*.html' -o -name '*.yaml' \) "$@"; }
 f -exec perl -i -pe 's#([\\/]Users[\\/]+|/home/)($ENV{N})(?![\w-])#$1***#gi; s#started by ($ENV{N}) in #started by *** in #g; s#((proxyHosts?|proxyPort|https?_proxy)["\x27]?\s*[=:]\s*["\x27]?)[^\s"\x27,;}<]+#$1***#gi' {} +
 echo "cleaned: $(f | wc -l) files, paths with the name: $(f -exec grep -hiE "(/home/|[\\/]Users[\\/]+)($N)([^[:alnum:]_-]|$)|started by ($N) in " {} + | wc -l)"
 ```

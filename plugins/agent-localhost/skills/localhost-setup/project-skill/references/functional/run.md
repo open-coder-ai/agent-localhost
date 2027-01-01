@@ -1,5 +1,7 @@
 # Functional tests
 
+Their data: `functional.yaml` beside this file.
+
 ## Before you start anything
 
 **First learn from the test cases, anew at every run:** which setup calls come first, what each system holds after them, who reads it, what is reset and when. Don't write these flows into `functional.yaml`.
@@ -13,6 +15,19 @@
 - A new system or address that `environment.md` doesn't name: stop, as `SKILL.md` says.
 
 What hasn't changed keeps its mark; don't ask about it again.
+
+**An entry in `functional.yaml`,** one for each single value:
+
+```yaml
+wind at station north:
+  value: 12 km/h
+  from: my guess
+  confirmed: no
+```
+
+- **Every new entry gets `confirmed: no`, without exception,** also for what stands in a test or the code; entries that are there keep their marks. Only a developer's answer changes them. For a value that the developer gave, or says they changed in the file, `from` says `developer` and `confirmed` is `yes`. For an accepted value, `from` stays as it was.
+- A record: one block with one mark for each value, made up, never data of real people. Write a date that must lie before or after today as `today - 20 days`; the simulation works it out when it starts.
+- Valid YAML: put text that contains a colon in quotes, and load the file to check (later, if no loader is installed).
 
 **Now search `environment.yaml` and `functional.yaml` for `confirmed: no`. If there is a single one, start nothing: no download, no simulation, no test. Ask, as `SKILL.md` says, and end your turn.** A result on values that nobody has decided on is worthless, even if every test passes.
 
