@@ -1,5 +1,10 @@
 # Changes
 
+## 0.10.0
+- The agent learns from its runs: what it finds out about a system or your app that lasts, and that your code and tests don't show, goes into `traps` in `environment.yaml`, for every kind of test. It corrects or deletes what proved wrong, and names each change in the report: check and commit it.
+- One more hint for WireMock: a JSON answer needs its `Content-Type`. In one of our runs, three of five tests failed first because of this.
+- To update, update the plugin, start a new session, and ask: "Set up agent-localhost in this project." Your decisions stay.
+
 ## 0.9.0
 - Each kind of test has a file of its own, and no run writes into the file of another kind: `functional.yaml` (until now `test-data.yaml`) and `resilience.yaml`. `environment.yaml` is for all of them. The setup renames the old file; your values and decisions stay. Resilience tests no longer need the file of the functional tests.
 - Each resilience test keeps its test data in `resilience.yaml`, under `data`: what is sent, what must be there before, and what the simulations answer. Every later run uses the same values, so you can compare the runs. In our trials, nine runs of the same test without it had sent four different sets of made-up values; five new sessions with it sent exactly the stored ones.

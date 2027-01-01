@@ -49,7 +49,7 @@ This is what your project gets:
 | File | What it is |
 |---|---|
 | `.agents/localhost/instructions.md` | the page of instructions: a common part, and a part for each language of your project |
-| `.agents/localhost/environment.yaml` | which systems the tests need, and which tools stand in for them |
+| `.agents/localhost/environment.yaml` | which systems the tests need, which tools stand in for them, and what the agent learned about them in its runs |
 | `.agents/localhost/functional.yaml` | for the functional tests: every value that the simulations hold or answer |
 | `.agents/localhost/resilience.yaml` | only once you ask for resilience tests: what gets disturbed, what your app should do then, and the time limits |
 | `.agents/localhost/runs/` | the report and the logs of every run, in a folder of its own: `functional/` or `resilience/`, then date and time; git ignores them |
