@@ -4,7 +4,7 @@
 
 - Start the simulations and the app as part 3 of `instructions.md` says, up to the step that runs the tests.
 - Read the limits in the app again and update what came from it. If one has changed there, or differs from a decided value, say so in the report.
-- Make up new ids for every run of a case, and give the simulations their answers.
+- Make up new ids for every run of a case, and give the simulations their answers. Each new request gets a payment, shipment or other number of its own; only a repeat of the same request or idempotency key gets the same one again.
 
 ## One situation at a time
 

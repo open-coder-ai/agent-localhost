@@ -67,8 +67,8 @@
    "name": "4  It simulates",
    "lines": [
     "One simulation for each",
-    "system, open only to",
-    "this computer"
+    "system, with made-up logins,",
+    "open only to this computer"
    ]
   },
   {
@@ -80,9 +80,9 @@
    "h": 148,
    "name": "5  It runs your tests",
    "lines": [
-    "Your real app and tests,",
-    "with local addresses",
-    "and made-up logins"
+    "Functional tests, or resilience",
+    "tests, which disturb one",
+    "simulation at a time"
    ]
   },
   {
