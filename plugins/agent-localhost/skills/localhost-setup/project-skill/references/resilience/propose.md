@@ -26,7 +26,7 @@ Start nothing for this: reading the project is enough.
    - A proposed one that wasn't chosen: remove its entry and add its name to `also fits`.
    - One chosen from the others: take its name out of `also fits`, write an entry for it as in steps 2 to 4, and ask once more, only about these, each with its `data`.
 
-   Nothing open any more? Go on with step 2 of `run.md`.
+   Nothing open any more? Go on with step 2 of `references/resilience/run.md`.
 
 ```yaml
 limits:
@@ -66,4 +66,4 @@ Each name has a number of its own. `*`: never tried with these tests.
 
 **S, the app sends to Kafka:** S1 the topic refuses · S2 Kafka is away · S3* the confirmation is lost · S4* too few copies · S5* the topic doesn't exist · S6* the right to send is gone
 
-If the developer chooses one that was never tried or is marked `mine`, say first how you will disturb it, how you will see that it hit and how you will undo it, write that as `how` in its entry, and ask. If you can't say all three: `not tested`. **Only these get a `how`:** how to disturb all others stands in the tables of `web-services.md`, `database.md`, `kafka.md` and `disturb.md`.
+If the developer chooses one that was never tried or is marked `mine`, say first how you will disturb it, how you will see that it hit and how you will undo it, write that as `how` in its entry, and ask. If you can't say all three: `not tested`. **Only these get a `how`:** how to disturb all others stands in the tables of `references/resilience/web-services.md`, `references/resilience/database.md`, `references/resilience/kafka.md` and `references/resilience/disturb.md`.

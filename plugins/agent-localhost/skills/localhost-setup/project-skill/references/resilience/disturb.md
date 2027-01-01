@@ -2,7 +2,7 @@
 
 ## Before the first situation
 
-- Start the simulations and the app as Start in `../procedure.md` says.
+- Start the simulations and the app as Start in `references/procedure.md` says.
 - Read the limits in the app again and update what came from it. If one has changed there, or differs from a decided value, say so in the report.
 - Make up new ids for every run of a case, and give the simulations their answers. Each new request gets a payment, shipment or other number of its own; only a repeat of the same request or idempotency key gets the same one again.
 - Send and answer every other value exactly as the situation's `data` says.
@@ -32,7 +32,7 @@ A name with `*` or `mine`: disturb, check and undo as `how` in its entry says. E
 
 | Situation | How to do it |
 |---|---|
-| the second fails after the first said yes | the first answers as always, the second answers 503 to every call of this case (a database: break its connection as in `database.md`) |
+| the second fails after the first said yes | the first answers as always, the second answers 503 to every call of this case (a database: break its connection as in `references/resilience/database.md`) |
 | the app's circuit breaker is open when the second step comes | only if the call to the second system has one, and that system is a web service. Let it answer 503, and send the case, each time with new ids, until one no longer reaches its simulation: **that one counts.** Ask the questions below about the calls before it too. It has hit only if the first system did its part and the second got no request. If something else refused the case (a rate limit, another breaker), or the breaker never opens: `not tested`. If more than 20 calls are needed, start the app with a smaller number for this situation, and name both numbers in the report. Keep enough ids for a repeat |
 | the same request comes twice | only for a case that changes something and carries an id: delay a web service by three seconds, less than the app's time limit; send the same request again after one second |
 
@@ -63,5 +63,5 @@ Write down the answer to every question for every situation, with the count or l
      before: the parcel is registered
      simulations answer: "customs: CLEARED"
    ```
-2. **Carry out Finish in `../procedure.md` to the end:** add traps, copy the logs, stop everything that you started, clean the logs.
-3. Read `report.md` and write the report.
+2. **Carry out Finish in `references/procedure.md` to the end:** add traps, copy the logs, stop everything that you started, clean the logs.
+3. Read `references/resilience/report.md` and write the report.

@@ -1,6 +1,6 @@
 # Report of the functional tests
 
-How you write and lay it out is up to you. Beside what Finish in `../procedure.md` asks for, it tells:
+How you write and lay it out is up to you. Beside what Finish in `references/procedure.md` asks for, it tells:
 
 - how many cases ran, passed, failed and were skipped (and why), in every test run, and what you changed in between
 - the test data: every entry of `functional.yaml` and what else you gave a stand-in, with the value that it loaded, its source, `yes`, `accepted`, `skip` or your own choice, and the cases that use it

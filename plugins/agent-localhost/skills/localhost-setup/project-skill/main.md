@@ -12,10 +12,10 @@ All paths here start in this skill's folder.
 1. **Read `references/procedure.md` now: this app, and how every run starts and ends.** Then the folder `references/tools`: `environment.yaml` says which systems and tools, and what was decided; `notes.md` how these tools are used.
 2. Each kind of test has a folder with everything of its own, its data too. Read its `run.md` now, and carry it out:
 
-   | Asked for | Folder |
-   |---|---|
-   | functional tests (also integration, BDD, end-to-end) | `references/functional` |
-   | resilience tests, chaos tests, a fire drill | `references/resilience` |
+   | Asked for | Folder | Its files |
+   |---|---|---|
+   | functional tests (also integration, BDD, end-to-end) | `references/functional` | `run.md` first; `report.md` before you stop anything |
+   | resilience tests, chaos tests, a fire drill | `references/resilience` | `run.md` first; then, as it says, `propose.md`, or `disturb.md` with the pages on the systems; `report.md` before you stop anything |
 
    Asked for both: the functional ones first, with their report; if one fails, stop there.
 

@@ -1,6 +1,6 @@
 # Functional tests
 
-Their data: `functional.yaml` beside this file.
+Their data: `references/functional/functional.yaml`.
 
 ## Before you start anything
 
@@ -33,10 +33,10 @@ wind at station north:
 
 ## Run
 
-1. Carry out Start in `../procedure.md`.
+1. Carry out Start in `references/procedure.md`.
 2. **Before the first run, choose the test cases: leave out every one that needs a value marked `skip`,** even if it would pass: nobody knows whether that value is right.
 3. Run the tests, with the test tool's own report as HTML if a setting does it. Compiling, unit tests or only some of the systems don't replace them. If no report comes, say so; don't change the project for it, and don't run the tests again only to get a log or a report.
-4. **Before you stop anything, read Finish in `../procedure.md` once more,** and carry it out to the end.
+4. **Before you stop anything, read Finish in `references/procedure.md` once more, and `references/functional/report.md`,** and carry both out to the end.
 
 - **A case that skips itself because a setting is missing runs too, if your simulations can give what it asks for:** set it to them, with made-up values. If it needs the app with other settings (a wrong password, a system that is down), start a second copy of the app on a free port; if that copy would take the first one's messages or jobs, ask. A case that needs a real system or a value marked `skip`, or that the team switched off on purpose, stays skipped: say which and why.
 - If the tests call another team's setup service, its simulation stores what it gets, and every simulated system that shares this data in reality answers from it. A reset call of the tests brings back the start data in every system that it resets in reality; if neither tests nor code say which, or whether it also clears the app's own data, ask, and write the answer into `functional.yaml` as an entry.

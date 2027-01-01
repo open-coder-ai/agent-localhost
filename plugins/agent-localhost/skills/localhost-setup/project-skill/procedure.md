@@ -66,7 +66,7 @@ Then search all files, ignoring case, for `proxy`, `password`, `secret`, `token`
 - Leave made-up logins and tokens, and every `Idempotency-Key`.
 - If a file can't be cleaned that way, leave it out and say so.
 
-Then write `report.html` there, without scripts, for a developer who wants to understand how this was tested and what is left to test in the real environment. **`report.md` in the kind's folder says what it tells for this kind of test and how it is laid out: read it now.** Every report tells also:
+Then write `report.html` there, without scripts, for a developer who wants to understand how this was tested and what is left to test in the real environment. **`report.md` in the folder of this kind of test says what it tells for this kind of test and how it is laid out: read it now.** Every report tells also:
 
 - what `run.txt` holds, the line that the cleaning command printed (`cleaned: N files, paths with the name: N`), and this sentence: "An agent ran and judged this on one computer, against simulations; it is no proof of compliance."
 - which tool stood in for which system, what it did, and what was therefore not tested; which libraries or drivers of the app you swapped; that real addresses, logins, certificates, network and load were never tested
