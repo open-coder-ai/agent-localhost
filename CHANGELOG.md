@@ -6,7 +6,7 @@
 - To update, update the plugin, start a new session, and ask: "Set up agent-localhost in this project." Your decisions stay.
 
 ## 0.9.0
-- Each kind of test has a file of its own, and no run writes into the file of another kind: `functional.yaml` (until now `test-data.yaml`) and `resilience.yaml`. `environment.yaml` is for all of them. The setup renames the old file; your values and decisions stay. Resilience tests no longer need the file of the functional tests.
+- Each kind of test has a file of its own, and no run writes into the file of another kind: `functional.yaml` (until now `test-data.yaml`) and `resilience.yaml`. `environment.yaml` is for all of them. The setup renames the old file; your values and decisions stay. Resilience tests no longer need the file of the functional tests. New setups put an app setting that only one kind of test needs, such as a made-up time limit, into its file; agents had taken such a value from `environment.yaml` for a limit in the resilience tests.
 - Each resilience test keeps its test data in `resilience.yaml`, under `data`: what is sent, what must be there before, and what the simulations answer. Every later run uses the same values, so you can compare the runs. In our trials, nine runs of the same test without it had sent four different sets of made-up values; five new sessions with it sent exactly the stored ones.
 - The agent shows the data with its proposals. In an older file, it chooses the values at the next run without asking, writes them also into tests that you have decided, and names them in the report: check and commit them.
 - If a value no longer fits your app, that test waits until you have decided; the others run.
