@@ -58,7 +58,7 @@ systems:
     must do:
       - "answer GET /stations/{name} with the wind"
     traps:
-      - "the app asks three times after a 503"  # none known: traps: []
+      - "the app tries three times in all if a 503 comes"  # none known: traps: []
 start:
   app: "python app.py"
   tests: "python -m pytest features"
@@ -177,7 +177,7 @@ What hasn't changed keeps its mark; don't ask about it again.
 
 ## 4. Report
 
-**First, the `traps` in `environment.yaml`:** did this run show how the app uses a system, in a way that the next run should know (such as: it asks three times after a 503)? Add it to the traps of that system, if it isn't there yet, and name it in the report. Does one that is there say something else than the app did (it says twice, you counted three)? Never change or delete it, but name both in the report. Only what the app did belongs here: your simulation shows nothing about the real system. No slips of yours, no ids or logins, and nothing that may be a fault of the app. **A trap excuses nothing:** report a fault all the same.
+**First, the `traps` in `environment.yaml`:** did this run show how the app uses a system, in a way that the next run should know (such as: it tries three times in all if a 503 comes)? Add it to the traps of that system, if it isn't there yet, and name it in the report. Does one that is there say something else than the app did (it says two tries, you counted three)? Never change or delete it, but name both in the report. Only what the app did belongs here: your simulation shows nothing about the real system. No slips of yours, no ids or logins, and nothing that may be a fault of the app. **A trap excuses nothing:** report a fault all the same.
 
 Before you stop anything, copy into the run's folder, with commands: the reports of the test and build tool, the app's log, the simulations' request logs, the tests' output, and each `.yaml` file of `.agents/localhost` that has changed since the start. Logs end in `.txt`. Leave out start files, lists of environment variables, and debug logs that show no requests.
 
