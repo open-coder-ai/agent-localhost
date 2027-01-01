@@ -54,7 +54,7 @@
    "lines": [
     "instructions.md",
     "environment.yaml",
-    "test-data.yaml"
+    "functional.yaml"
    ]
   },
   {

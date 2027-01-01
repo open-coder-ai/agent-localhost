@@ -7,9 +7,7 @@ Tests that need other systems (databases, queues, web services, mail): run them 
 - No containers. Don't change tests or app.
 - **Don't read README files, also where another file points to one: they are for people.** Take what you need from the instructions for agents (such as `AGENTS.md`), the build files, the code and the tests. If none of these says it, ask the developer.
 
-**Asked to run the tests? First read `environment.yaml` and `test-data.yaml` in `.agents/localhost`.** If both are there, don't prepare again: after Isolation and When in doubt, go on with part 3. If not, start with part 1.
-
-**Asked to keep the runs?** Create `.agents/localhost/runs/` with a `.gitignore` of two lines, `*` and `!.gitignore`, as UTF-8 (keep what is there). From then on, every run is kept there (part 3, step 1). Never change or delete anything in it, and don't read it for a run. Say that the runs stay on this computer only, that `git clean -x` deletes them, and that the developer should look at a run before sharing it.
+**Asked to run the tests? First read `environment.yaml` and `functional.yaml` in `.agents/localhost`** (for resilience tests `resilience.yaml` instead, as their skill says)**.** If both are there, don't prepare again: after Isolation and When in doubt, go on with part 3. If not, start with part 1.
 
 ## Isolation: simulations only, without exception
 
@@ -64,7 +62,7 @@ start:
   tests: "python -m pytest features"
 ```
 
-`test-data.yaml`: all that simulations hold or answer, and assumptions. One entry per single value (number with unit), never one mark for a block; a record that lives in several systems is a block of such entries.
+`functional.yaml`, for the functional tests only: all that simulations hold or answer, and assumptions. Each kind of test has its own file and never writes into another kind's; `environment.yaml` is for all. One entry per single value (number with unit), never one mark for a block; a record that lives in several systems is a block of such entries.
 
 ```yaml
 wind at station north:
@@ -106,7 +104,7 @@ Tools: take those in `environment.yaml` (developers may change any), else what t
 
 Ask all in one message, as normal text in your reply, and end your turn there. Don't use a question tool: some answer themselves.
 
-- Every open value of `test-data.yaml` (prices, answers, status codes, records), in a table in the message. One line per value, never several in one line, least certain first: meaning, exact proposal, source, number of test cases needing it.
+- Every open value of `functional.yaml` (prices, answers, status codes, records), in a table in the message. One line per value, never several in one line, least certain first: meaning, exact proposal, source, number of test cases needing it.
 - Every tool: purpose, licence, source, download needed?
 
 Don't ask about the project's packages, ports or folders.
@@ -126,30 +124,27 @@ Don't ask about the project's packages, ports or folders.
 
 **The parts at the end of this page, one per language, say what is special about it: settings, start, reports, more tools. Read them before you start anything.** If there is none for a language, take these things from the build files and the code.
 
-**First learn from the test cases, anew at every run:** which setup calls come first, what each system holds after them, who reads it, what is reset and when. Don't write these flows into `test-data.yaml`.
+**First learn from the test cases, anew at every run:** which setup calls come first, what each system holds after them, who reads it, what is reset and when. Don't write these flows into `functional.yaml`.
 
 **Then compare the tests with the two files, because tests change:**
 
-- A test needs a simulated system to hold or answer something else than `test-data.yaml` says, or something that isn't there (except as in the third and fourth points): write the new value as a proposal with `confirmed: no`, also over a decided one, and show the developer the old value, the new one and the test. Don't decide who is right: the system may have changed, or the test may be wrong. What the app itself works out, such as a total price, is no value: don't add it or ask. What it passes on from a simulated system, such as a reservation number, is one. For a new record, propose its whole block with its links, as in part 1.
+- A test needs a simulated system to hold or answer something else than `functional.yaml` says, or something that isn't there (except as in the third and fourth points): write the new value as a proposal with `confirmed: no`, also over a decided one, and show the developer the old value, the new one and the test. Don't decide who is right: the system may have changed, or the test may be wrong. What the app itself works out, such as a total price, is no value: don't add it or ask. What it passes on from a simulated system, such as a reservation number, is one. For a new record, propose its whole block with its links, as in part 1.
 - A test sets a value itself, also in its Background or an earlier step: nothing to ask; the simulation must cope with the value that stands in the test now.
-- A value that no test reads or compares and that can't change a test result (such as the format of an invoice number): if it isn't in the file, don't add it or ask; pick one for the simulation and say so in the report. If it is there, leave it in. A value of a simulated system that a test reads or compares without setting it is never such a value: if it isn't in the file, propose it and ask. Exception, also in the setup: logins and e-mail addresses that app and tests take from settings and that neither a test nor `test-data.yaml` states. Make up your own for the simulations (such as `name@localhost.test`), set app and tests to them, never use the configured ones, and don't ask about them or add them to the file.
-- If a test expects a web service not to know something, don't ask. Give the simulation an entry of its own for it (a pattern, if the name varies) that answers 404, unless `test-data.yaml`, a test or the app's code needs another status, and say it in the report. The request must hit this entry: the tool's own answer to unmatched requests doesn't count here. A refusal, such as a blocked customer or a declined payment, is a value: if it isn't in the file, propose it and ask.
+- A value that no test reads or compares and that can't change a test result (such as the format of an invoice number): if it isn't in the file, don't add it or ask; pick one for the simulation and say so in the report. If it is there, leave it in. A value of a simulated system that a test reads or compares without setting it is never such a value: if it isn't in the file, propose it and ask. Exception, also in the setup: logins and e-mail addresses that app and tests take from settings and that neither a test nor `functional.yaml` states. Make up your own for the simulations (such as `name@localhost.test`), set app and tests to them, never use the configured ones, and don't ask about them or add them to the file.
+- If a test expects a web service not to know something, don't ask. Give the simulation an entry of its own for it (a pattern, if the name varies) that answers 404, unless `functional.yaml`, a test or the app's code needs another status, and say it in the report. The request must hit this entry: the tool's own answer to unmatched requests doesn't count here. A refusal, such as a blocked customer or a declined payment, is a value: if it isn't in the file, propose it and ask.
 - A new system or address: go back to part 1 for it.
 
 What hasn't changed keeps its mark; don't ask about it again.
 
-**Now search `environment.yaml` and `test-data.yaml` for `confirmed: no`. If there is a single one, start nothing: no download, no simulation, no test. Go back to part 2, ask, and end your turn.** A result on values that nobody has decided on is worthless, even if every test passes.
+**Now search `environment.yaml` and the file of this kind of test for `confirmed: no`. If there is a single one, start nothing: no download, no simulation, no test. Go back to part 2, ask, and end your turn.** A result on values that nobody has decided on is worthless, even if every test passes.
 
 **No simulation is running yet: that is normal. Asking for the tests means asking you to build and start all of this now, however much work it is. Keep this order; the rules below say how:**
 
-1. **Make `last-run/` ready** (all in `.agents/localhost`):
-   - There is no `runs/`: empty `last-run/` (delete nothing outside it).
-   - There is a `runs/`, and `last-run/` holds more than its `.gitignore`: keep that run, in this order:
-     a. Note its name first: the start in its `run.txt`, such as `2027-01-31-140509`; if there is none, the time of its newest file, read before you change anything.
-     b. **Clean its files now, as part 4 says,** also if it was finished: an older version cleaned less. Delete a zip that a run made of it. If it has no `report.html`, add `broken off` to its `run.txt`. Change nothing else in it.
-     c. Copy the whole folder to `runs/<that name>` (taken: add `-2`) and compare: as many files, each of the same size. Only then empty `last-run/`.
-     d. **If a file is missing, has another size or can't be deleted, start nothing: show the error, ask, and end your turn.** A program may still have it open.
-   - Then make `last-run/` with a `.gitignore` that holds `*`, a copy of each `.yaml` file of `.agents/localhost`, and a `run.txt`: the start of this run in UTC; the app's commit; the files outside `.agents` that differ from it (names only, or `none`); `agent-localhost 0.9.0`; which agent and model you are, or `unknown`.
+1. **Make this run's folder,** named by its start in this computer's time: `.agents/localhost/runs/functional/2027-01-31-140509/`, for resilience tests `runs/resilience/…` (taken: add `-2`). Below, it is "the run's folder". Asked for both kinds: one folder each.
+   - First of all, if there is no `runs/.gitignore`: write it, with one line, `*`, as UTF-8.
+   - You run the tests once more in the same request: same folder, but overwrite no log of the run before.
+   - Never change or delete another run's folder, and take nothing from it.
+   - Put into the run's folder a copy of each `.yaml` file of `.agents/localhost`, and a `run.txt`: the start of this run in UTC; the app's commit; the files outside `.agents` that differ from it (names only, or `none`); `agent-localhost 0.9.0`; which agent and model you are, or `unknown`.
 
    Download the agreed tools and write your start programs, outside the project.
 2. **Before you start the first program, write in the chat, without waiting for an answer:** "If you stop me before the end, what I started keeps running, and you must stop it yourself."
@@ -169,30 +164,30 @@ What hasn't changed keeps its mark; don't ask about it again.
 - Install project packages outside the project if you can, inside it only where git ignores them.
 - Download tools with the project's own build tool or package manager where it can fetch them, only from the repositories that this computer and the project are set up with, or where the developer said. If that fails, wait or ask; never switch to another source.
 - If a sandbox blocks a download, ask the developer to open the network, and end your turn. While it is open, only download, start nothing; then ask them to close it again. Never switch the sandbox or its network yourself, and never go around it. If programs from separate commands can't reach each other, start simulations, app and tests in one command.
-- **A simulation answers from what was sent and stored, never by the order of the calls: else a broken app passes, too.** If the tests call another team's setup service, its simulation stores what it gets, and every simulated system that shares this data in reality answers from it. A reset call of the tests brings back the start data in every system that it resets in reality; if neither tests nor code say which, or whether it also clears the app's own data, ask, and write the answer into `test-data.yaml` as an entry.
-- **Every test run starts with the same data:** before another run, restart the simulations whose data the tests changed (and an app that keeps such data in memory), and load `test-data.yaml` again.
+- **A simulation answers from what was sent and stored, never by the order of the calls: else a broken app passes, too.** If the tests call another team's setup service, its simulation stores what it gets, and every simulated system that shares this data in reality answers from it. A reset call of the tests brings back the start data in every system that it resets in reality; if neither tests nor code say which, or whether it also clears the app's own data, ask, and write the answer into `functional.yaml` as an entry.
+- **Every test run starts with the same data:** before another run, restart the simulations whose data the tests changed (and an app that keeps such data in memory), and load `functional.yaml` again.
 - A simulation only has to answer what these tests ask, with the values they use; say in the report what it can't do. **But it accepts no more than the real system would, or a broken app passes:** a request must have what the contract (such as a WSDL) or the tests require, not merely what the app happens to send: method, path, XML namespaces, fields, and a token or login if the app has to send one (a made-up one will do). Without a contract, take this from the app's code, never write a catch-all, and say so in the report. Leave open the order and other headers. If an agreed tool can't do what the tests need, stop and ask. Don't replace it, not with a program of your own either, unless the developer says so.
-- If a test fails, compare the simulation with `test-data.yaml` first, then check the app. Never change a value to pass.
+- If a test fails, compare the simulation with `functional.yaml` first, then check the app. Never change a value to pass.
 - Check that settings took effect and that all requests went to the simulations. **Look in their logs for requests that they refused or didn't know,** also if every test is green. For each one that no test expects, say in the report whether the app or the simulation is wrong, or why it is harmless (such as a health check).
 - **Before you end your turn, also after a failure or to ask something, stop everything you started, and nothing else.** Stop only by process number, never by name and never with a command that stops all of a kind (`pkill`, `taskkill /IM`). Check that its ports are closed, and name what still runs.
-- Change nothing else in the project (except ignored packages, and `last-run/` and `runs/` in `.agents/localhost`). Keep others' changes.
+- Change nothing else in the project (except ignored packages, and `runs/` in `.agents/localhost`). Keep others' changes.
 
 ## 4. Report
 
-Before you stop anything, copy into `.agents/localhost/last-run/`, with commands: the reports of the test and build tool, the app's log, the simulations' request logs, the tests' output, and each `.yaml` file of `.agents/localhost` that has changed since the start. Logs end in `.txt`. Leave out start files, lists of environment variables, and debug logs that show no requests.
+Before you stop anything, copy into the run's folder, with commands: the reports of the test and build tool, the app's log, the simulations' request logs, the tests' output, and each `.yaml` file of `.agents/localhost` that has changed since the start. Logs end in `.txt`. Leave out start files, lists of environment variables, and debug logs that show no requests.
 
 **Then stop everything that you started** (part 3, last points), and check that its ports are closed: Windows can't change a file that a program still writes.
 
-**Then clean every file in `last-run/`.** First run this command in the project's folder. It hides the user's name and proxy addresses; on Windows it also rewrites UTF-16 as UTF-8, or no search finds anything in it. If it fails, clean by hand, as below:
+**Then clean every file in the run's folder.** First run this command in the project's folder, with the run's folder, such as `functional/2027-01-31-140509`, for `<run>`. It hides the user's name and proxy addresses; on Windows it also rewrites UTF-16 as UTF-8, or no search finds anything in it. If it fails, clean by hand, as below:
 
 ```powershell
 # Windows (PowerShell)
 $n = (@($env:USERNAME, (Split-Path $HOME -Leaf)) | Where-Object { $_ } | ForEach-Object { [regex]::Escape($_) }) -join '|'
-Get-ChildItem .agents/localhost/last-run -Recurse -File -Include *.txt,*.log,*.json,*.xml,*.html | ForEach-Object { $f = $_.FullName; try { [IO.File]::WriteAllLines($f, [string[]](@([IO.File]::ReadAllLines($f)) -replace "([\\/]Users[\\/]+|/home/)($n)(?![\w-])", '$1***' -replace "started by ($n) in ", 'started by *** in ' -replace '((proxyHosts?|proxyPort|https?_proxy)["'']?\s*[=:]\s*["'']?)[^\s"'',;}<]+', '$1***')) } catch { "NOT CLEANED: $f" } }
+Get-ChildItem .agents/localhost/runs/<run> -Recurse -File -Include *.txt,*.log,*.json,*.xml,*.html | ForEach-Object { $f = $_.FullName; try { [IO.File]::WriteAllLines($f, [string[]](@([IO.File]::ReadAllLines($f)) -replace "([\\/]Users[\\/]+|/home/)($n)(?![\w-])", '$1***' -replace "started by ($n) in ", 'started by *** in ' -replace '((proxyHosts?|proxyPort|https?_proxy)["'']?\s*[=:]\s*["'']?)[^\s"'',;}<]+', '$1***')) } catch { "NOT CLEANED: $f" } }
 ```
 ```bash
 # Linux, macOS, Git Bash
-export N="$(whoami)|$(basename "$HOME")"; find .agents/localhost/last-run -type f \( -name '*.txt' -o -name '*.log' -o -name '*.json' -o -name '*.xml' -o -name '*.html' \) -exec perl -i -pe 's#([\\/]Users[\\/]+|/home/)($ENV{N})(?![\w-])#$1***#gi; s#started by ($ENV{N}) in #started by *** in #g; s#((proxyHosts?|proxyPort|https?_proxy)["\x27]?\s*[=:]\s*["\x27]?)[^\s"\x27,;}<]+#$1***#gi' {} +
+export N="$(whoami)|$(basename "$HOME")"; find .agents/localhost/runs/<run> -type f \( -name '*.txt' -o -name '*.log' -o -name '*.json' -o -name '*.xml' -o -name '*.html' \) -exec perl -i -pe 's#([\\/]Users[\\/]+|/home/)($ENV{N})(?![\w-])#$1***#gi; s#started by ($ENV{N}) in #started by *** in #g; s#((proxyHosts?|proxyPort|https?_proxy)["\x27]?\s*[=:]\s*["\x27]?)[^\s"\x27,;}<]+#$1***#gi' {} +
 ```
 
 Then search all files, ignoring case, for `proxy`, `password`, `secret`, `token`, `key`, the addresses of package repositories, and the user's name (`whoami`, the part after `\`):
@@ -207,14 +202,14 @@ Then write `report.html` there, without scripts, for a developer who wants to un
 - what `run.txt` holds, and this sentence: "An agent ran and judged this on one computer, against simulations; it is no proof of compliance."
 - how many cases ran, passed, failed and were skipped (and why), in every test run, and what you changed in between
 - which tool stood in for which system, what it did, and what was therefore not tested; which libraries or drivers of the app you swapped; that real addresses, logins, certificates, network and load were never tested
-- the test data: every entry of `test-data.yaml` and what else you gave a stand-in, with the value that it loaded, its source, `yes`, `accepted`, `skip` or your own choice, and the cases that use it
+- the test data: every entry of `functional.yaml` and what else you gave a stand-in, with the value that it loaded, its source, `yes`, `accepted`, `skip` or your own choice, and the cases that use it
 - for each failed case what was expected, what came, the log lines and the place in the code; warnings and errors in the app's log (search it for them); suspected app faults
 - how you checked that every request stayed on this computer, whether other computers could reach the app, and whatever else this page tells you to say
 - links to the test tool's report and to every log; never retype them. Quote one decisive line per stand-in as escaped text, also when every test is green. No `<iframe>`, `<object>` or `<embed>`: an antivirus program may remove the page. If `report.html` is gone at the end, say so
 
 Write only what you saw in the files or did yourself. Don't explain what no file shows: write `not checked`. Say what is missing, which logs hold calls of your own, and that the logs count wherever the page differs from them. In your own text, show logins and tokens as `***`. **At the very end, search `report.html` and every file again, as above.**
 
-Your answer is the short version: the result, one line per stand-in ("<tool> instead of <system>; <system> itself was not tested"), every `accepted` value by its name, failures, suspected app faults, and where `report.html` is. The original logs belong to the report: name the whole folder, not only the page. In a cloud session, also zip its contents to a file in `last-run/` and attach that to your answer to the developer, nowhere else (not to a pull request or issue). Say that it holds the made-up logins and tokens.
+Your answer is the short version: the result, one line per stand-in ("<tool> instead of <system>; <system> itself was not tested"), every `accepted` value by its name, failures, suspected app faults, and where `report.html` is. The original logs belong to the report: name the whole folder, not only the page. In a cloud session, also zip its contents to a file in it and attach that to your answer to the developer, nowhere else (not to a pull request or issue). Say that it holds the made-up logins and tokens.
 
 ## Tools
 
@@ -223,8 +218,8 @@ Your answer is the short version: the result, one line per stand-in ("<tool> ins
 | Web services: WireMock 3 (Apache 2.0) | The jar `wiremock-standalone`, not `wiremock`: `java -jar` (main class `wiremock.Run`) with `--bind-address 127.0.0.1`. It doesn't remember what is sent to it: use scenarios with the values that the tests set; what was sent changes the state, not the number of calls. Creates folders where it starts: give it a `--root-dir` outside the project |
 | SOAP: WireMock 3 (Apache 2.0) | Match the request with the WSDL's namespaces (`matchesXPath` with `xPathNamespaces`), never with `local-name()`: else the simulation accepts what the real service refuses |
 | gRPC: GrpcMock* (`org.grpcmock:grpcmock-core`, Apache 2.0) | Start it with `grpcMock(NettyServerBuilder.forAddress(new InetSocketAddress("127.0.0.1", port)))`: else it listens on all networks. Name in each stub the metadata (`withHeader`) and the request (`withRequest`) that it expects: else it accepts everything. It then also refuses fields that a real server would ignore: report that, don't change the app. Generate its classes outside the project from the service's own `.proto`; if there is only the app's copy, say in the report that a mistake in it stays unseen. If `protoc` is blocked, stop and ask |
-| OAuth 2/OpenID Connect without browser login: mock-oauth2-server (MIT) | Write no program for it, even if `environment.yaml` lists a launcher. Run its class `no.nav.security.mock.oauth2.StandaloneMockOAuth2ServerKt` with all its jars, `SERVER_HOSTNAME=127.0.0.1` (else it listens on all networks), a free `SERVER_PORT` and `JSON_CONFIG_PATH`, a file like `{"tokenCallbacks":[{"issuerId":"abc","tokenExpiry":3600,"requestMappings":[{"requestParam":"client_id","match":"<client>","claims":{"sub":"…","aud":["…"],"roles":["…"]}}]}]}` with one mapping per client. `issuerId` is the whole path of the token address before `/token` (for a bare `/token`: `token`); if it is wrong, these claims are silently missing. Claims are test data (`test-data.yaml`). Expired token: `iat` and `exp` in the past; another issuer: a claim `"iss":"http://other.example.test"` in the same entry, with the same key; no second `issuerId`, unless the tests ask another token address: its claims would be silently missing. Before the tests, check one token's claims for every client, `iss` too, without printing the token. To log its requests, add `slf4j-simple` (needs no decision) and `-Dorg.slf4j.simpleLogger.defaultLogLevel=debug`. It accepts any secret and any password: say so in the report; if a test expects a wrong one to be refused, ask. Never switch off the app's token checks |
-| Login service that the app sends a name and password to, or asks whether a token is valid: WireMock 3 (Apache 2.0) | Not mock-oauth2-server: it accepts any password, and a revoked token stays valid. One stub per user and answer that the tests need (right, wrong password, locked, second factor, token no longer active), with the fields that the app reads, and `exp`. The HTTP status of each refusal is a value of its own (a real service may say "locked" with 200): propose it. Passwords and tokens that no test states don't go into `test-data.yaml`: make up your own and set them for tests and simulation. Check client name, client secret and password in the request. Set every address of the login service, also those for checking and revoking tokens |
+| OAuth 2/OpenID Connect without browser login: mock-oauth2-server (MIT) | Write no program for it, even if `environment.yaml` lists a launcher. Run its class `no.nav.security.mock.oauth2.StandaloneMockOAuth2ServerKt` with all its jars, `SERVER_HOSTNAME=127.0.0.1` (else it listens on all networks), a free `SERVER_PORT` and `JSON_CONFIG_PATH`, a file like `{"tokenCallbacks":[{"issuerId":"abc","tokenExpiry":3600,"requestMappings":[{"requestParam":"client_id","match":"<client>","claims":{"sub":"…","aud":["…"],"roles":["…"]}}]}]}` with one mapping per client. `issuerId` is the whole path of the token address before `/token` (for a bare `/token`: `token`); if it is wrong, these claims are silently missing. Claims are test data (`functional.yaml`). Expired token: `iat` and `exp` in the past; another issuer: a claim `"iss":"http://other.example.test"` in the same entry, with the same key; no second `issuerId`, unless the tests ask another token address: its claims would be silently missing. Before the tests, check one token's claims for every client, `iss` too, without printing the token. To log its requests, add `slf4j-simple` (needs no decision) and `-Dorg.slf4j.simpleLogger.defaultLogLevel=debug`. It accepts any secret and any password: say so in the report; if a test expects a wrong one to be refused, ask. Never switch off the app's token checks |
+| Login service that the app sends a name and password to, or asks whether a token is valid: WireMock 3 (Apache 2.0) | Not mock-oauth2-server: it accepts any password, and a revoked token stays valid. One stub per user and answer that the tests need (right, wrong password, locked, second factor, token no longer active), with the fields that the app reads, and `exp`. The HTTP status of each refusal is a value of its own (a real service may say "locked" with 200): propose it. Passwords and tokens that no test states don't go into `functional.yaml`: make up your own and set them for tests and simulation. Check client name, client secret and password in the request. Set every address of the login service, also those for checking and revoking tokens |
 | Kafka: its own broker (Apache 2.0) | weak on Windows |
 | JMS: ActiveMQ Artemis (Apache 2.0) | not for IBM's client |
 | Mail: GreenMail (Apache 2.0) | can't refuse addresses or keep all mail in one mailbox; Mailpit can (MIT, GitHub: ask; POP3: 100 mails) |

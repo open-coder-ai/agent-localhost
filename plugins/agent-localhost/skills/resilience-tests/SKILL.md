@@ -5,7 +5,7 @@ description: Test how an app copes when a web service, an SQL database or Kafka 
 
 # Resilience tests
 
-Read the project's `.agents/localhost/instructions.md` first; all its rules apply here too. If it is missing, say that agent-localhost must be set up first, and stop. A project needs no functional tests for this: if `environment.yaml` or `test-data.yaml` is missing, or lacks a system that the app uses, first carry out parts 1 and 2 of `instructions.md`, and take from the app's code what tests would have shown.
+Read the project's `.agents/localhost/instructions.md` first; all its rules apply here too. If it is missing, say that agent-localhost must be set up first, and stop. A project needs no functional tests for this, and no `functional.yaml`: read that file if it helps, but never write into it. If `environment.yaml` is missing or lacks a system that the app uses, first carry out parts 1 and 2 of `instructions.md` for this file alone, and take from the app's code what tests would have shown.
 
 **Always:**
 

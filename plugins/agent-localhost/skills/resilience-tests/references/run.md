@@ -6,29 +6,23 @@
 - Read the limits in the app again and update what came from it. If one has changed there, or differs from a decided value, say so in the report.
 - Make up new ids for every run of a case, and give the simulations their answers. Each new request gets a payment, shipment or other number of its own; only a repeat of the same request or idempotency key gets the same one again.
 - Send and answer every other value exactly as the situation's `data` says.
-  - No `data`, or the app needs one more value: choose, don't ask; step 8 writes it down.
+  - No `data`, or the app needs one more value: choose, don't ask; you write it down at the end.
   - A value no longer fits the app (customs must now answer `RELEASED`, `data` says `CLEARED`): don't disturb this situation. Write the new value with `# was CLEARED` behind it, set the situation to `confirmed: no`, run the others, then show old and new and ask.
 
 ## One situation at a time
 
 1. Start fresh: the data that `instructions.md` asks for before every test run, and the app started again with each decided value in its `setting` (Spring: as a start argument, `--warehouse.timeout=30s`, since variables miss some names). Check in a log or by time that it arrived, else write `not applied`.
-2. **Count first, undisturbed** (once for each case): run the case and note the answers to the caller, records, messages and calls that change something, also those that no case asked for. **The case works only if** the answer and every record, message and call that it should cause are there, and no simulation's log shows a request that it refused or didn't know (unless that is harmless). If it doesn't work, disturb nothing: repair the simulation if that is wrong; else the result is `not tested`, because the app already fails undisturbed.
+2. **Count first, undisturbed, after step 1 every time,** also in a later situation and in a repeat, since some faults need an earlier request: run the case and note the answers to the caller, records, messages and calls that change something, also those that no case asked for. **The case works only if** the answer and every record, message and call that it should cause are there, and no simulation's log shows a request that it refused or didn't know (unless that is harmless). If it doesn't work, disturb nothing: repair the simulation if that is wrong; else the result is `not tested`, because the app already fails undisturbed.
 3. Disturb only the call or message that the case itself triggers. If that would also hit a test's logins or preparation, prepare and send the request or message yourself. The disturbed simulation may answer by the order of the calls; all others answer as always.
 4. Run the case with new ids. **Check that the disturbance hit:** a log or the topic shows the call or message refused, delayed, cut or repeated. Otherwise the result is `not tested`.
 5. Undo the disturbance. Then wait longer than the app's longest pause between two attempts (an open circuit breaker is one too), but no more than two minutes; ten seconds if it never tries again.
 6. Count again. **For each request or message of this situation, copy from the logs of the simulations and the app the number of everything it did or undid (payment, booking, refund, cancellation, row, message), and write them side by side,** such as `QA-O-12: charged PAY-7, refunded PAY-6`. Never write one from memory. This example is a no: the refund undid another order's payment, and PAY-7 stays charged. Then answer the questions below. Check each error answer for internals: an address, SQL, a login, lines of the program. Note how often the app tried and how long it waited in between: only a remark, unless a question below asks about it.
 7. Run the case once more with new ids, undisturbed and without restarting the app.
-8. Save the logs of this situation and what you counted to a folder of its own in `last-run/`. **Then add to its `data` in `resilience.yaml` each value that you sent, and that the simulated web services answered undisturbed, if it is missing there,** so that the next run uses the same. Only these three lines, without notes, ids, logins or tokens; never the app's own answers (only Kafka or a database: `simulations answer: none`). Name what you added in the report and in your answer:
-   ```yaml
-   data:
-     sent: 2 kg, to Harbour Street 1
-     before: the parcel is registered
-     simulations answer: "customs: CLEARED"
-   ```
+8. Save the logs of this situation and what you counted to a folder of its own in the run's folder, a repeat to another one.
 
 If your own slip spoils a step (a malformed request, for example), do it again with new ids. If it stays undone, the result is `can't tell`, unless you can show a no. Send request bodies from a file: shells can change quotes.
 
-After about five minutes on a situation, write `can't tell` and why, and go on.
+After about five minutes on a situation (a repeat has its own five), write `can't tell` and why, and go on.
 
 **Send the output of every program that you start to a file, also in your own scripts,** or your command hangs.
 
@@ -56,8 +50,18 @@ Answer from what happened, not from what `expected` says; that comes last.
 
 Write down the answer to every question for every situation, with the count or log line that shows it. Then decide in this order:
 
-1. A no that you can show: `not survived`. Repeat only such a situation, alone and from a fresh start; if it doesn't happen again, write `can't tell`, with both counts.
+1. A no that you can show: `not survived`. Repeat only such a situation, alone, with steps 1 to 8; if it doesn't happen again, write `can't tell`, with both counts.
 2. All yes, but not what `expected` says: `survived, but not as expected`, and what it did.
 3. All yes and as expected: `survived`.
 
-**Last situation done? Copy the logs, stop everything that you started, and clean the logs, as part 4 of `instructions.md` says. Then read `report.md` and write the report.**
+## Last situation done?
+
+1. **Write the test data down:** add to the `data` of each situation that ran, in `resilience.yaml`, each value that you sent, and that the simulated web services answered undisturbed, if it is missing there. The next run uses it; `ids` and `functional.yaml` don't replace it. Only these three lines, without notes, ids, logins or tokens; never the app's own answers (only Kafka or a database: `simulations answer: none`):
+   ```yaml
+   data:
+     sent: 2 kg, to Harbour Street 1
+     before: the parcel is registered
+     simulations answer: "customs: CLEARED"
+   ```
+2. **Copy the logs, stop everything that you started, and clean the logs,** as part 4 of `instructions.md` says.
+3. Read `report.md` and write the report.
