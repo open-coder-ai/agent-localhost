@@ -1,0 +1,2 @@
+{"request":{"method":"POST","url":"/shipments","bodyPatterns":[{"equalToJson":"{\"address\":\"Nowhere 0\"}","ignoreExtraElements":true}]},
+ "response":{"status":422,"headers":{"Content-Type":"application/json"},"jsonBody":{"error":"no delivery to this address"}}}

@@ -1,0 +1,9 @@
+.gradle/
+build/
+.venv/
+__pycache__/
+.pytest_cache/
+.idea/
+.vscode/
+*.iml
+bin/

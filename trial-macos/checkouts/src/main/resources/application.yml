@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: checkouts
+
+server:
+  port: ${HTTP_PORT:8080}
+
+checkouts:
+  cards-url: ${CARDS_URL}
+  # set by the platform team for each environment
+  cards-timeout: ${CARDS_TIMEOUT}
+  shipping-url: ${SHIPPING_URL}
+  shipping-timeout: 4s

@@ -1,0 +1,2 @@
+{"request":{"method":"POST","url":"/payments","headers":{"Idempotency-Key":{"equalTo":"QA-O-100"}},"bodyPatterns":[{"equalToJson":"{\"orderId\":\"QA-O-100\"}","ignoreExtraElements":true}]},
+ "response":{"status":200,"headers":{"Content-Type":"application/json"},"jsonBody":{"paymentId":"QA-PAY-501","status":"PAID"}}}

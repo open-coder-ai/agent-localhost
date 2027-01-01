@@ -1,0 +1,2 @@
+{"request":{"method":"POST","url":"/payments/cancel","bodyPatterns":[{"matchesJsonPath":"$.orderId"}]},
+ "response":{"status":200,"headers":{"Content-Type":"application/json"},"jsonBody":{"status":"CANCELLED"}}}

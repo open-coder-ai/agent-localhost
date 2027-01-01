@@ -1,0 +1,42 @@
+server:
+  port: ${HTTP_PORT:8080}
+
+spring:
+  application:
+    name: warehouse
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD:}
+    driver-class-name: ${DB_DRIVER:oracle.jdbc.OracleDriver}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+  sql:
+    init:
+      mode: always
+  jdbc:
+    template:
+      query-timeout: 5s
+  transaction:
+    default-timeout: 10s
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    consumer:
+      group-id: ${CONSUMER_GROUP:warehouse}
+      enable-auto-commit: false
+      auto-offset-reset: earliest
+      max-poll-records: 100
+    producer:
+      acks: all
+      properties:
+        metadata.recovery.strategy: none
+    listener:
+      ack-mode: record
+      concurrency: 3
+
+warehouse:
+  movements-topic: ${MOVEMENTS_TOPIC:warehouse.movements}
+  low-stock-topic: ${LOW_STOCK_TOPIC:warehouse.low-stock}
+  dead-letter-topic: ${DEAD_LETTER_TOPIC:warehouse.movements.dlt}
+  default-reorder-level: ${DEFAULT_REORDER_LEVEL:10}

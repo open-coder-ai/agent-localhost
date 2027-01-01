@@ -1,0 +1,2 @@
+{"request":{"method":"POST","url":"/shipments","bodyPatterns":[{"equalToJson":"{\"orderId\":\"QA-O-300\",\"address\":\"Harbour Street 1\"}","ignoreExtraElements":true}]},
+ "response":{"status":200,"headers":{"Content-Type":"application/json"},"jsonBody":{"shipmentId":"QA-SHIP-903"}}}

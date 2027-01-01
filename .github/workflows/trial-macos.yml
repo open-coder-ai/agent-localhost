@@ -1,0 +1,22 @@
+# A trial on a branch of its own, never merged: do the tools and the commands of the page work on macOS?
+# No agent runs here. Practice apps and made-up data only. No action of others, no token, no secret.
+name: trial-macos
+on:
+  push:
+    branches: [trial/macos]
+permissions: {}
+jobs:
+  trial:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+        part: [commands, checkouts, warehouse]
+    name: ${{ matrix.part }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - name: Get the branch
+        run: git clone -q --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY" .
+      - name: ${{ matrix.part }}
+        run: bash trial-macos/${{ matrix.part }}.sh

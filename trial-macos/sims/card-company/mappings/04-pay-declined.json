@@ -1,0 +1,2 @@
+{"request":{"method":"POST","url":"/payments","headers":{"Idempotency-Key":{"equalTo":"QA-O-DECLINED"}},"bodyPatterns":[{"equalToJson":"{\"orderId\":\"QA-O-DECLINED\"}","ignoreExtraElements":true}]},
+ "response":{"status":402,"headers":{"Content-Type":"application/json"},"jsonBody":{"error":"card declined"}}}
