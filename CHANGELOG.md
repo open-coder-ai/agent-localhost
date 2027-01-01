@@ -10,6 +10,7 @@
 
 ## 0.7.1
 - In the resilience tests, a simulation gives each new request a payment, shipment or other number of its own. In one run with Copilot on Windows, several orders got the same payment number; an app that gives back the wrong payment would have passed. In our trials with Claude Code and a small model, such an app was found with and without this change.
+- The README, the security page, the issue form and the plugin's description are up to date again: some places left out the resilience tests and their file `resilience.yaml`. From now on, the documents change together with the code.
 - To update, update the plugin. The files in your project stay as they are.
 
 ## 0.7.0

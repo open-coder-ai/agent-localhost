@@ -24,6 +24,13 @@ body:
     validations:
       required: true
   - type: checkboxes
+    id: tests
+    attributes:
+      label: Which tests did you run?
+      options:
+        - label: functional or BDD tests
+        - label: resilience tests
+  - type: checkboxes
     id: languages
     attributes:
       label: Languages of the app and the tests

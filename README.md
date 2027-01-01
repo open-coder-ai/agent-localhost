@@ -13,7 +13,7 @@ An app that depends on other systems, such as web services, a login server, a da
 - **No containers.** The simulations are ordinary programs, such as WireMock or a real Kafka broker.
 - **No file of your app or your tests changes.** They get other addresses and made-up logins through settings. A library that a stand-in needs, such as H2's driver, is added at start.
 - **Your tools come first.** The page names a free tool for most kinds of systems. You can replace every one.
-- **No program of ours in your project.** The plugin is text. What the agent finds out is kept in two data files in your project.
+- **No program of ours in your project.** The plugin is text. What the agent finds out, and what you decide, is kept in a few data files in your project.
 
 ## How it works
 
@@ -51,6 +51,9 @@ This is what your project gets:
 | `.agents/localhost/instructions.md` | the page of instructions: a common part, and a part for each language of your project |
 | `.agents/localhost/environment.yaml` | which systems the tests need, and which tools stand in for them |
 | `.agents/localhost/test-data.yaml` | every value that the simulations hold or answer |
+| `.agents/localhost/resilience.yaml` | only once you ask for resilience tests: what gets disturbed, what your app should do then, and the time limits |
+| `.agents/localhost/last-run/` | the report and the logs of the last run; git ignores them |
+| `.agents/localhost/runs/` | only if you ask to keep the runs: every earlier run, in a folder of its own; git ignores them |
 | one line in `AGENTS.md`, `CLAUDE.md` or your agent's own start file | tells the agent to read the page before it runs such tests. If there is no start file, `AGENTS.md` is created |
 
 Only the person who sets it up needs the plugin. After that, everybody's agent reads the files in the project and builds the simulations at each run, which takes time and tokens. Only [resilience tests](#run-the-resilience-tests) need the plugin for everybody who runs them.
@@ -101,7 +104,7 @@ Functional tests show that your app works when everything around it works. Resil
 
 Your app has survived if nothing is lost, done twice or let through without a check, the caller is told the truth in time, and the app recovers by itself.
 
-While writing it, we tried this with six small apps, five in Java and one in Python, and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. Up to 0.4.1, the agent judged rightly in all 61 situations of 20 runs whether the app had survived. While we wrote the time limits of 0.5.0, drafts led it to wrong verdicts in three runs; with the final text, all 8 situations of 5 runs were right. Drafts of 0.6.0 missed a lost message once and left names out of the list; in the last nine runs, all 23 situations were right (13 of them with the text just before the last small changes). With an open circuit breaker, 0.6.0 said "survived" in two runs although a customer had paid for nothing, and named that only as a suspicion; with 0.7.0, all 7 situations of 5 runs were right. Six were real faults in apps of ours, not planted ones: three of them wait without a limit when somebody else has the row, and one loses stock when two messages for the same item arrive at once. A run took 7 to 48 minutes. Copilot on Windows ran 0.6.0 once: it showed the list, asked for the time limits, and both verdicts were right. Not tried: other agents, macOS, apps in Node.js, and large apps.
+While writing it, we tried this with six small apps, five in Java and one in Python, and versions of them with faults that no functional test finds, with Claude Code on Linux and a small model. Up to 0.4.1, the agent judged rightly in all 61 situations of 20 runs whether the app had survived. While we wrote the time limits of 0.5.0, drafts led it to wrong verdicts in three runs; with the final text, all 8 situations of 5 runs were right. Drafts of 0.6.0 missed a lost message once and left names out of the list; in the last nine runs, all 23 situations were right (13 of them with the text just before the last small changes). With an open circuit breaker, 0.6.0 said "survived" in two runs although a customer had paid for nothing, and named that only as a suspicion; with 0.7.0, all 7 situations of 5 runs were right. Six were real faults in apps of ours, not planted ones: three of them wait without a limit when somebody else has the row, and one loses stock when two messages for the same item arrive at once. A run took 2 to 48 minutes. Copilot on Windows ran 0.6.0 once: it showed the list, asked for the time limits, and both verdicts were right, but it gave several orders the same payment number. Since 0.7.1 the instructions forbid that; whether Copilot keeps to it, we haven't tried yet. Not tried: other agents, macOS, apps in Node.js, and large apps.
 
 Not covered yet: other databases such as MariaDB or MongoDB, queues other than Kafka, many requests at once, and misuse on purpose. It is no security test, and it says nothing about speed.
 
