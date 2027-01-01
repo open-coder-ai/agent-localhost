@@ -1,5 +1,5 @@
 {
- "_": "Every word of the README cover (cover.svg). The example is the first test of the practice app java-parcels. Drawn by render.mjs: node docs/assets/render.mjs cover",
+ "_": "Every word of the README cover (cover.svg). The examples are real results of practice apps: the first test of java-parcels, and a resilience test of a version of checkouts with a fault. Drawn by render.mjs: node docs/assets/render.mjs cover",
  "width": 1280,
  "height": 440,
  "name": "agent-localhost",
@@ -14,8 +14,8 @@
   }
  ],
  "description": [
-  "Your coding agent runs your app's tests in its own session,",
-  "against simulations of the systems it depends on."
+  "Your coding agent runs your app's tests against simulations,",
+  "and shows how your app copes when one of them fails."
  ],
  "chips": [
   "Java",
@@ -24,20 +24,31 @@
   "React"
  ],
  "example": {
-  "result": "Passed",
-  "title": "One test of a practice app",
-  "decided": [
-   "YOU DECIDED",
-   "The customs service clears parcel QA-P-100."
-  ],
-  "shown": [
-   "THE TEST SHOWS",
-   "The app releases the parcel."
+  "title": "Two tests of practice apps",
+  "rows": [
+   {
+    "label": "FUNCTIONAL TEST",
+    "result": "Passed",
+    "ok": true,
+    "lines": [
+     "You decided: customs clears the parcel.",
+     "The test shows: the app releases it."
+    ]
+   },
+   {
+    "label": "RESILIENCE TEST",
+    "result": "Not survived",
+    "ok": false,
+    "lines": [
+     "You decided: the parcel company fails.",
+     "The test shows: the customer gets no refund."
+    ]
+   }
   ],
   "footer": [
-   "Customs was simulated by",
+   "Simulated by",
    "WireMock"
   ],
-  "footer_x": 978
+  "footer_x": 888
  }
 }

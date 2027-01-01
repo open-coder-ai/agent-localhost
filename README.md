@@ -1,4 +1,4 @@
-<p><img src="docs/assets/cover.svg" width="100%" alt="agent-localhost cover: the question 'Do your tests need the real systems?', the languages Java, Python, Node.js and React, and one test of a practice app: you decided that the customs service clears parcel QA-P-100, and the test shows that the app releases it. WireMock simulated customs."></p>
+<p><img src="docs/assets/cover.svg" width="100%" alt="agent-localhost cover: the question 'Do your tests need the real systems?', the languages Java, Python, Node.js and React, and two tests of practice apps. Functional test, passed: you decided that customs clears the parcel, and the test shows that the app releases it. Resilience test, not survived: you decided that the parcel company fails, and the test shows that the customer gets no refund. WireMock simulated both."></p>
 
 # Test your app locally, in your agent's session
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
@@ -7,7 +7,7 @@ An app that depends on other systems, such as web services, a login server, a da
 
 **Today:** your functional and BDD tests, and [resilience tests](#run-the-resilience-tests), also known as chaos testing: how does your app cope when a web service, a database or Kafka misbehaves?
 
-<p><picture><source media="(max-width: 600px)" srcset="docs/assets/map-narrow.svg"><img src="docs/assets/map.svg" width="100%" alt="What runs where, in an example with Java. On your computer: your real tests call your real app, and no file of either is changed. Your coding agent starts a simulation for each system that the app and the tests use: WireMock for web services, mock-oauth2-server for the login server, H2 for an Oracle database, one Kafka broker, and GreenMail for mail. The real systems are not used: the agent is told to stay away from them."></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="docs/assets/map-narrow.svg"><img src="docs/assets/map.svg" width="100%" alt="What runs where, in an example with Java. On your computer: your real tests call your real app, and no file of either is changed. Your coding agent starts a simulation for each system that the app and the tests use: WireMock for web services, mock-oauth2-server for the login server, H2 for an Oracle database, one Kafka broker, and GreenMail for mail. A resilience test disturbs one of these simulations at a time. The real systems are not used: the agent is told to stay away from them."></picture></p>
 
 - **You decide the test data.** Before anything runs, the agent is told to list the values and tools it needs, to stop until you have answered, and only then to download the tools from your package repository.
 - **No containers.** The simulations are ordinary programs, such as WireMock or a real Kafka broker.
@@ -17,7 +17,7 @@ An app that depends on other systems, such as web services, a login server, a da
 
 ## How it works
 
-<p><picture><source media="(max-width: 600px)" srcset="docs/assets/flow-narrow.svg"><img src="docs/assets/flow.svg" width="100%" alt="Flow chart. Set up, once: 1 the agent looks which systems your app and tests use and which values they need; 2 you decide: it is told to ask about each open value and tool, and to run nothing before you answer; 3 instructions.md, environment.yaml and test-data.yaml are saved in your project. Run, each time: 4 it starts one simulation for each system, open only to this computer; 5 it runs your real app and tests with local addresses and made-up logins; 6 you get report.html with results, test data and logs, and it stops what it started. The agent is asked to work like this; it is not a lock."></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="docs/assets/flow-narrow.svg"><img src="docs/assets/flow.svg" width="100%" alt="Flow chart. Set up, once: 1 the agent looks which systems your app and tests use and which values they need; 2 you decide: it is told to ask about each open value and tool, and to run nothing before you answer; 3 instructions.md, environment.yaml and test-data.yaml are saved in your project. Run, each time: 4 it starts one simulation for each system, with made-up logins, open only to this computer; 5 it runs your tests: functional tests, or resilience tests, which disturb one simulation at a time; 6 you get report.html with results, test data and logs, and it stops what it started. The agent is asked to work like this; it is not a lock."></picture></p>
 
 ## Set it up
 

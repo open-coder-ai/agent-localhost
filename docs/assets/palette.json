@@ -75,6 +75,8 @@
   "said": "#EEF2FA",
   "shown": "#E6F5EE",
   "shown_ink": "#1E654B",
+  "failed": "#FBE3E0",
+  "failed_ink": "#96271D",
   "code": "#2B4A80"
  }
 }
