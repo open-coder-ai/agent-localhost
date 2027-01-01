@@ -3,7 +3,7 @@
 ## 0.7.0
 - A new situation for apps with a circuit breaker: it is open when the second step comes. In our practice app, the customer then paid and got neither the goods nor the money back, because the code gives the money back only for an error of the other system, not for a refusal by its own circuit breaker. Tried with Resilience4j only.
 - Two more names in the list, never tried: more requests at once than the app admits (bulkhead), and the app's rate limit is reached.
-- The report of the resilience tests keeps its layout. With 0.6.0, the agent ignored it in 4 of 14 reports; the verdicts were right.
+- The report of the resilience tests keeps its layout. In our trials of 0.6.0 and of drafts, the agent ignored it in 4 of 14 reports; the verdicts were right.
 - To update, update the plugin. Your decisions in `resilience.yaml` stay. Ask "What else fits?" to see the new names.
 
 ## 0.6.0
