@@ -14,4 +14,4 @@
 | Situation | How to do it |
 |---|---|
 | the topic refuses | set `max.message.bytes=1` for the topic, run the case, take it back after five seconds. Not for an app that sends in transactions: `not tested` |
-| Kafka is away | only for a case that doesn't start with a message. After the undisturbed run, stop Kafka for at least 30 seconds and until the caller has an answer; if that was a success, end the app hard before Kafka is back. Start Kafka with its old data, without formatting. **Start the app only if you ended it; else leave it running:** it may still send something. Look at the topic after the wait of step 5 in `run.md` |
+| Kafka is away | only for a case that doesn't start with a message. After the undisturbed run, stop Kafka for at least 30 seconds and until the caller has an answer; if that was a success, end the app hard before Kafka is back. Start Kafka with its old data, without formatting. **Start the app only if you ended it; else leave it running:** it may still send something. Look at the topic after the wait of step 5 in `references/resilience/disturb.md` |

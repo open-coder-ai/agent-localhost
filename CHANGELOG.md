@@ -1,5 +1,27 @@
 # Changes
 
+## 0.8.0
+**One folder for everything: a skill written for your app**
+- Your project gets a skill of its own, `.agents/skills/localhost-tests`. It replaces the page `instructions.md` and the folder `.agents/localhost`. It holds only what your app needs, so an agent reads about a fifth less for a small Java app, and a developer finds their way in it.
+- Nobody but the person who sets it up needs the plugin any more, also for resilience tests.
+- Each kind of test has a folder with everything for it, its data too: `references/functional` and `references/resilience`. To remove a kind, delete its folder and its line in `SKILL.md`.
+- Your app gets a new system? The agent starts nothing and asks you to run the setup again.
+- Every run gets a new folder, named by date and time, such as `runs/functional/2027-01-31-140509/`. No run replaces another one; until now, each run emptied `last-run/`. Ask for both kinds of tests, and each gets its own report. Git ignores the runs; they stay on your computer, and you decide what to delete.
+
+**Resilience tests**
+- Each test keeps its test data in `resilience.yaml`, under `data`, and every later run uses the same values. In our trials, nine runs of the same test without it had sent four different sets of made-up values; five new sessions with it sent exactly the stored ones. In an older file, the agent chooses the values at the next run and names them in the report: check and commit them. If a value no longer fits your app, that test waits until you have decided.
+- The report shows, for each disturbed request, the numbers from the logs side by side: what was charged, booked, refunded or cancelled. Copilot had called an app "survived" that gave back another customer's payment, although the log showed it.
+- A failed test is repeated from a fresh start, with the undisturbed case first. Without that case, the same fault wasn't seen again, and the result was "can't tell" instead of "not survived".
+- The agent no longer asks about a time limit that is fixed in your app.
+
+**Every run**
+- The report of the functional tests also names a refund or cancellation that belongs to another order, even if every test passed.
+- The agent learns: if a run shows how your app uses a system, in a way that the next run should know, the agent adds it to `traps` in `environment.yaml` and names it in the report. Check it and commit it. It never changes or deletes a trap, because it sees only its own simulations, never the real system.
+- The logs are cleaned with a fixed command that hides the user's name, the computer's name in test reports, and proxy addresses, also in files that Windows PowerShell wrote. The command prints what it did, and the report repeats it: Copilot had once left the cleaning out. The agent still has to search for real logins itself and can miss something: look at a run before you share it.
+- The runs are a history, no audit trail: an agent ran and judged the tests, against simulations. Every report now says that it is no proof of compliance.
+
+**To update,** update the plugin, start a new session, and ask: "Set up agent-localhost in this project." It moves your data into the new folder, `test-data.yaml` as `functional.yaml`; your values and decisions stay. Everybody in the team who has the plugin should update it: an older one doesn't know the new folder and would write the old files anew.
+
 ## 0.7.1
 - In the resilience tests, a simulation gives each new request a payment, shipment or other number of its own. In one run with Copilot on Windows, several orders got the same payment number; an app that gives back the wrong payment would have passed. In our trials with Claude Code and a small model, such an app was found with and without this change.
 - The README, the security page, the issue form and the plugin's description are up to date again: some places left out the resilience tests and their file `resilience.yaml`. The pictures show them too. From now on, the documents change together with the code.
