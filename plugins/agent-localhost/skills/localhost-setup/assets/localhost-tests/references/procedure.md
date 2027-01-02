@@ -10,7 +10,7 @@
    - First of all, if there is no `runs/.gitignore`: write it, with one line, `*`, as UTF-8.
    - You run the tests once more in the same request: same folder, but overwrite no log of the run before.
    - Never change or delete another run's folder, and take nothing from it.
-   - Put into the run's folder a copy of `environment.yaml` and of this kind's data file, and a `run.txt`: the start of this run in UTC; the app's commit; the files outside `.agents` that differ from it (names only, or `none`); `agent-localhost 0.8.0`; which agent and model you are, or `unknown`.
+   - Put into the run's folder a copy of `environment.yaml` and of this kind's data file, and a `run.txt`: the start of this run in UTC; the app's commit; the files outside `.agents` that differ from it (names only, or `none`); `agent-localhost 0.9.0`; which agent and model you are, or `unknown`.
 
    Download the agreed tools and write your start programs, outside the project.
 2. **Before you start the first program, write in the chat, without waiting for an answer:** "If you stop me before the end, what I started keeps running, and you must stop it yourself."

@@ -87,7 +87,7 @@ Did you try it in a project of your own? [Tell us how it went](https://github.co
 
 Functional tests show that your app works when everything around it works. Resilience tests show what it does when something doesn't. The two stand alone: ask *"Run the functional tests."*, *"Run the resilience tests."* or *"Run both."* Your project needs no functional tests for the resilience tests.
 
-1. The agent reads your code and proposes the three situations that would do the most harm to your app, and what the app should do then. It also lists everything else that can go wrong for what your app does, and says what we have never tried. **You choose by number; before that, it is told to disturb nothing.** Your answers are kept in `resilience.yaml`, and every later run uses them again.
+1. The agent reads your code and proposes the three situations that would do the most harm to your app, and what the app should do then. It also lists everything else that can go wrong for what your app does, and marks those that simulations can't show. **You choose by number; before that, it is told to disturb nothing.** Your answers are kept in `resilience.yaml`, and every later run uses them again.
 
    The time limits are in there too: how long your app waits for each system, and how long its caller waits. The agent takes what is fixed in your app. For a value that is set only when the app is deployed, it proposes one (30 seconds if it finds nothing) and asks you. Then it starts the app with your value for these tests. To try a stricter one, change the number:
 
@@ -130,24 +130,26 @@ also fits:                    # not chosen: these don't run
 
 | Where | What goes wrong |
 |---|---|
-| Web service that your app calls | fails once; says "come back later"; answers something else; refuses the app's token; is slow; does the work, but the answer is lost; is down |
-| Two systems in one case | the second fails after the first said yes; your app's circuit breaker is open when the second step comes |
-| SQL database (PostgreSQL, or H2 in place of Oracle and SQL Server) | the connection breaks while saving; somebody else has the row; it is away |
-| Whoever calls your app | the same request comes twice |
-| Kafka, your app reads | a message comes twice; a message can't be read; the app dies after the work; the work for a message fails for a while |
-| Kafka, your app sends | the topic refuses the message; Kafka is away |
+| Web service that your app calls | fails once; says "come back later"; answers something else; refuses the app's token; is slow; does the work, but the answer is lost; is down; an error 500; a final no; an error inside a success; a gateway gave up; a cut-off or trickling answer; only part of a list accepted; "accepted", but no result; the login server is away; your app's own secret or right is gone |
+| Two systems in one case | the second fails after the first said yes; the undo fails too; your app dies between the two; a less important system holds up the important one; your app's circuit breaker is open when the second step comes |
+| SQL database (PostgreSQL, or H2 in place of Oracle and SQL Server) | the connection breaks while saving; somebody else has the row; it is away; it was restarted; two users change the same row; the row exists already, or the one it refers to is gone; the password was changed. Only with PostgreSQL: a deadlock; a slow query or a blocked table; only reading is allowed; too many connections |
+| Whoever calls your app | the same request comes twice; the same number with other content; the caller gives up; many want the last one at once; a later answer comes twice or too late; more requests than your app admits |
+| Kafka, your app reads | a message comes twice; a message can't be read, lacks a field or is empty; your app dies during the work or after it; the work fails for a while or takes too long; Kafka is away; another copy of your app joins or leaves; another order; a message deleted before it was read; the dead letter topic refuses too |
+| Kafka, your app sends | the topic refuses the message, has too few copies or doesn't exist; Kafka is away |
+
+Four can't be shown with simulations, and the agent says so: an expired certificate, a confirmation that gets lost on its way from the database or from Kafka, and a missing right in Kafka.
 
 Your app has survived if nothing is lost, done twice or let through without a check, the caller is told the truth in time, and the app recovers by itself.
 
-**How far we tried it:** with small apps of our own, five in Java and one in Python, with and without faults that no functional test finds.
+**How far we tried it:** with small apps of our own, eight in Java and one in Python, with and without faults that no functional test finds.
 
-- **Claude Code on Linux, a small model:** the published versions judged rightly, with one exception: with an open circuit breaker, 0.6.0 said "survived" in two runs although a customer had paid for nothing; 0.7.0 got it right. Drafts were wrong more often, and each time we changed the text and tried again. With the structure of 0.8.0, fifteen sessions with one Java app went right, while the text still changed a little: both kinds of tests in one request, one kind removed, a new project, an update from 0.7.1, and a system that the skill doesn't know.
-- **Copilot on Windows:** it ran 0.6.0 once, with two right verdicts. Drafts of 0.8.0 showed weak points: an app called "survived" that gave back the wrong payment, a missing report, logs not cleaned, a failed test not repeated. In the last run, with both kinds of tests, all of this was right. The update of a 0.7.1 project was right, too. It still wrote two wrong entries for later runs into the data files; we changed the text once more, and Copilot hasn't run that last change. So look at what the agent adds to your files before you commit it.
-- **Not tried:** other agents, an agent on macOS (only the tools and the cleaning command ran there), apps in Node.js, and large apps.
+- **Claude Code on Linux, a small model:** each of the 35 situations that 0.9.0 adds ran at least four times: twice with a Java app that copes with it, twice with the same app and a planted fault. The sound app never got a "not survived". Five sessions overlooked a fault: a field missing in a message, and an app ended during its work. We corrected the text, and then both were found every time, in two and four sessions. Not every fault is called "not survived": some reports say "survived, but not as expected" or "can't tell", and where the expected result allowed an honest error, a deadlock passed. So read the reasons, and check what you expect. The database situations ran only with PostgreSQL. Of the older situations, the published versions judged rightly what we ran, with one exception: with an open circuit breaker, 0.6.0 said "survived" in two runs although a customer had paid for nothing; 0.7.0 got it right.
+- **Copilot on Windows:** it ran 0.6.0 and drafts of 0.8.0, and made mistakes, such as calling an app "survived" that gave back the wrong payment. We changed the text, and the last run got the verdicts right, but wrote two wrong entries for later runs into the data files. We changed that too; Copilot hasn't run this last change, nor 0.9.0. So look at what the agent adds to your files before you commit it.
+- **Not tried:** other agents, an agent on macOS (only the tools and the cleaning command ran there), apps in Node.js, large apps, and the new situations with an app in Python.
 
-A run took 2 to 48 minutes.
+A run took 2 to 77 minutes, for up to seven situations.
 
-Not covered yet: other databases such as MariaDB or MongoDB, queues other than Kafka, many requests at once, and misuse on purpose. It is no security test, and it says nothing about speed.
+Not covered yet: other databases such as MariaDB or MongoDB, queues other than Kafka, heavy load, and misuse on purpose. It is no security test, and it says nothing about speed.
 
 ## What it covers
 

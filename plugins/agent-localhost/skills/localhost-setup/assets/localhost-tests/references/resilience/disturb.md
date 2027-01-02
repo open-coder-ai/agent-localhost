@@ -11,7 +11,7 @@
 
 ## One situation at a time
 
-1. Start fresh: restart each simulation whose data an earlier run changed, and the app with each decided value in its `setting` (Spring: as a start argument, `--warehouse.timeout=30s`, since variables miss some names). Check in a log or by time that it arrived, else write `not applied`.
+1. Start fresh: restart each simulation whose data an earlier run changed, and the app with each decided value in its `setting` (Spring: as a start argument, `--warehouse.timeout=30s`, since variables miss some names). Check in a log or by time that it arrived, else write `not applied`. An app with an H2 file of its own: add `;WRITE_DELAY=0;REUSE_SPACE=FALSE` to its database address, in quotes, or a hard end loses saved rows and the verdict is wrong.
 2. **Count first, undisturbed, after step 1 every time,** also in a later situation and in a repeat, since some faults need an earlier request: run the case and note the answers to the caller, records, messages and calls that change something, also those that no case asked for. **The case works only if** the answer and every record, message and call that it should cause are there, and no simulation's log shows a request that it refused or didn't know (unless that is harmless). If it doesn't work, disturb nothing: repair the simulation if that is wrong; else the result is `not tested`, because the app already fails undisturbed.
 3. Disturb only the call or message that the case itself triggers. If that would also hit a test's logins or preparation, prepare and send the request or message yourself. The disturbed simulation may answer by the order of the calls; all others answer as always.
 4. Run the case with new ids. **Check that the disturbance hit:** a log or the topic shows the call or message refused, delayed, cut or repeated. Otherwise the result is `not tested`.
@@ -28,13 +28,21 @@ After about five minutes on a situation (a repeat has its own five), write `can'
 
 ## For every kind of app
 
-A name with `*` or `mine`: disturb, check and undo as `how` in its entry says. Every other: as the tables say, whatever stands in its entry.
+An entry marked `mine`: disturb, check and undo as its `how` says. Every other: as the tables say, whatever stands in its entry. **An answer that you hold up still comes within the app's limit for that call,** unless the row says otherwise: past it, the app gives up, and you test something else.
 
 | Situation | How to do it |
 |---|---|
 | the second fails after the first said yes | the first answers as always, the second answers 503 to every call of this case (a database: break its connection as in `references/resilience/database.md`) |
 | the app's circuit breaker is open when the second step comes | only if the call to the second system has one, and that system is a web service. Let it answer 503, and send the case, each time with new ids, until one no longer reaches its simulation: **that one counts.** Ask the questions below about the calls before it too. It has hit only if the first system did its part and the second got no request. If something else refused the case (a rate limit, another breaker), or the breaker never opens: `not tested`. If more than 20 calls are needed, start the app with a smaller number for this situation, and name both numbers in the report. Keep enough ids for a repeat |
 | the same request comes twice | only for a case that changes something and carries an id: delay a web service by three seconds, less than the app's time limit; send the same request again after one second |
+| the undo fails too | the second says a final no, so that the app undoes the first; the undo (refund, cancellation) gets 503 for one minute |
+| the app dies between the two | only if the app's data outlives it. The second answers late, but within its limit; as soon as its log shows the request (watch and end in one script), end the app hard, by the number of the process that listens on its port, and start it again |
+| a less important system holds up the important one | only if the code or the developer says which one it is: it doesn't answer at all; the rest must be done in time |
+| the same number with other content | the case, then the same id with another value that matters (amount, date): the first stays, and no answer says that the second was done |
+| the caller gives up | delay a web service by three seconds, end the caller's connection after one, and send the same request again at once |
+| two requests change the same thing at once | only where not all can win (the last seat, a credit). Undisturbed: one request alone. Disturbed: hold ten requests with different ids back (a slow web service, a locked row) until all of them wait, then let them go together |
+| an answer sent later comes twice or too late | only if another system calls the app back: its message twice, then once more after the case was closed |
+| more requests at once than the app admits, or its rate limit is reached | only if it has such a limit. Undisturbed: one request alone. Disturbed: start it with a small limit, slow a web service by three seconds, and send five more than that at once (a limit per time: without slowing). Hit: some were refused. Never more than the limit are at work at once (the web service's log), and the next case passes |
 
 ## Has the app survived?
 

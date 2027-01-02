@@ -1,5 +1,16 @@
 # Changes
 
+## 0.9.0
+**Resilience tests: 35 more situations, 54 in all**
+- Nine for the web services that your app calls, three for two systems in one case, eight for an SQL database, five for whoever calls your app, ten for Kafka. [The README names them all](README.md#run-the-resilience-tests). Four of the database ones run only with PostgreSQL.
+- Four can't be shown with simulations, and the list says so: a real certificate that has expired, a lost confirmation from the database or from Kafka, and a missing right in Kafka.
+
+**Better than before**
+- "Its answer has changed": every field that your app reads is left out once. Until now the agent left out one of its choice, and could miss a fault.
+- If your app keeps an H2 file of its own, the agent starts it with two settings of H2. Without them, H2 lost saved rows in 18 of 30 tries when a program was ended hard, and a sound app could look faulty, or a faulty one sound. The report says that a crash in production can lose them too.
+
+**To update,** update the plugin, start a new session, and ask: "Set up agent-localhost in this project." Your decisions stay. Then ask: "What else fits?"
+
 ## 0.8.0
 **One folder for everything: a skill written for your app**
 - Your project gets a skill of its own, `.agents/skills/localhost-tests`. It replaces the page `instructions.md` and the folder `.agents/localhost`. It holds only what your app needs, so an agent reads about a fifth less for a small Java app, and a developer finds their way in it.
