@@ -58,12 +58,12 @@ Write down the answer to every question for every situation, with the count or l
 
 Is every `not survived` repeated, with a second disturbance? If not, do it now. Then:
 
-1. **Write the test data down:** add to the `data` of each situation that ran, in `resilience.yaml`, each value that you sent, and that the simulated web services answered undisturbed, if it is missing there. The next run uses it; `ids` and `functional.yaml` don't replace it. Only these three lines, without notes, ids, logins or tokens; never the app's own answers (only Kafka or a database: `simulations answer: none`):
+1. **Write the test data down: the normal answers, never the disturbance (such as a 503).** Add to the `data` of each situation that ran, in `resilience.yaml`, what is missing: what you sent, and what every simulated web service answers when all is well. The next run uses it; `ids` and `functional.yaml` don't replace it. Only these three lines, without notes, ids, logins or tokens; never the app's own answers (only Kafka or a database: `simulations answer: none`):
    ```yaml
    data:
      sent: 2 kg, to Harbour Street 1
      before: the parcel is registered
-     simulations answer: "customs: CLEARED"
+     simulations answer: "booking: OK; customs: CLEARED"
    ```
 2. **Carry out Finish in `references/procedure.md` to the end:** add traps, copy the logs, stop everything that you started, clean the logs.
 3. Read `references/resilience/report.md` and write the report.
