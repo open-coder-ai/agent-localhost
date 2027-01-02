@@ -9,6 +9,10 @@
 - **Kafka:** away while your app reads; a missing field or an empty message; your app dies during the work; the work takes too long and the message comes again; another copy of your app joins or leaves; another order; deleted before it was read; the dead letter topic refuses too; too few copies; the topic doesn't exist.
 - Four can't be shown with simulations, and the list says so: a real certificate that has expired, a lost confirmation from the database or from Kafka, and a missing right in Kafka.
 
+**Better than before**
+- "Its answer has changed": every field that your app reads is left out once. Until now the agent left out one of its choice, and could miss a fault.
+- If your app keeps an H2 file of its own, the agent ends it a second later. H2 writes a commit to its file a moment late, so a sound app could look as if it had lost something.
+
 **To update,** update the plugin, start a new session, and ask: "Set up agent-localhost in this project." Your decisions stay. Then ask: "What else fits?"
 
 ## 0.8.0

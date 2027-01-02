@@ -141,15 +141,15 @@ Four can't be shown with simulations, and the agent says so: an expired certific
 
 Your app has survived if nothing is lost, done twice or let through without a check, the caller is told the truth in time, and the app recovers by itself.
 
-**How far we tried it:** with small apps of our own, five in Java and one in Python, with and without faults that no functional test finds.
+**How far we tried it:** with small apps of our own, eight in Java and one in Python, with and without faults that no functional test finds.
 
-- **Claude Code on Linux, a small model:** the published versions judged rightly, with one exception: with an open circuit breaker, 0.6.0 said "survived" in two runs although a customer had paid for nothing; 0.7.0 got it right. Drafts were wrong more often, and each time we changed the text and tried again. With the structure of 0.8.0, fifteen sessions with one Java app went right, while the text still changed a little: both kinds of tests in one request, one kind removed, a new project, an update from 0.7.1, and a system that the skill doesn't know.
-- **Copilot on Windows:** it ran 0.6.0 once, with two right verdicts. Drafts of 0.8.0 showed weak points: an app called "survived" that gave back the wrong payment, a missing report, logs not cleaned, a failed test not repeated. In the last run, with both kinds of tests, all of this was right. The update of a 0.7.1 project was right, too. It still wrote two wrong entries for later runs into the data files; we changed the text once more, and Copilot hasn't run that last change. So look at what the agent adds to your files before you commit it.
-- **Not tried:** other agents, an agent on macOS (only the tools and the cleaning command ran there), apps in Node.js, and large apps.
+- **Claude Code on Linux, a small model:** each of the 35 situations that 0.9.0 adds ran at least four times: twice with a Java app that copes with it, twice with the same app and a planted fault. The sound app never got a "not survived", and every planted fault was found and named. But some reports called a fault "survived, but not as expected" or "can't tell", so read the reasons too. The database was always PostgreSQL. The older situations were judged rightly in every published version, with one exception: with an open circuit breaker, 0.6.0 said "survived" in two runs although a customer had paid for nothing; 0.7.0 got it right.
+- **Copilot on Windows:** it ran 0.6.0 once, with two right verdicts. Drafts of 0.8.0 showed weak points: an app called "survived" that gave back the wrong payment, a missing report, logs not cleaned, a failed test not repeated. In the last run, with both kinds of tests, all of this was right. The update of a 0.7.1 project was right, too. It still wrote two wrong entries for later runs into the data files; we changed the text once more, and Copilot hasn't run that last change, nor 0.9.0. So look at what the agent adds to your files before you commit it.
+- **Not tried:** other agents, an agent on macOS (only the tools and the cleaning command ran there), apps in Node.js, large apps, and the new situations with an app in Python.
 
 A run took 2 to 48 minutes.
 
-Not covered yet: other databases such as MariaDB or MongoDB, queues other than Kafka, many requests at once, and misuse on purpose. It is no security test, and it says nothing about speed.
+Not covered yet: other databases such as MariaDB or MongoDB, queues other than Kafka, heavy load, and misuse on purpose. It is no security test, and it says nothing about speed.
 
 ## What it covers
 

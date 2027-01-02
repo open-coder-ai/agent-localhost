@@ -25,6 +25,7 @@ Another kind of test needs a folder in `assets/localhost-tests/references`, a li
 
 - Sign off your commits (`git commit -s`), as in every repository of [open-coder-ai](https://github.com/open-coder-ai/.github/blob/main/CONTRIBUTING.md). No links to private sessions.
 - Try a new wording in fresh agent sessions, and say in the pull request which agent, which system and how many runs. Many of the rules are there because an agent did it wrong without them.
+- A new situation needs its row, its name and number in `propose.md` (step 5 counts them), and trials with an app that copes and with the same app and a planted fault.
 - Say only what was seen working. The README marks what comes from a maker's documentation.
 - No names of people, companies or machines from your work, and no logins.
 - Each feature has a branch of its own, such as `feature/resilience-tests`, and stays there until it is tested. `main` holds only released versions: when a feature is ready, raise the version in every manifest and in `assets/localhost-tests/references/procedure.md` (Start, step 1), add it to `CHANGELOG.md`, bring the documents up to date, and merge. There are no tags: the version in the manifests is the only one.
