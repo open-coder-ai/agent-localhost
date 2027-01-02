@@ -15,6 +15,7 @@
 - The agent no longer asks about a time limit that is fixed in your app.
 
 **Every run**
+- The report of the functional tests also names a refund or cancellation that belongs to another order, even if every test passed.
 - The agent learns: if a run shows how your app uses a system, in a way that the next run should know, the agent adds it to `traps` in `environment.yaml` and names it in the report. Check it and commit it. It never changes or deletes a trap, because it sees only its own simulations, never the real system.
 - The logs are cleaned with a fixed command that hides the user's name, the computer's name in test reports, and proxy addresses, also in files that Windows PowerShell wrote. The command prints what it did, and the report repeats it: Copilot had once left the cleaning out. The agent still has to search for real logins itself and can miss something: look at a run before you share it.
 - The runs are a history, no audit trail: an agent ran and judged the tests, against simulations. Every report now says that it is no proof of compliance.
