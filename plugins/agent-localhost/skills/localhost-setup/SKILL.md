@@ -19,7 +19,7 @@ All of it stands in `.agents/localhost/`. Name it in the question. After step 1,
 
 - `environment.yaml` goes into `references/tools/` of the skill, and `resilience.yaml` into `references/resilience/`, with every decision.
 - `test-data.yaml` becomes `references/functional/functional.yaml`. Change nothing in it but its name where `environment.yaml` mentions it. If there is a `functional.yaml` too, move neither: show where the two differ, and ask which one counts.
-- `instructions.md` and `resilience.md`: the skill takes their place. Delete them, and say that the team's own changes in them are gone and that Git has them, if they were committed.
+- `instructions.md` and `resilience.md`: the skill takes their place. Delete them, and say that the team's own changes in them are gone and that Git has them, if they were committed. If nothing is left in `.agents/localhost/`, delete the folder too.
 - What is left there, such as `last-run/`, isn't used any more: say that the developer may delete the folder.
 
 **If the data files are there already, add to that question: "Update them and keep your decisions, or set them up anew (I first copy them to `environment.old.yaml` and `functional.old.yaml`) and decide everything again?"** A plain yes or an unclear answer means update. Anew: first copy them to `environment.old.yaml` and `functional.old.yaml` beside them (not to be committed; the developer may delete them at the end). Then write both anew from the tests and the code, every entry with `confirmed: no`, and show the old value beside the new proposal. Take over no old decision by yourself.
