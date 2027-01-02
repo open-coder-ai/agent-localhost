@@ -7,7 +7,7 @@
 
 **Better than before**
 - "Its answer has changed": every field that your app reads is left out once. Until now the agent left out one of its choice, and could miss a fault.
-- Where a test ends your app on purpose and your app keeps an H2 file of its own, the agent waits a second first. H2 writes a commit to its file a moment late, so a sound app could look as if it had lost something.
+- If your app keeps an H2 file of its own, the agent starts it with `WRITE_DELAY=0` and names that in the report. Without it, H2 writes up to half a second late: when a test ended your app, its last changes could be lost, and a sound app looked faulty, or a faulty one sound.
 
 **To update,** update the plugin, start a new session, and ask: "Set up agent-localhost in this project." Your decisions stay. Then ask: "What else fits?"
 
