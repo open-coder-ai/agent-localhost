@@ -7,7 +7,7 @@
 
 **Better than before**
 - "Its answer has changed": every field that your app reads is left out once. Until now the agent left out one of its choice, and could miss a fault.
-- If your app keeps an H2 file of its own, the agent starts it with `WRITE_DELAY=0`. Without it, H2 writes about half a second late: when a test ended your app, its last changes could be lost, and a sound app looked faulty, or a faulty one sound. The report says that a crash in production can lose them too.
+- If your app keeps an H2 file of its own, the agent starts it with two settings of H2. Without them, H2 lost saved rows in 18 of 30 tries when a program was ended hard, and a sound app could look faulty, or a faulty one sound. The report says that a crash in production can lose them too.
 
 **To update,** update the plugin, start a new session, and ask: "Set up agent-localhost in this project." Your decisions stay. Then ask: "What else fits?"
 
