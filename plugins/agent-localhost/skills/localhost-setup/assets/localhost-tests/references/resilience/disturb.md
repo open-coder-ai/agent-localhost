@@ -28,7 +28,7 @@ After about five minutes on a situation (a repeat has its own five), write `can'
 
 ## For every kind of app
 
-An entry marked `mine`: disturb, check and undo as its `how` says. Every other: as the tables say, whatever stands in its entry.
+An entry marked `mine`: disturb, check and undo as its `how` says. Every other: as the tables say, whatever stands in its entry. **An answer that you hold up still comes within the app's limit for that call,** unless the row says otherwise: past it, the app gives up, and you test something else.
 
 | Situation | How to do it |
 |---|---|
@@ -36,7 +36,7 @@ An entry marked `mine`: disturb, check and undo as its `how` says. Every other: 
 | the app's circuit breaker is open when the second step comes | only if the call to the second system has one, and that system is a web service. Let it answer 503, and send the case, each time with new ids, until one no longer reaches its simulation: **that one counts.** Ask the questions below about the calls before it too. It has hit only if the first system did its part and the second got no request. If something else refused the case (a rate limit, another breaker), or the breaker never opens: `not tested`. If more than 20 calls are needed, start the app with a smaller number for this situation, and name both numbers in the report. Keep enough ids for a repeat |
 | the same request comes twice | only for a case that changes something and carries an id: delay a web service by three seconds, less than the app's time limit; send the same request again after one second |
 | the undo fails too | the second says a final no, so that the app undoes the first; the undo (refund, cancellation) gets 503 for one minute |
-| the app dies between the two | only if the app's data outlives it. The second answers late, but within its limit; as soon as its log shows the request, end the app hard, by the number of the process that listens on its port, and start it again |
+| the app dies between the two | only if the app's data outlives it. The second answers late, but within its limit; as soon as its log shows the request (watch and end in one script), end the app hard, by the number of the process that listens on its port, and start it again |
 | a less important system holds up the important one | only if the code or the developer says which one it is: it doesn't answer at all; the rest must be done in time |
 | the same number with other content | the case, then the same id with another value that matters (amount, date): the first stays, and no answer says that the second was done |
 | the caller gives up | delay a web service by three seconds, end the caller's connection after one, and send the same request again at once |
