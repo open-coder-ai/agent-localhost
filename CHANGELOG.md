@@ -1,5 +1,16 @@
 # Changes
 
+## 0.9.0
+**Resilience tests: 35 more situations, 54 in all**
+- **Your app calls a web service:** an error 500; a final no; an error or a web page inside a success; a gateway that gave up although the work may be done; an answer that is cut off or trickles in; only part of a list accepted; "accepted", but the result never comes; the login server is away; your app's own secret or right is gone.
+- **Two systems in one case:** the undo fails too; your app dies between the two; a less important system holds up the important one.
+- **SQL database:** a deadlock; two users change the same row; a slow query or a blocked table; only reading is allowed; too many connections; a restart; a changed password; a row that exists already, or one that is gone. Some of them only with PostgreSQL: the report says so.
+- **Whoever calls your app:** the same number with other content; the caller gives up; many want the last one at the same moment; a later answer comes twice or too late; more requests at once than your app admits.
+- **Kafka:** away while your app reads; a missing field or an empty message; your app dies during the work; the work takes too long and the message comes again; another copy of your app joins or leaves; another order; deleted before it was read; the dead letter topic refuses too; too few copies; the topic doesn't exist.
+- Four can't be shown with simulations, and the list says so: a real certificate that has expired, a lost confirmation from the database or from Kafka, and a missing right in Kafka.
+
+**To update,** update the plugin, start a new session, and ask: "Set up agent-localhost in this project." Your decisions stay. Then ask: "What else fits?"
+
 ## 0.8.0
 **One folder for everything: a skill written for your app**
 - Your project gets a skill of its own, `.agents/skills/localhost-tests`. It replaces the page `instructions.md` and the folder `.agents/localhost`. It holds only what your app needs, so an agent reads about a fifth less for a small Java app, and a developer finds their way in it.

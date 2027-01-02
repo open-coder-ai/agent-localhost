@@ -130,12 +130,14 @@ also fits:                    # not chosen: these don't run
 
 | Where | What goes wrong |
 |---|---|
-| Web service that your app calls | fails once; says "come back later"; answers something else; refuses the app's token; is slow; does the work, but the answer is lost; is down |
-| Two systems in one case | the second fails after the first said yes; your app's circuit breaker is open when the second step comes |
-| SQL database (PostgreSQL, or H2 in place of Oracle and SQL Server) | the connection breaks while saving; somebody else has the row; it is away |
-| Whoever calls your app | the same request comes twice |
-| Kafka, your app reads | a message comes twice; a message can't be read; the app dies after the work; the work for a message fails for a while |
-| Kafka, your app sends | the topic refuses the message; Kafka is away |
+| Web service that your app calls | fails once; says "come back later"; answers something else; refuses the app's token; is slow; does the work, but the answer is lost; is down; an error 500; a final no; an error inside a success; a gateway gave up; a cut-off or trickling answer; only part of a list accepted; "accepted", but no result; the login server is away; your app's own secret or right is gone |
+| Two systems in one case | the second fails after the first said yes; the undo fails too; your app dies between the two; a less important system holds up the important one; your app's circuit breaker is open when the second step comes |
+| SQL database (PostgreSQL, or H2 in place of Oracle and SQL Server) | the connection breaks while saving; somebody else has the row; it is away; it was restarted; two users change the same row; the row exists already, or the one it refers to is gone; the password was changed. Only with PostgreSQL: a deadlock; a slow query or a blocked table; only reading is allowed; too many connections |
+| Whoever calls your app | the same request comes twice; the same number with other content; the caller gives up; many want the last one at once; a later answer comes twice or too late; more requests than your app admits |
+| Kafka, your app reads | a message comes twice; a message can't be read, lacks a field or is empty; your app dies during the work or after it; the work fails for a while or takes too long; Kafka is away; another copy of your app joins or leaves; another order; a message deleted before it was read; the dead letter topic refuses too |
+| Kafka, your app sends | the topic refuses the message, has too few copies or doesn't exist; Kafka is away |
+
+Four can't be shown with simulations, and the agent says so: an expired certificate, a confirmation that gets lost on its way from the database or from Kafka, and a missing right in Kafka.
 
 Your app has survived if nothing is lost, done twice or let through without a check, the caller is told the truth in time, and the app recovers by itself.
 
