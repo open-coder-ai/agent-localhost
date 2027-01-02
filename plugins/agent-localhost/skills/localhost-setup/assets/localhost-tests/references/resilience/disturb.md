@@ -39,10 +39,10 @@ An entry marked `mine`: disturb, check and undo as its `how` says. Every other: 
 | the app dies between the two | only if the app's data outlives it. The second answers late, but within its limit; as soon as its log shows the request, end the app hard, by the number of the process that listens on its port, and start it again |
 | a less important system holds up the important one | only if the code or the developer says which one it is: it doesn't answer at all; the rest must be done in time |
 | the same number with other content | the case, then the same id with another value that matters (amount, date): the first stays, and no answer says that the second was done |
-| the caller gives up | delay a web service by three seconds, end the caller's connection after one; then send the same request again |
+| the caller gives up | delay a web service by three seconds, end the caller's connection after one, and send the same request again at once |
 | two requests change the same thing at once | only where not all can win (the last seat, a credit): hold ten requests with different ids back (a slow web service, a locked row) until all of them wait, then let them go together |
 | an answer sent later comes twice or too late | only if another system calls the app back: its message twice, then once more after the case was closed |
-| more requests at once than the app admits, or its rate limit is reached | only if it has such a limit: start it with a small one, slow a web service by three seconds, and send five more than that at once (a limit per time: without slowing). Hit: some were refused. The others pass, and so does the next case |
+| more requests at once than the app admits, or its rate limit is reached | only if it has such a limit: start it with a small one, slow a web service by three seconds, and send five more than that at once (a limit per time: without slowing). Hit: some were refused. Never more than the limit are at work at once (the web service's log), and the next case passes |
 
 ## Has the app survived?
 

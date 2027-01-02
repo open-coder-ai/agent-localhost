@@ -11,7 +11,7 @@
 | Kafka is away | stop Kafka for 30 seconds, start it with its old data, then send a message: it must be handled without a restart of the app |
 | a field is missing, or the message is empty | one without a field that the app reads, one with zero bytes, one without a value (`null`), then a good one, all to the same partition |
 | the app dies during the work | only if its data outlives it. Hold the work up (a slow web service, a locked row); while the app waits, end it hard, as above; undo, start it again, and wait until its group is active again (up to a minute) |
-| the work takes too long, and the message comes again | start the app with a `max.poll.interval.ms` of ten seconds and hold the work up for 20. Hit: the log shows that the app left the group or got the message again |
+| the work takes too long, and the message comes again | start the app with a `max.poll.interval.ms` of ten seconds, and slow the work down so that the messages that it takes at once need 20 together. Hit: the log shows that the app left the group or got the message again |
 | another copy joins or leaves | only with two partitions or more: slow the work down to a second, send 50 messages, start a second copy on another port, and end it hard after ten seconds. Hit: it handled some |
 | another order, or hours late | the later event of one thing before the earlier one; then one with an old time in it |
 | deleted before it was read | stop the app, send a message, delete it (class `org.apache.kafka.tools.DeleteRecordsCommand`), send another one, start the app. The deleted one is gone for any app and doesn't count as lost; the second must be handled |
