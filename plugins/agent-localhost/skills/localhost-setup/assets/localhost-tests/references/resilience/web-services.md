@@ -15,6 +15,6 @@
 | a gateway gave up, the work may be done | the simulation does the work, but answers 504 |
 | the answer is cut off or trickles in | once cut off (WireMock: fault `MALFORMED_RESPONSE_CHUNK`); once in small pieces, each well within the limit, all together past the limit for the caller (WireMock: `chunkedDribbleDelay`): the caller must still get an answer in time |
 | only part of a list was accepted | only if the app sends a list: one entry is refused as the contract says, the others are accepted |
-| "accepted", but the result never comes | the call says yes as always, but the result stays open at every question, or its message never comes. Wait past the app's own deadline, at most two minutes |
+| "accepted", but the result never comes | the call says yes as always, but the result stays open at every question, or its message never comes. Wait past the app's own deadline; if that is longer than two minutes and has a setting, start the app with a shorter one, and name it in the report |
 | the login server is away | restart the app, so that it holds no token, then stop the login's simulation. Hit: the app's log shows the failed login |
 | the app's own secret or right is gone | restart the app; the login answers 401 `invalid_client` (a login that can't refuse: this half `not tested`); then once more with a good login, and the service answers 403 |
