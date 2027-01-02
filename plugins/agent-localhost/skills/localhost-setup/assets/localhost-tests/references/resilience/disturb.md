@@ -28,13 +28,21 @@ After about five minutes on a situation (a repeat has its own five), write `can'
 
 ## For every kind of app
 
-A name with `*` or `mine`: disturb, check and undo as `how` in its entry says. Every other: as the tables say, whatever stands in its entry.
+An entry marked `mine`: disturb, check and undo as its `how` says. Every other: as the tables say, whatever stands in its entry.
 
 | Situation | How to do it |
 |---|---|
 | the second fails after the first said yes | the first answers as always, the second answers 503 to every call of this case (a database: break its connection as in `references/resilience/database.md`) |
 | the app's circuit breaker is open when the second step comes | only if the call to the second system has one, and that system is a web service. Let it answer 503, and send the case, each time with new ids, until one no longer reaches its simulation: **that one counts.** Ask the questions below about the calls before it too. It has hit only if the first system did its part and the second got no request. If something else refused the case (a rate limit, another breaker), or the breaker never opens: `not tested`. If more than 20 calls are needed, start the app with a smaller number for this situation, and name both numbers in the report. Keep enough ids for a repeat |
 | the same request comes twice | only for a case that changes something and carries an id: delay a web service by three seconds, less than the app's time limit; send the same request again after one second |
+| the undo fails too | as "the second fails after the first said yes", and the undo (refund, cancellation) gets 503 as well, for one minute |
+| the app dies between the two | only if the app's data outlives it. The second answers late, but within its limit; as soon as its log shows the request, end the app hard, by the number of the process that listens on its port, and start it again |
+| a less important system holds up the important one | only if the code or the developer says which one it is: it doesn't answer at all; the rest must be done in time |
+| the same number with other content | the case, then the same id with another value that matters (amount, date): the first stays, and no answer says that the second was done |
+| the caller gives up | delay a web service by three seconds, end the caller's connection after one; then send the same request again |
+| two requests change the same thing at once | only where not all can win (the last seat, a credit): hold ten requests with different ids back (a slow web service, a locked row) until all of them wait, then let them go together |
+| an answer sent later comes twice or too late | only if another system calls the app back: its message twice, then once more after the case was closed |
+| more requests at once than the app admits, or its rate limit is reached | only if it has such a limit: start it with a small one, slow a web service by three seconds, and send five more than that at once (a limit per time: without slowing). Hit: some were refused. The others pass, and so does the next case |
 
 ## Has the app survived?
 

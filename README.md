@@ -87,7 +87,7 @@ Did you try it in a project of your own? [Tell us how it went](https://github.co
 
 Functional tests show that your app works when everything around it works. Resilience tests show what it does when something doesn't. The two stand alone: ask *"Run the functional tests."*, *"Run the resilience tests."* or *"Run both."* Your project needs no functional tests for the resilience tests.
 
-1. The agent reads your code and proposes the three situations that would do the most harm to your app, and what the app should do then. It also lists everything else that can go wrong for what your app does, and says what we have never tried. **You choose by number; before that, it is told to disturb nothing.** Your answers are kept in `resilience.yaml`, and every later run uses them again.
+1. The agent reads your code and proposes the three situations that would do the most harm to your app, and what the app should do then. It also lists everything else that can go wrong for what your app does, and names the four that simulations can't show. **You choose by number; before that, it is told to disturb nothing.** Your answers are kept in `resilience.yaml`, and every later run uses them again.
 
    The time limits are in there too: how long your app waits for each system, and how long its caller waits. The agent takes what is fixed in your app. For a value that is set only when the app is deployed, it proposes one (30 seconds if it finds nothing) and asks you. Then it starts the app with your value for these tests. To try a stricter one, change the number:
 
