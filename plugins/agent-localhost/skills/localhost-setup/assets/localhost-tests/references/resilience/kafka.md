@@ -22,6 +22,6 @@
 | Situation | How to do it |
 |---|---|
 | the topic refuses | set `max.message.bytes=1` for the topic, run the case, take it back after five seconds. Not for an app that sends in transactions: `not tested` |
-| too few copies | only for an app that sends with `acks=all`: set `min.insync.replicas=2` for the topic, take it back after five seconds |
+| too few copies | only for an app that sends with `acks=all`. Start a second broker beside the first (role `broker` only), give the topic two copies and `min.insync.replicas=2`, and stop the second broker for 30 seconds: with one broker alone the setting does nothing. Hit: a log says `NotEnoughReplicas` or that the message wasn't taken in time |
 | the topic doesn't exist | start the broker with `auto.create.topics.enable=false`; delete the topic, run the case, create it again after 30 seconds with the same partitions |
 | Kafka is away | only for a case that doesn't start with a message. After the undisturbed run, stop Kafka for at least 30 seconds and until the caller has an answer; if that was a success, end the app hard before Kafka is back. Start Kafka with its old data, without formatting. **Start the app only if you ended it; else leave it running:** it may still send something. Look at the topic after the wait of step 5 in `references/resilience/disturb.md` |
